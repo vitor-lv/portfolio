@@ -84,7 +84,7 @@ export default function Home() {
       <section className="hero heroRef heroRefCinematic">
         <div className="heroRefInner" ref={heroInnerRef}>
           <div className="heroRefText">
-            <p className="heroRefLine1">Hello, I'm Vitor LVI</p>
+            <p className="heroRefLine1">Hello, I'm Vitor LV</p>
             <h1 className="heroRefTitle">Lead Designer</h1>
             <p className="heroRefLine2" key={line2Index} aria-live="polite">
               {line2Sentence.split("").map((char, i) => (
