@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { login } from "../data/login";
 import CaseHero from "../components/CaseHero";
 import { loadCases, saveCases, titleLines, type CaseItem } from "../data/casesStorage";
 import "./CasesCms.css";
 
 const CMS_AUTH_KEY = "cases_cms_auth";
-const PASSWORD = "Alohomora!";
 
 const defaultCase = (): CaseItem => ({
   title: "New project",
@@ -75,14 +75,18 @@ export default function CasesCms() {
     if (sessionStorage.getItem(CMS_AUTH_KEY) === "1") setAuthenticated(true);
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (password === PASSWORD) {
-      sessionStorage.setItem(CMS_AUTH_KEY, "1");
-      setAuthenticated(true);
-    } else {
-      setError("Wrong password.");
+    try {
+      if (await login("cms", password)) {
+        sessionStorage.setItem(CMS_AUTH_KEY, "1");
+        setAuthenticated(true);
+      } else {
+        setError("Wrong password.");
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
     }
   };
 

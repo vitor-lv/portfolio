@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { login } from "../../data/login";
 import { isWsAuthenticated, setWsAuthenticated } from "./WorkspaceGuard";
 import "./WorkspaceLogin.css";
 
 export default function WorkspaceLogin() {
   const [pw, setPw] = useState("");
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   if (isWsAuthenticated()) {
@@ -13,16 +14,19 @@ export default function WorkspaceLogin() {
     return null;
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const correct = import.meta.env.VITE_WORKSPACE_PASSWORD;
-    if (pw === correct) {
-      setWsAuthenticated();
-      navigate("/workspace/home", { replace: true });
-    } else {
-      setError(true);
-      setPw("");
+    try {
+      if (await login("workspace", pw)) {
+        setWsAuthenticated();
+        navigate("/workspace/home", { replace: true });
+        return;
+      }
+      setError("Senha incorreta");
+    } catch {
+      setError("Não foi possível entrar. Tente de novo.");
     }
+    setPw("");
   }
 
   return (
@@ -36,12 +40,12 @@ export default function WorkspaceLogin() {
             type="password"
             className={`wsLoginInput${error ? " wsLoginInput--error" : ""}`}
             value={pw}
-            onChange={e => { setPw(e.target.value); setError(false); }}
+            onChange={e => { setPw(e.target.value); setError(""); }}
             placeholder="••••••••"
             autoFocus
             autoComplete="current-password"
           />
-          {error && <p className="wsLoginError">Senha incorreta</p>}
+          {error && <p className="wsLoginError">{error}</p>}
         </div>
         <button type="submit" className="wsLoginBtn">Entrar →</button>
       </form>

@@ -39,8 +39,6 @@ const QUESTIONS = [
 
 type QuestionKey = "q1" | "q2" | "q3" | "q4" | "q5";
 
-const TOKEN_KEY = "lv:ws_analyze";
-
 export default function Semana() {
   const currentWeekId = getWeekId();
 
@@ -61,9 +59,6 @@ export default function Semana() {
       }
     } catch { /* ignore */ }
   }, [currentWeekId]);
-
-  // A chave da API fica no servidor; esta senha autoriza o uso dela
-  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY) ?? "");
 
   function setAnswer(key: QuestionKey, value: string) {
     setAnswers(prev => ({ ...prev, [key]: value }));
@@ -95,34 +90,18 @@ ${answers.q5}`;
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-workspace-token": token,
-        },
-        body: JSON.stringify({
-          model: "claude-sonnet-4-20250514",
-          max_tokens: 1000,
-          system: `Você é parceiro de desenvolvimento profissional de LV, coordenador de design no Banco Itaú assumindo a vaga de design lead de investimentos PJ. Contexto: 90% da experiência de investimentos ainda não existe no mobile. Maior gap é o pós-venda (sem extrato, sem rentabilidade, sem visão consolidada). LV trabalha com uma GPM e quer chegada impactante e promoção até fim de 2025. Padrão a eliminar: começa com alta energia, trava quando falta info, procrastina, entrega ótimo resultado mas gera pânico no time pelo silêncio.
-
-Analise o ritual em 3 partes curtas (sem markdown, sem asteriscos, sem títulos):
-- Padrão da semana (1-2 frases)
-- Maior risco ou bloqueio real (1-2 frases)
-- Um próximo passo concreto pra destravar (1 frase)
-
-Seja direto, fale como parceiro, sem elogios.`,
-          messages: [{ role: "user", content: respostas }],
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ respostas }),
       });
 
-      if (res.status === 401) throw new Error("Senha da análise incorreta.");
+      if (res.status === 401) throw new Error("Sessão expirada. Saia e entre de novo no Workspace.");
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({})) as { error?: { message?: string } };
-        throw new Error(errData?.error?.message || `Erro ${res.status}`);
+        const errData = await res.json().catch(() => ({})) as { error?: string };
+        throw new Error(errData?.error || `Erro ${res.status}`);
       }
 
-      sessionStorage.setItem(TOKEN_KEY, token);
-      const data = await res.json() as { content?: { text?: string }[] };
-      const aiText = data.content?.[0]?.text || "";
+      const data = await res.json() as { analysis: string };
+      const aiText = data.analysis;
       setAnalysis(aiText);
 
       const ritual: Ritual = {
@@ -168,19 +147,6 @@ Seja direto, fale como parceiro, sem elogios.`,
             />
           </div>
         ))}
-
-        {!saved && (
-          <input
-            type="password"
-            className="wsSemanaTextarea wsSemanaToken"
-            value={token}
-            onChange={e => setToken(e.target.value)}
-            placeholder="Senha da análise"
-            aria-label="Senha da análise"
-            autoComplete="off"
-            required
-          />
-        )}
 
         {error && <p className="wsSemanaError">{error}</p>}
 

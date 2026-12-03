@@ -10,7 +10,7 @@
 - `/` → portfolio público (Layout.tsx com header/nav)
 - `/about`, `/contact`, `/case/:slug` → páginas públicas
 - `/cases-admin` → CMS de cases (acessível via 3 cliques no botão Login do header)
-- `/workspace/login` → senha via `VITE_WORKSPACE_PASSWORD`
+- `/workspace/login` → senha via `WORKSPACE_PASSWORD` (checada em `api/login.ts`)
 - `/workspace/*` → protegido por WorkspaceGuard (sessionStorage `lv:ws_auth`)
 
 ## Arquivos principais
@@ -39,9 +39,9 @@
 - `lv:saved_apps` — `string[]`
 
 ## Variáveis de ambiente (.env.local)
-- `VITE_WORKSPACE_PASSWORD` — login do workspace (visível no bundle)
 - `CASES_PASSWORD` — senha dos cases (só servidor)
-- `WORKSPACE_PASSWORD` — autoriza `api/analyze.ts`; diferente da de login (só servidor)
+- `WORKSPACE_PASSWORD` — login do workspace e `api/analyze.ts` (só servidor)
+- `CMS_PASSWORD` — login de `/cases-admin` (só servidor)
 - `ANTHROPIC_API_KEY` — só servidor; nunca usar prefixo `VITE_` em segredos
 
 ## CSS — padrão de variáveis
