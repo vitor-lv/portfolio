@@ -47,7 +47,7 @@
 }
 
 .casesCmsError {
-  color: #e57373;
+  color: var(--error);
   font-size: 13px;
   margin: 0 !important;
 }
@@ -218,7 +218,7 @@
 }
 
 .casesCmsBulkBtnDanger {
-  color: #e57373;
+  color: var(--error);
   border-color: rgba(229, 115, 115, 0.4);
 }
 
@@ -356,7 +356,7 @@
   gap: 8px;
   padding: 8px 16px;
   font-size: 13px;
-  color: #000;
+  color: var(--on-accent);
   background: var(--color-accent);
   border: none;
   border-radius: 8px;
@@ -378,7 +378,7 @@
   gap: 6px;
   padding: 6px 12px;
   font-size: 12px;
-  color: #e57373;
+  color: var(--error);
   background: none;
   border: 1px solid rgba(229, 115, 115, 0.4);
   border-radius: 6px;
@@ -474,4 +474,11 @@
     width: auto;
     margin-top: 8px;
   }
+}
+
+.casesCmsPreview {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
 }

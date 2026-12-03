@@ -1,37 +1,63 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+import CaseHero from "../components/CaseHero";
 import { loadCases } from "../data/casesStorage";
 import "./CaseView.css";
 
-const PROJECT_VIEW_AUTH_KEY = "case_view_auth";
-const PASSWORD = "Alohomora!";
-
-const SLUG_TO_TITLE: Record<string, string> = {
-  "account-opening-experience": "Account Opening Experience",
-};
+type Status = "loading" | "locked" | "open" | "error";
 
 export default function CaseView() {
   const { slug } = useParams<{ slug: string }>();
-  const [authenticated, setAuthenticated] = useState(false);
+  const [status, setStatus] = useState<Status>("loading");
+  const [content, setContent] = useState<string[]>([]);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
   const [cases] = useState(loadCases);
 
-  const title = slug ? SLUG_TO_TITLE[slug] : null;
-  const project = title ? cases.find((c) => c.title === title) : null;
+  const project = slug ? cases.find((c) => c.slug === slug) : null;
+  const endpoint = `/api/case?slug=${encodeURIComponent(slug ?? "")}`;
 
+  // Se a senha já foi digitada em outro case, o cookie libera este direto
   useEffect(() => {
-    if (sessionStorage.getItem(PROJECT_VIEW_AUTH_KEY) === "1") setAuthenticated(true);
-  }, []);
+    const ctrl = new AbortController();
+    setStatus("loading");
+    fetch(endpoint, { signal: ctrl.signal })
+      .then(async (res) => {
+        if (res.status === 401) return setStatus("locked");
+        if (!res.ok) throw new Error();
+        setContent((await res.json()).content);
+        setStatus("open");
+      })
+      .catch(() => {
+        if (!ctrl.signal.aborted) setStatus("error");
+      });
+    return () => ctrl.abort();
+  }, [endpoint]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (password === PASSWORD) {
-      sessionStorage.setItem(PROJECT_VIEW_AUTH_KEY, "1");
-      setAuthenticated(true);
-    } else {
-      setError("Wrong password.");
+    setSending(true);
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (res.status === 401) {
+        setError("Wrong password.");
+      } else if (!res.ok) {
+        throw new Error();
+      } else {
+        setContent((await res.json()).content);
+        setPassword("");
+        setStatus("open");
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
     }
   };
 
@@ -48,7 +74,23 @@ export default function CaseView() {
     );
   }
 
-  if (!authenticated) {
+  if (status === "loading") return <div className="caseViewGate" aria-busy="true" />;
+
+  if (status === "error") {
+    return (
+      <div className="caseViewGate">
+        <div className="caseViewGateInner">
+          <h1>{project.title}</h1>
+          <p>Something went wrong. Please try again later.</p>
+          <Link to="/#work" className="caseViewBack">
+            ← Back to work
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (status === "locked") {
     return (
       <div className="caseViewGate">
         <div className="caseViewGateInner">
@@ -64,7 +106,7 @@ export default function CaseView() {
               className="caseViewInput"
             />
             {error && <p className="caseViewError">{error}</p>}
-            <button type="submit" className="primary caseViewBtn">
+            <button type="submit" disabled={sending} className="primary caseViewBtn">
               View project
             </button>
           </form>
@@ -84,20 +126,11 @@ export default function CaseView() {
         </Link>
       </div>
       <article className="caseViewArticle">
-        <span className="caseViewYear">{project.year}</span>
-        <h1 className="caseViewTitle">{project.title}</h1>
-        <p className="caseViewDescription">{project.description}</p>
-        <div className="caseViewTags">
-          {project.tags.map((tag) => (
-            <span key={tag} className="tag">
-              {tag}
-            </span>
-          ))}
-        </div>
+        <CaseHero project={project} />
         <div className="caseViewContent">
-          <p>
-            Project content and case study details can be added here. You can expand this section with images, process, and outcomes.
-          </p>
+          {content.map((text, i) => (
+            <p key={i}>{text}</p>
+          ))}
         </div>
       </article>
     </div>

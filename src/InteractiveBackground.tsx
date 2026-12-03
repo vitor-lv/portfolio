@@ -3,9 +3,12 @@ import { useColorScheme, hexToRgb } from "./contexts/ColorSchemeContext";
 
 export default function InteractiveBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { currentPalette } = useColorScheme();
-  const glowRgbRef = useRef(hexToRgb(currentPalette.glow));
-  glowRgbRef.current = hexToRgb(currentPalette.glow);
+  const { currentPalette, theme } = useColorScheme();
+  const glowRgbRef = useRef("");
+  const lightRef = useRef(false);
+  lightRef.current = theme === "light";
+  // No claro o brilho usa o tom vivo da paleta; o tom escuro viraria mancha
+  glowRgbRef.current = hexToRgb(lightRef.current ? (currentPalette.lightGlow ?? currentPalette.accent) : currentPalette.glow);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -112,8 +115,9 @@ export default function InteractiveBackground() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // True black base
-      ctx.fillStyle = "#000000";
+      // Base: preto no escuro, off-white no claro
+      const light = lightRef.current;
+      ctx.fillStyle = light ? "#F7F7F5" : "#000000";
       ctx.fillRect(0, 0, width, height);
 
       if (!glowCtx) return;
@@ -151,14 +155,14 @@ export default function InteractiveBackground() {
 
       // Blur (premium, not overkill)
       glowCtx.filter = "blur(60px)";
-      glowCtx.globalCompositeOperation = "screen";
+      glowCtx.globalCompositeOperation = light ? "source-over" : "screen";
 
       const glowRgb = glowRgbRef.current;
       // Glow blob (left)
-      drawGlow(b1x, b1y, r1, `rgba(${glowRgb}, `, 0.52);
+      drawGlow(b1x, b1y, r1, `rgba(${glowRgb}, `, light ? 0.85 : 0.52);
 
       // Glow blob (right)
-      drawGlow(b2x, b2y, r2, `rgba(${glowRgb}, `, 0.48);
+      drawGlow(b2x, b2y, r2, `rgba(${glowRgb}, `, light ? 0.8 : 0.48);
 
       // Bridge metaball (only when close)
       if (merge > 0.05) {
@@ -194,7 +198,7 @@ export default function InteractiveBackground() {
       glowCtx.globalCompositeOperation = "source-over";
 
       // Render glow layer (keep black dominant)
-      ctx.globalAlpha = 0.78;
+      ctx.globalAlpha = light ? 1 : 0.78;
       ctx.drawImage(glowCanvas, 0, 0);
       ctx.globalAlpha = 1;
 

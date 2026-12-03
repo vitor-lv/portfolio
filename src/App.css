@@ -6,12 +6,46 @@
   --muted: rgba(255, 255, 255, 0.6);
   --border: rgba(255, 255, 255, 0.1);
   --accent: rgba(255, 255, 255, 0.92);
+  --ink: 255, 255, 255;
+  --paper: 0, 0, 0;
+  --on-accent: #000000;
+  --error: #e57373;
   --accent-purple: #a855f7;
   /* Easter egg palette (updated on logo click) */
   --color-accent: #7EC4E1;
   --color-hero-title: #6F9EB1;
   --color-glow: #145F88;
 }
+
+/* Light mode (só portfólio; o Workspace não recebe data-theme) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F7F7F5;
+  --surface: rgba(17, 17, 17, 0.04);
+  --surface-hover: rgba(17, 17, 17, 0.07);
+  --text: rgba(17, 17, 17, 0.92);
+  --muted: rgba(17, 17, 17, 0.64);
+  --border: rgba(17, 17, 17, 0.14);
+  --accent: rgba(17, 17, 17, 0.92);
+  --ink: 17, 17, 17;
+  --paper: 247, 247, 245;
+  --on-accent: #FFFFFF;
+  --error: #B3372F;
+  --color-accent: #081C64;
+  --color-hero-title: #2746C0;
+}
+
+/* Título: parte da cor principal da paleta, em vez do preto */
+:root[data-theme="light"] .heroRefTitle {
+  background-image: linear-gradient(to right, var(--color-accent), var(--color-hero-title));
+}
+
+/* Logos são brancos: inverte no claro */
+:root[data-theme="light"] .logoImg,
+:root[data-theme="light"] .heroRefLogosImg {
+  filter: invert(1);
+}
+
 #root {
   position: relative;
   z-index: 1;
@@ -88,7 +122,7 @@ a {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(var(--paper), 0.1);
   padding: max(24px, env(safe-area-inset-top)) 0 24px 0;
   width: 100%;
   transition: transform 1.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -144,7 +178,7 @@ a {
   font-size: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
-  color: #FFFFFF;
+  color: rgb(var(--ink));
   text-decoration: none;
   background: none;
   border: none;
@@ -298,7 +332,7 @@ a {
   font-weight: 300;
   line-height: 1.4;
   letter-spacing: 0.01em;
-  color: #ffffff;
+  color: rgb(var(--ink));
   opacity: 0;
   animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -311,7 +345,7 @@ a {
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  background: linear-gradient(to right, #ffffff, var(--color-hero-title));
+  background: linear-gradient(to right, rgb(var(--ink)), var(--color-hero-title));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -329,7 +363,7 @@ a {
   font-weight: 300;
   line-height: 1.5;
   letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(var(--ink), 0.95);
   opacity: 1;
 }
 
@@ -379,7 +413,7 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(var(--ink), 0.7);
   padding: 10px;
   text-decoration: none;
   transition: color 0.1s ease;
@@ -387,7 +421,7 @@ a {
 }
 
 .heroScrollIndicator:hover {
-  color: rgba(255, 255, 255, 1);
+  color: rgba(var(--ink), 1);
 }
 
 .heroScrollIndicator svg {
@@ -440,7 +474,7 @@ a {
 
 .primary {
   background: var(--accent);
-  color: #000;
+  color: rgb(var(--paper));
 }
 
 .primary:hover {
@@ -586,8 +620,8 @@ a {
   padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  color: rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.03);
+  color: rgba(var(--ink), 0.72);
+  background: rgba(var(--ink), 0.03);
 }
 
 .cardFooter {
@@ -598,7 +632,68 @@ a {
 
 .link {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--ink), 0.8);
+}
+
+/* Selected Work: 3 cards por linha, com capa */
+@media (min-width: 820px) {
+  .workGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card.workCard {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workCardMedia {
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.workCardMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workCard:hover .workCardMedia img,
+.workCard:focus-visible .workCardMedia img {
+  opacity: 1;
+}
+
+.workCardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.workCardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.card .workCardHeader h3 {
+  margin: 0;
+}
+
+.workCardBody .tags {
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .about {
@@ -632,7 +727,7 @@ a {
   margin-top: 40px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--ink), 0.5);
   font-size: 13px;
 }
 
@@ -641,4 +736,44 @@ a {
     margin-top: 60px;
     padding-top: 22px;
   }
+}
+
+/* No claro as capas ficariam lavadas com 80% */
+:root[data-theme="light"] .workCardMedia img {
+  opacity: 1;
+}
+
+/* Botão sol/lua */
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: rgb(var(--ink));
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.themeToggle:hover {
+  opacity: 1;
+}
+
+.themeToggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* No claro, fundo dos cards mais opaco: mantém o texto legível sobre o brilho */
+:root[data-theme="light"] .workCard {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+:root[data-theme="light"] .workCard:hover {
+  background: rgba(255, 255, 255, 0.88);
 }

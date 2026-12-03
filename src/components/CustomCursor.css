@@ -1,19 +1,50 @@
+/* Só a posição: segue o mouse sem atraso */
 .customCursor {
   position: fixed;
   left: 0;
   top: 0;
   z-index: 9999;
   pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.customCursorShape {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
   border-radius: 50%;
   /* Liquid glass */
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--ink), 0.06);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--ink), 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(var(--ink), 0.08),
     0 0 20px rgba(0, 0, 0, 0.15);
-  transition: opacity 0.2s ease;
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sobre os cards: um pouco maior e mais transparente */
+.customCursor--grow .customCursorShape {
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  /* Cinza translúcido com borda dupla: visível em foto clara e escura */
+  background: rgba(128, 128, 128, 0.28);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customCursorShape {
+    transition: none;
+  }
 }
 
 /* Hide default cursor when custom cursor is active */
@@ -26,4 +57,12 @@ body.customCursorActive * {
 body.customCursorActive a,
 body.customCursorActive button {
   cursor: none !important;
+}
+
+:root[data-theme="light"] .customCursorShape {
+  border-color: rgba(17, 17, 17, 0.35);
+}
+
+:root[data-theme="light"] .customCursor--grow .customCursorShape {
+  border-color: rgba(255, 255, 255, 0.5);
 }

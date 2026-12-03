@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { loadCases, saveCases, type CaseItem } from "../data/casesStorage";
+import CaseHero from "../components/CaseHero";
+import { loadCases, saveCases, titleLines, type CaseItem } from "../data/casesStorage";
 import "./CasesCms.css";
 
 const CMS_AUTH_KEY = "cases_cms_auth";
@@ -341,6 +342,25 @@ export default function CasesCms() {
                 />
               </label>
               <label>
+                <span className="casesCmsLabel">Page title (press Enter to break the line)</span>
+                <textarea
+                  value={selected.heroTitle ?? titleLines(selected).join("\n")}
+                  onChange={(e) => updateCase(selectedIndex, "heroTitle", e.target.value)}
+                  className="casesCmsInput casesCmsTextarea"
+                  rows={2}
+                />
+              </label>
+              <label>
+                <span className="casesCmsLabel">Page image (path or URL, 16:9)</span>
+                <input
+                  type="text"
+                  value={selected.heroImage ?? ""}
+                  onChange={(e) => updateCase(selectedIndex, "heroImage", e.target.value)}
+                  placeholder="/cases/image.webp"
+                  className="casesCmsInput"
+                />
+              </label>
+              <label>
                 <span className="casesCmsLabel">Description</span>
                 <textarea
                   value={selected.description}
@@ -364,6 +384,12 @@ export default function CasesCms() {
                   className="casesCmsInput"
                 />
               </label>
+              <div>
+                <span className="casesCmsLabel">Page preview</span>
+                <div className="casesCmsPreview">
+                  <CaseHero project={selected} preview />
+                </div>
+              </div>
             </article>
           ) : (
             <p className="casesCmsEmpty">No projects. Click “Add project” to create one.</p>

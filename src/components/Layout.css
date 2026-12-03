@@ -41,7 +41,7 @@
     background: transparent;
     border: none;
     cursor: pointer;
-    color: #FFFFFF;
+    color: rgb(var(--ink));
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -72,7 +72,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    background: #000000;
+    background: var(--bg);
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease;
@@ -81,7 +81,7 @@
 
   .navMobileOpen {
     max-height: 80vh;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(var(--ink), 0.1);
   }
 
   .navMobileList {
@@ -92,7 +92,7 @@
 
   .navMobileList li {
     margin: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(var(--ink), 0.08);
   }
 
   .navMobileList li:last-child {
@@ -106,7 +106,7 @@
     font-size: 16px;
     letter-spacing: 0.02em;
     text-transform: capitalize;
-    color: #FFFFFF;
+    color: rgb(var(--ink));
     text-decoration: none;
   }
 
@@ -155,7 +155,7 @@
 }
 
 .nav a {
-  color: #FFFFFF;
+  color: rgb(var(--ink));
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -171,7 +171,7 @@
 
 /* Login (right): locked = 3 clicks to unlock */
 .navMobileLogin {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(var(--ink), 0.08);
 }
 
 .navMobileLogin .navLoginLocked,
@@ -182,7 +182,7 @@
   width: 100%;
   padding: 14px 0;
   font-size: 16px;
-  color: #FFFFFF;
+  color: rgb(var(--ink));
   text-decoration: none;
   background: none;
   border: none;
@@ -205,4 +205,14 @@
 .navMobileLogin .navLoginIcon {
   width: 16px;
   height: 16px;
+}
+
+.navMobileTheme .themeToggle {
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 14px 0;
+  justify-content: flex-start;
+  font-size: 16px;
 }

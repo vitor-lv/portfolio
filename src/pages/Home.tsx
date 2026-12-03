@@ -46,7 +46,7 @@ export default function Home() {
     if (!work) return;
     const ob = new IntersectionObserver(
       ([e]) => setWorkVisible(e.isIntersecting),
-      { threshold: 0.38, rootMargin: "-80px 0px 0px 0px" }
+      { threshold: 0.15, rootMargin: "-80px 0px 0px 0px" }
     );
     ob.observe(work);
     return () => ob.disconnect();
@@ -128,36 +128,36 @@ export default function Home() {
           <p>3 projects that represent my craft and product thinking.</p>
         </div>
 
-        <div className="grid">
+        <div className="grid workGrid">
           {cases.map((item) => {
-            const isAccountOpening = item.title === "Account Opening Experience";
+            const slug = item.slug;
             const cardContent = (
               <>
-                <div className="cardTop">
-                  <span className="year">{item.year}</span>
+                <div className="workCardMedia">
+                  {item.image && <img src={item.image} alt="" loading="lazy" />}
                 </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div className="tags">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="cardFooter">
-                  <span className="link">
-                    View case →
-                  </span>
+                <div className="workCardBody">
+                  <div className="workCardHeader">
+                    <h3>{item.title}</h3>
+                    <span className="year">{item.year}</span>
+                  </div>
+                  <p>{item.description}</p>
+                  <div className="tags">
+                    {item.tags.map((tag) => (
+                      <span key={tag} className="tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </>
             );
-            return isAccountOpening ? (
-              <Link key={item.title} to="/case/account-opening-experience" className="card cardLink">
+            return slug ? (
+              <Link key={item.title} to={`/case/${slug}`} className="card cardLink workCard" data-cursor="grow">
                 {cardContent}
               </Link>
             ) : (
-              <article key={item.title} className="card">
+              <article key={item.title} className="card workCard">
                 {cardContent}
               </article>
             );

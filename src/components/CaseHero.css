@@ -1,0 +1,66 @@
+.caseHero {
+  container-type: inline-size;
+}
+
+.caseHeroText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.caseHeroYear {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.caseHeroTitle {
+  margin: 0 0 24px;
+  font-size: clamp(1.75rem, 10.5cqw, 7rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.caseHeroTitle span {
+  display: block;
+}
+
+.caseHeroDescription {
+  max-width: 520px;
+  margin: 0 0 24px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.caseHeroTags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.caseHeroMedia {
+  aspect-ratio: 16 / 9;
+  margin-top: clamp(32px, 5cqw, 64px);
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.caseHeroMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

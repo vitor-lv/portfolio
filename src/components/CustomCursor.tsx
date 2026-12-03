@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import "./CustomCursor.css";
-
-const SIZE = 28;
 
 export default function CustomCursor() {
   const [hasPointer, setHasPointer] = useState(false);
+  const [grown, setGrown] = useState(false);
+  const { pathname } = useLocation();
   const elRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,12 +19,25 @@ export default function CustomCursor() {
 
     document.body.classList.add("customCursorActive");
 
+    let last = { x: -1, y: -1 };
+
+    // Sobre elementos com data-cursor="grow" o cursor cresce um pouco
+    const updateGrown = (target: Element | null) => {
+      setGrown(!!target?.closest?.('[data-cursor="grow"]'));
+    };
+
+    const onScroll = () => {
+      if (last.x >= 0) updateGrown(document.elementFromPoint(last.x, last.y));
+    };
+
     const onMove = (e: MouseEvent) => {
       const el = elRef.current;
       if (el) {
-        el.style.transform = `translate(${e.clientX - SIZE / 2}px, ${e.clientY - SIZE / 2}px)`;
+        el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
         el.style.opacity = "1";
       }
+      last = { x: e.clientX, y: e.clientY };
+      updateGrown(e.target as Element | null);
     };
 
     const onLeave = () => {
@@ -37,29 +51,32 @@ export default function CustomCursor() {
     };
 
     window.addEventListener("mousemove", onMove);
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     document.documentElement.addEventListener("mouseenter", onEnter);
 
     return () => {
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       document.documentElement.removeEventListener("mouseenter", onEnter);
       document.body.classList.remove("customCursorActive");
     };
   }, [hasPointer]);
 
+  // Ao trocar de página sem mover o mouse, o cursor volta ao normal
+  useEffect(() => setGrown(false), [pathname]);
+
   if (!hasPointer) return null;
 
   return (
     <div
       ref={elRef}
-      className="customCursor"
+      className={`customCursor ${grown ? "customCursor--grow" : ""}`}
       aria-hidden
-      style={{
-        width: SIZE,
-        height: SIZE,
-        opacity: 0,
-      }}
-    />
+      style={{ opacity: 0 }}
+    >
+      <div className="customCursorShape" />
+    </div>
   );
 }
