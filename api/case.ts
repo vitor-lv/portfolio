@@ -5,9 +5,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 const COOKIE = "lv_cases";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 dias
 
-const PLACEHOLDER = [
-  "Project content and case study details can be added here. You can expand this section with images, process, and outcomes.",
-];
+const PLACEHOLDER = ["Full case study coming soon."];
 
 const CONTENT: Record<string, string[]> = {
   "account-opening-experience": PLACEHOLDER,

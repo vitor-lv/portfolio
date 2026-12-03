@@ -39,6 +39,8 @@ const QUESTIONS = [
 
 type QuestionKey = "q1" | "q2" | "q3" | "q4" | "q5";
 
+const TOKEN_KEY = "lv:ws_analyze";
+
 export default function Semana() {
   const currentWeekId = getWeekId();
 
@@ -59,6 +61,9 @@ export default function Semana() {
       }
     } catch { /* ignore */ }
   }, [currentWeekId]);
+
+  // A chave da API fica no servidor; esta senha autoriza o uso dela
+  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY) ?? "");
 
   function setAnswer(key: QuestionKey, value: string) {
     setAnswers(prev => ({ ...prev, [key]: value }));
@@ -88,13 +93,11 @@ ${answers.q4}
 ${answers.q5}`;
 
     try {
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
+      const res = await fetch("/api/analyze", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-api-key": import.meta.env.VITE_ANTHROPIC_API_KEY,
-          "anthropic-version": "2023-06-01",
-          "anthropic-dangerous-direct-browser-access": "true",
+          "x-workspace-token": token,
         },
         body: JSON.stringify({
           model: "claude-sonnet-4-20250514",
@@ -111,11 +114,13 @@ Seja direto, fale como parceiro, sem elogios.`,
         }),
       });
 
+      if (res.status === 401) throw new Error("Senha da análise incorreta.");
       if (!res.ok) {
         const errData = await res.json().catch(() => ({})) as { error?: { message?: string } };
         throw new Error(errData?.error?.message || `Erro ${res.status}`);
       }
 
+      sessionStorage.setItem(TOKEN_KEY, token);
       const data = await res.json() as { content?: { text?: string }[] };
       const aiText = data.content?.[0]?.text || "";
       setAnalysis(aiText);
@@ -163,6 +168,19 @@ Seja direto, fale como parceiro, sem elogios.`,
             />
           </div>
         ))}
+
+        {!saved && (
+          <input
+            type="password"
+            className="wsSemanaTextarea wsSemanaToken"
+            value={token}
+            onChange={e => setToken(e.target.value)}
+            placeholder="Senha da análise"
+            aria-label="Senha da análise"
+            autoComplete="off"
+            required
+          />
+        )}
 
         {error && <p className="wsSemanaError">{error}</p>}
 

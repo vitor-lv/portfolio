@@ -126,3 +126,7 @@
   white-space: pre-wrap;
 }
 
+
+.wsSemanaToken {
+  min-height: 0;
+}

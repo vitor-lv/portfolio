@@ -28,7 +28,7 @@
   - Classe base de card: `.wsCard`
   - Classes de header/seção: `.wsPageHeader`, `.wsPageTitle`, `.wsPageSubtitle`, `.wsSectionTitle`, `.wsDivider`
 - `Home.tsx/css` — banner ritual, 3 métricas, streak 8 semanas, checklist
-- `Semana.tsx/css` — 5 perguntas + chamada Anthropic API direta do browser
+- `Semana.tsx/css` — 5 perguntas + análise via `api/analyze.ts` (chave só no servidor)
 - `Planos.tsx/css` — PDI, chegada 2 semanas, tabela 90 dias (tudo estático)
 - `Benchmarks.tsx/css` — chips clicáveis, salva apps em localStorage
 - `Historico.tsx/css` — lista de rituais + detalhe inline
@@ -39,8 +39,10 @@
 - `lv:saved_apps` — `string[]`
 
 ## Variáveis de ambiente (.env.local)
-- `VITE_WORKSPACE_PASSWORD`
-- `VITE_ANTHROPIC_API_KEY`
+- `VITE_WORKSPACE_PASSWORD` — login do workspace (visível no bundle)
+- `CASES_PASSWORD` — senha dos cases (só servidor)
+- `WORKSPACE_PASSWORD` — autoriza `api/analyze.ts`; diferente da de login (só servidor)
+- `ANTHROPIC_API_KEY` — só servidor; nunca usar prefixo `VITE_` em segredos
 
 ## CSS — padrão de variáveis
 ```css

@@ -31,9 +31,24 @@ const RENAMED: Record<string, string> = {
   "Payments & Pix Improvements": "Investment Funds Marketplace",
 };
 
+/** Textos dos cases antigos que podem ter ficado salvos pelo CMS */
+const OLD_DESCRIPTIONS = [
+  "Building scalable components and tokens to increase consistency across squads.",
+  "Simplifying high-frequency payment journeys with better hierarchy and microinteractions.",
+];
+
 function normalize(c: CaseItem): CaseItem {
   const title = RENAMED[c.title] ?? c.title;
-  return { ...c, title, slug: c.slug ?? CASE_SLUGS[title] };
+  const slug = c.slug ?? CASE_SLUGS[title];
+  const base = slug ? CASES.find((d) => CASE_SLUGS[d.title] === slug) : undefined;
+  const outdated = base && OLD_DESCRIPTIONS.includes(c.description);
+  return {
+    ...c,
+    title,
+    slug,
+    heroImage: c.heroImage ?? base?.heroImage,
+    ...(outdated && { description: base.description, tags: base.tags }),
+  };
 }
 
 /** Linhas do título na página interna; sem quebra definida, divide em duas equilibradas */
