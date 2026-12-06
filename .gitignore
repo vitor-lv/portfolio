@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.vercel
+
+# Conteúdo confidencial dos cases (na Vercel vai em CASES_CONTENT)
+private/
+
+# Gerados pelo build / sessões do Claude
+*.tsbuildinfo
+.claude/worktrees/

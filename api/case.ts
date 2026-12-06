@@ -1,14 +1,21 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { checkPassword, grant, hasAccess, readJson, send } from "./_auth.js";
+import type { CaseSection } from "../src/data/caseContent.js";
 
-// A senha e o conteúdo dos cases só existem no servidor: nada daqui vai para o bundle do site.
-const PLACEHOLDER = ["Full case study coming soon."];
+// A senha e o conteúdo dos cases só existem no servidor: nada disso vai para o bundle nem para o git.
+const SLUGS = ["account-opening-experience", "investments-pj", "investment-funds-marketplace"];
+const PLACEHOLDER: CaseSection[] = [{ text: ["Full case study coming soon."] }];
 
-const CONTENT: Record<string, string[]> = {
-  "account-opening-experience": PLACEHOLDER,
-  "investments-pj": PLACEHOLDER,
-  "investment-funds-marketplace": PLACEHOLDER,
-};
+/** O conteúdo real vem de CASES_CONTENT (JSON), para não ficar no repositório. */
+function loadContent(slug: string): CaseSection[] | null {
+  if (!SLUGS.includes(slug)) return null;
+  try {
+    const all = JSON.parse(process.env.CASES_CONTENT || "{}") as Record<string, CaseSection[]>;
+    return all[slug] ?? PLACEHOLDER;
+  } catch {
+    return PLACEHOLDER;
+  }
+}
 
 /** GET ?slug= devolve o conteúdo; POST ?slug= { password } libera todos os cases. */
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -16,7 +23,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   if (!secret) return send(res, 500, { error: "Not configured" });
 
   const slug = new URL(req.url ?? "/", "http://x").searchParams.get("slug") ?? "";
-  const content = Object.hasOwn(CONTENT, slug) ? CONTENT[slug] : null;
+  const content = loadContent(slug);
 
   if (req.method === "POST") {
     let password: unknown;

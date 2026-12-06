@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Outlet, NavLink } from "react-router-dom";
 import { useColorScheme } from "../contexts/ColorSchemeContext";
 import CustomCursor from "./CustomCursor";
@@ -14,18 +14,22 @@ const LockIcon = () => (
   </svg>
 );
 
-const ThemeIcon = ({ light }: { light: boolean }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    {light ? (
-      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-    ) : (
-      <>
-        <circle cx="12" cy="12" r="4" />
+/* Um ícone só: o disco cresce e é recortado (lua) enquanto os raios giram e somem */
+const ThemeIcon = ({ light }: { light: boolean }) => {
+  const id = useId();
+  return (
+    <svg className={`themeIcon ${light ? "themeIcon--moon" : ""}`} viewBox="0 0 24 24" aria-hidden>
+      <mask id={id}>
+        <rect width="24" height="24" fill="#fff" />
+        <circle className="themeIconCut" cx="12" cy="12" r="8" fill="#000" />
+      </mask>
+      <circle className="themeIconDisc" cx="12" cy="12" r="9" fill="currentColor" mask={`url(#${id})`} />
+      <g className="themeIconRays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
         <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-      </>
-    )}
-  </svg>
-);
+      </g>
+    </svg>
+  );
+};
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -84,7 +88,7 @@ export default function Layout() {
           </nav>
 
           <div className="navLoginWrapper">
-            <button type="button" className="themeToggle" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+            <button type="button" className="themeToggle" onClick={(e) => toggleTheme(e.currentTarget)} aria-label={themeLabel} title={themeLabel}>
               <ThemeIcon light={light} />
             </button>
             {loginUnlocked ? (
@@ -125,7 +129,7 @@ export default function Layout() {
             <li><a href="https://linkedin.com" target="_blank" rel="noreferrer" onClick={closeMenu}>Linkedin</a></li>
             <li><NavLink to="/contact" onClick={closeMenu}>Contact</NavLink></li>
             <li className="navMobileTheme">
-              <button type="button" className="themeToggle" onClick={toggleTheme}>
+              <button type="button" className="themeToggle" onClick={(e) => toggleTheme(e.currentTarget)}>
                 <ThemeIcon light={light} />
                 <span>{light ? "Dark mode" : "Light mode"}</span>
               </button>

@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { loadCasesForSite } from "../data/casesStorage";
+import { arrived, getReturning, openCase } from "../data/caseTransition";
+import "../components/CaseTransition.css";
 import InteractiveBackground from "../InteractiveBackground";
 
 const SCROLL_RANGE = 680;
@@ -19,7 +21,9 @@ export default function Home() {
   const heroInnerRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLAnchorElement>(null);
   const workSectionRef = useRef<HTMLElement>(null);
-  const [workVisible, setWorkVisible] = useState(false);
+  const navigate = useNavigate();
+  const [back] = useState(getReturning);
+  const [workVisible, setWorkVisible] = useState(!!back);
   const [line2Index, setLine2Index] = useState(0);
   const [cases, setCases] = useState(loadCasesForSite);
   useEffect(() => {
@@ -27,6 +31,15 @@ export default function Home() {
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
   }, []);
+
+  // Vindo de um case: volta para o ponto exato da home
+  useLayoutEffect(() => {
+    if (back) {
+      const y = back.scrollY >= 0 ? back.scrollY : (workSectionRef.current?.offsetTop ?? 0) - 100;
+      window.scrollTo({ top: y, behavior: "instant" });
+    }
+    arrived();
+  }, [back]);
 
   const line2Sentence = HERO_LINE2_SENTENCES[line2Index];
   const line2Delays = useRef<number[]>([]);
@@ -134,7 +147,7 @@ export default function Home() {
             const cardContent = (
               <>
                 <div className="workCardMedia">
-                  {item.image && <img src={item.image} alt="" loading="lazy" />}
+                  {item.image && <img src={item.image} alt="" decoding="sync" />}
                 </div>
                 <div className="workCardBody">
                   <div className="workCardHeader">
@@ -153,7 +166,7 @@ export default function Home() {
               </>
             );
             return slug ? (
-              <Link key={item.title} to={`/case/${slug}`} className="card cardLink workCard" data-cursor="grow">
+              <Link key={item.title} to={`/case/${slug}`} className="card cardLink workCard" data-cursor="grow" data-morph={back?.slug === slug ? "" : undefined} onClick={(e) => openCase(e, slug, navigate)}>
                 {cardContent}
               </Link>
             ) : (

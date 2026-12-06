@@ -41,6 +41,7 @@
 ## Variáveis de ambiente (.env.local)
 - `CASES_PASSWORD` — senha dos cases (só servidor)
 - `WORKSPACE_PASSWORD` — login do workspace e `api/analyze.ts` (só servidor)
+- `CASES_CONTENT` — JSON com o conteúdo dos cases (local: `private/cases.json`, fora do git)
 - `CMS_PASSWORD` — login de `/cases-admin` (só servidor)
 - `ANTHROPIC_API_KEY` — só servidor; nunca usar prefixo `VITE_` em segredos
 

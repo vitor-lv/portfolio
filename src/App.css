@@ -777,3 +777,73 @@ a {
 :root[data-theme="light"] .workCard:hover {
   background: rgba(255, 255, 255, 0.88);
 }
+
+/* Troca de tema: o claro abre em círculo e recolhe na volta (ver ColorSchemeContext) */
+.themeOpening::view-transition-old(root),
+.themeOpening::view-transition-new(root),
+.themeClosing::view-transition-old(root),
+.themeClosing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes themeReveal {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+  }
+}
+
+.themeOpening::view-transition-new(root) {
+  z-index: 2;
+  animation: themeReveal 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Na volta, o tema antigo (claro) fica por cima e se recolhe */
+.themeClosing::view-transition-old(root) {
+  z-index: 2;
+  animation: themeReveal 800ms cubic-bezier(0.65, 0, 0.35, 1) reverse both;
+}
+
+/* Sol que vira lua */
+.themeIcon * {
+  transform-origin: 12px 12px;
+  transition:
+    transform 600ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 300ms ease;
+}
+
+.themeIconDisc {
+  transform: scale(0.5);
+}
+
+/* Fora do disco enquanto é sol */
+.themeIconCut {
+  transform: translate(22px, -14px);
+}
+
+.themeIcon--moon .themeIconDisc {
+  transform: rotate(-12deg) scale(1);
+}
+
+.themeIcon--moon .themeIconCut {
+  transform: translate(5px, -4px);
+}
+
+.themeIcon--moon .themeIconRays {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+/* Na volta, o claro só descobre o botão no fim do recolhimento */
+.themeClosing .themeIcon * {
+  transition-delay: 480ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .themeIcon * {
+    transition: none;
+  }
+}

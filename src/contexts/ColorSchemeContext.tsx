@@ -3,9 +3,11 @@ import {
   useContext,
   useState,
   useCallback,
-  useEffect,
+  useLayoutEffect,
+  useRef,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { useLocation } from "react-router-dom";
 
 export type Theme = "dark" | "light";
@@ -18,6 +20,36 @@ function loadTheme(): Theme {
   } catch {
     return "dark";
   }
+}
+
+let lastChange = 0;
+
+/** Claro: abre em círculo a partir do botão. Escuro: o claro se recolhe de volta para o botão. */
+function changeTheme(next: Theme, apply: () => void, origin?: Element) {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !document.startViewTransition) return apply();
+
+  const box = origin?.getBoundingClientRect();
+  const x = box ? box.left + box.width / 2 : innerWidth / 2;
+  const y = box ? box.top + box.height / 2 : 0;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+  // A animação é toda em CSS (App.css), já valendo no primeiro quadro: em JS ela
+  // começava um instante depois e o tema novo piscava na tela inteira
+  const root = document.documentElement;
+  root.style.setProperty("--theme-x", `${x}px`);
+  root.style.setProperty("--theme-y", `${y}px`);
+  root.style.setProperty("--theme-r", `${radius}px`);
+  root.classList.toggle("themeOpening", next === "light");
+  root.classList.toggle("themeClosing", next === "dark");
+
+  const transition = document.startViewTransition(() => flushSync(apply));
+  // Transição interrompida (ex.: aba oculta): o tema já foi trocado
+  transition.ready.catch(() => {});
+  const id = ++lastChange;
+  transition.finished.finally(() => {
+    if (id === lastChange) root.classList.remove("themeOpening", "themeClosing");
+  });
 }
 
 export type Palette = {
@@ -77,7 +109,8 @@ type ContextValue = {
   currentPalette: Palette;
   cyclePalette: () => void;
   theme: Theme;
-  toggleTheme: () => void;
+  /** A animação abre a partir de "origin" (o botão clicado) e recolhe de volta para ele */
+  toggleTheme: (origin?: Element) => void;
 };
 
 const ColorSchemeContext = createContext<ContextValue | null>(null);
@@ -85,6 +118,8 @@ const ColorSchemeContext = createContext<ContextValue | null>(null);
 export function ColorSchemeProvider({ children }: { children: ReactNode }) {
   const [paletteIndex, setPaletteIndex] = useState(0);
   const [savedTheme, setSavedTheme] = useState<Theme>(loadTheme);
+  // Cliques rápidos: conta o último tema pedido, mesmo antes de ele ser aplicado
+  const wanted = useRef(savedTheme);
   const { pathname } = useLocation();
   // O Workspace é sempre escuro
   const theme: Theme = pathname.startsWith("/workspace") ? "dark" : savedTheme;
@@ -94,17 +129,19 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
     setPaletteIndex((i) => (i + 1) % PALETTES.length);
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    const next: Theme = savedTheme === "light" ? "dark" : "light";
-    setSavedTheme(next);
+  const toggleTheme = useCallback((origin?: Element) => {
+    const next: Theme = wanted.current === "light" ? "dark" : "light";
+    wanted.current = next;
+    changeTheme(next, () => setSavedTheme(next), origin);
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {
       // sem armazenamento: vale só nesta visita
     }
-  }, [savedTheme]);
+  }, []);
 
-  useEffect(() => {
+  // Layout effect: o tema muda dentro da captura da animação
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const light = theme === "light";
     if (light) root.dataset.theme = "light";

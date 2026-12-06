@@ -1,0 +1,83 @@
+.rolling {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rollingDigit {
+  display: inline-block;
+  height: 1.1em;
+  line-height: 1.1;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.rollingReel {
+  display: block;
+  transform: translateY(calc(var(--row) * -1.1em));
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 90ms);
+}
+
+.rollingReel > span {
+  display: block;
+  height: 1.1em;
+  text-align: center;
+}
+
+.rollingUnit {
+  margin-left: 4px;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.valueToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: -11px 0 -11px 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  vertical-align: middle;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.valueToggle:hover {
+  color: var(--text);
+}
+
+.valueToggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* O risco do olho se desenha ao esconder */
+.valueToggle line {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  transition: stroke-dashoffset 300ms ease;
+}
+
+.valueToggle[aria-pressed="true"] line {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rollingReel,
+  .valueToggle line {
+    transition: none;
+  }
+}

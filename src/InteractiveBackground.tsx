@@ -1,5 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useColorScheme, hexToRgb } from "./contexts/ColorSchemeContext";
+
+// Fora do componente: ao voltar para a home o brilho continua de onde estava
+const mouse = { x: 0.5, y: 0.5 };
+const target = { x: 0.5, y: 0.5 };
 
 export default function InteractiveBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -10,7 +14,7 @@ export default function InteractiveBackground() {
   // No claro o brilho usa o tom vivo da paleta; o tom escuro viraria mancha
   glowRgbRef.current = hexToRgb(lightRef.current ? (currentPalette.lightGlow ?? currentPalette.accent) : currentPalette.glow);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -20,8 +24,6 @@ export default function InteractiveBackground() {
     let width = 0;
     let height = 0;
 
-    const mouse = { x: 0.5, y: 0.5 };
-    const target = { x: 0.5, y: 0.5 };
 
     // Offscreen canvas for blur layer
     const glowCanvas = document.createElement("canvas");
@@ -223,7 +225,8 @@ export default function InteractiveBackground() {
       rafId = requestAnimationFrame(animate);
     };
 
-    rafId = requestAnimationFrame(animate);
+    // Primeiro quadro na hora, para o fundo não aparecer vazio
+    animate(performance.now());
 
     return () => {
       cancelAnimationFrame(rafId);

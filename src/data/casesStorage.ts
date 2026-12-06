@@ -47,6 +47,8 @@ function normalize(c: CaseItem): CaseItem {
     title,
     slug,
     heroImage: c.heroImage ?? base?.heroImage,
+    // Ano antigo dos cases de investimentos, que pode ter ficado salvo pelo CMS
+    ...(base?.year === "2026" && c.year === "2024" && { year: base.year }),
     ...(outdated && { description: base.description, tags: base.tags }),
   };
 }

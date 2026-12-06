@@ -1,0 +1,134 @@
+.caseBody {
+  max-width: 1120px;
+  margin: 72px auto 0;
+}
+
+.caseSection {
+  display: grid;
+  gap: 24px;
+  padding: 48px 0;
+  border-top: 1px solid var(--border);
+}
+
+.caseSection:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (min-width: 820px) {
+  .caseSection:not(.caseSection--full) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+}
+
+.caseSectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.caseLead {
+  max-width: 800px;
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.caseSectionTitle {
+  display: inline;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.caseText {
+  max-width: 680px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.caseStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 32px 24px;
+}
+
+.caseStatValue {
+  margin: 0 0 8px;
+  font-size: clamp(48px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-accent);
+}
+
+.caseStatLabel {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.caseItems {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .caseItems {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+.caseItems article {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.caseItems .tag {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.caseItems h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.caseItems p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.caseBody {
+  animation: caseBodyIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes caseBodyIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caseBody {
+    animation: none;
+  }
+}
+
+/* Espera a imagem descer */
+.caseViewArticle--enter .caseBody {
+  animation-delay: 800ms;
+}
