@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { CaseSection } from "../data/caseContent";
 import RollingNumber from "./RollingNumber";
+import WelcomeDemo from "./demos/WelcomeDemo";
 import "./CaseBody.css";
 
 function EyeIcon() {
@@ -52,6 +53,7 @@ export default function CaseBody({ sections }: { sections: CaseSection[] }) {
                 ))}
               </div>
             )}
+            {s.demo === "welcome" && <WelcomeDemo />}
             {s.text?.map((t, j) => (
               <p key={j} className="caseText">
                 {t}

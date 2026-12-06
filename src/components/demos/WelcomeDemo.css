@@ -1,0 +1,358 @@
+/* Tela "boas vindas" — medidas e cores do Figma (frame 333 × 740) */
+.welcomeDemo {
+  --w-ink: #000d23;
+  --w-surface: #eaeef1;
+  --w-primary: #ff6200;
+  --w-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.welcomePhone {
+  position: relative;
+  width: 333px;
+  height: 740px;
+  box-sizing: border-box;
+  border: 5px solid #ececec;
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+  color: var(--w-ink);
+  font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-align: left;
+}
+
+/* Telas muito estreitas: a tela inteira encolhe junto */
+@media (max-width: 360px) {
+  .welcomePhone {
+    zoom: 0.88;
+  }
+}
+
+.welcomeStatus {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 27.75px;
+  padding: 0 18.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.welcomeStatus img {
+  display: block;
+}
+
+.welcomeStatusIcons {
+  display: flex;
+  gap: 1.85px;
+}
+
+.welcomeTitle {
+  position: absolute;
+  top: 106px;
+  left: 22px;
+  width: 296px;
+  margin: 0;
+  font-size: 22.2px;
+  line-height: 29.6px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Ilustração: mesma caixa e posição do frame no Figma */
+.welcomeArt {
+  position: absolute;
+  top: 207.2px;
+  left: calc(50% - 4.12px);
+  width: 258.17px;
+  height: 172.11px;
+  translate: -50% 0;
+}
+
+.welcomeArt > svg {
+  position: absolute;
+  top: 0.86px;
+  left: 50.78px;
+}
+
+.welcomeCard {
+  position: absolute;
+  top: 406.08px;
+  left: 50%;
+  translate: -50% 0;
+  width: 292.3px;
+  box-sizing: border-box;
+  padding: 20.654px 13.769px;
+  border-radius: 13.769px;
+  background: var(--w-surface);
+  font-size: 13.769px;
+  line-height: 20.654px;
+}
+
+.welcomeCardLabel {
+  margin: 0 0 20.654px;
+}
+
+.welcomeSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 6.885px;
+  width: 240.96px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.welcomeStep {
+  display: flex;
+  gap: 13.769px;
+  min-height: 44.75px;
+}
+
+.welcomeStepRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10.327px;
+  width: 20.654px;
+  flex-shrink: 0;
+  padding-top: 1.7px;
+  opacity: 0.5;
+}
+
+.welcomeStepRail img {
+  display: block;
+}
+
+.welcomeStepLine {
+  flex: 1;
+  width: 1.721px;
+  border-radius: 6.885px;
+  background: var(--w-ink);
+}
+
+.welcomeStepBody {
+  display: flex;
+  flex-direction: column;
+  gap: 3.442px;
+  width: 199.65px;
+}
+
+.welcomeStepBody strong {
+  font-weight: 700;
+}
+
+.welcomeStepMuted {
+  opacity: 0.8;
+}
+
+.welcomeFooter {
+  position: absolute;
+  top: 651.2px;
+  left: 0;
+  right: 0;
+  padding: 22.2px;
+}
+
+.welcomeButton {
+  display: flex;
+  align-items: center;
+  gap: 7.4px;
+  height: 44.4px;
+  padding: 0 22.2px;
+  border-radius: 7.4px;
+  background: var(--w-primary);
+  color: #fff;
+  font-size: 14.8px;
+  line-height: 22.2px;
+  font-weight: 700;
+}
+
+.welcomeButtonIcon {
+  display: grid;
+  place-items: center;
+  width: 22.2px;
+  height: 22.2px;
+  margin-left: auto;
+}
+
+.welcomeButtonIcon img {
+  display: block;
+}
+
+.welcomeReplay {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.welcomeReplay:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+/* ── Micro interações em cadeia ───────────────────────────── */
+/* Partes da ilustração (ids do SVG exportado do Figma) */
+.welcomeArt #Vector_2 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Selo de check */
+.welcomeArt #Vector_9,
+.welcomeArt #Vector_10 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Braço e celular giram em torno do cotovelo, na base da ilustração */
+.welcomeArt :is(#Vector_3, #Vector_4, #Vector_5, #Vector_6, #Vector_7, #Vector_8, #Vector_21) {
+  transform-box: view-box;
+  transform-origin: 30px 165px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Antes de entrar na tela, tudo que anima fica esperando escondido */
+  .welcomePhone:not(.isPlaying) :is(.welcomeTitle, .welcomeCard, .welcomeStep, .welcomeArt path) {
+    opacity: 0;
+  }
+
+  .isPlaying .welcomeTitle {
+    animation: welcomeRise 600ms var(--w-ease) backwards;
+  }
+
+  /* 1. Ilustração: o fundo cresce e a Joana surge */
+  .isPlaying .welcomeArt #Vector_2 {
+    animation: welcomeGrow 700ms var(--w-ease) 150ms backwards;
+  }
+
+  .isPlaying .welcomeArt path:not(#Vector_2, #Vector_9, #Vector_10) {
+    animation: welcomeRise 700ms var(--w-ease) 300ms backwards;
+  }
+
+  /* Depois, o braço balança de leve, como quem mostra o celular */
+  .isPlaying .welcomeArt :is(#Vector_3, #Vector_4, #Vector_5, #Vector_6, #Vector_7, #Vector_8, #Vector_21) {
+    animation:
+      welcomeRise 700ms var(--w-ease) 300ms backwards,
+      welcomeSway 2.6s ease-in-out 1.6s infinite alternate;
+  }
+
+  /* 2. O check pula, e acompanha o balanço do braço */
+  .isPlaying .welcomeArt :is(#Vector_9, #Vector_10) {
+    animation:
+      welcomePop 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 900ms backwards,
+      welcomeSwayBadge 2.6s ease-in-out 1.6s infinite alternate;
+  }
+
+  /* 3. O card abre e os passos se revelam em sequência, com a linha se desenhando entre eles */
+  .isPlaying .welcomeCard {
+    animation: welcomeCardRise 600ms var(--w-ease) 1300ms backwards;
+  }
+
+  .isPlaying .welcomeStep--1 {
+    animation: welcomeSlide 550ms var(--w-ease) 1550ms backwards;
+  }
+
+  .isPlaying .welcomeStepLine {
+    transform-origin: top;
+    animation: welcomeDraw 450ms var(--w-ease) 1850ms backwards;
+  }
+
+  .isPlaying .welcomeStep--2 {
+    animation: welcomeSlide 550ms var(--w-ease) 2150ms backwards;
+  }
+
+  /* 4. A seta do botão convida a continuar */
+  .isPlaying .welcomeButtonIcon {
+    animation: welcomeNudge 1100ms var(--w-ease) 2700ms;
+  }
+}
+
+@keyframes welcomeRise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* O card já usa translate para centralizar */
+@keyframes welcomeCardRise {
+  from {
+    opacity: 0;
+    translate: -50% 12px;
+  }
+}
+
+@keyframes welcomeGrow {
+  from {
+    opacity: 0;
+    scale: 0.88;
+  }
+}
+
+@keyframes welcomePop {
+  0% {
+    opacity: 0;
+    scale: 0;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.18;
+  }
+  80% {
+    scale: 0.96;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes welcomeSway {
+  to {
+    rotate: -2deg;
+  }
+}
+
+/* Mesmo deslocamento que o giro de -2° do braço causa no ponto onde está o selo */
+@keyframes welcomeSwayBadge {
+  to {
+    translate: -4.15px -0.9px;
+  }
+}
+
+@keyframes welcomeSlide {
+  from {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+
+@keyframes welcomeDraw {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes welcomeNudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  20%,
+  60% {
+    translate: 5px 0;
+  }
+  40%,
+  80% {
+    translate: 0 0;
+  }
+}
