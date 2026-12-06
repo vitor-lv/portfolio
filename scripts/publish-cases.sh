@@ -17,7 +17,9 @@ echo "→ Atualizando CASES_CONTENT na Vercel..."
 printf '%s' "$CONTENT" | npx vercel env update CASES_CONTENT --environment production --yes >/dev/null
 
 echo "→ Buscando o deploy atual de $SITE..."
-CURRENT=$(npx vercel inspect "$SITE" 2>&1 | awk '$1 == "url" { print $2; exit }')
+# Guarda a saída inteira antes de procurar a URL (cortar o pipe no meio derruba o script)
+INSPECT=$(npx vercel inspect "$SITE" 2>&1)
+CURRENT=$(printf '%s\n' "$INSPECT" | awk '$1 == "url" { print $2 }' | head -1)
 [ -n "$CURRENT" ] || { echo "✗ Não achei o deploy de $SITE"; exit 1; }
 
 echo "→ Refazendo o deploy com o conteúdo novo..."
