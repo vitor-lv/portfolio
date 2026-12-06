@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { checkPassword, grant, readJson, send } from "./_auth.js";
+import { checkPassword, readJson, send } from "./_auth.js";
 
 /** POST { area: "cms" | "workspace", password } */
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -17,7 +17,5 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   if (!secret) return send(res, 500, { error: "Not configured" });
   if (!(await checkPassword(body.password, secret))) return send(res, 401, { error: "Wrong password" });
 
-  // O cookie do Workspace autoriza a análise com IA
-  if (body.area === "workspace") grant(res, "workspace", "/api/analyze", secret);
   return send(res, 200, { ok: true });
 }

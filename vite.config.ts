@@ -2,8 +2,8 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 
-const ROUTES = ['case', 'login', 'analyze']
-const SECRETS = ['CASES_PASSWORD', 'CMS_PASSWORD', 'WORKSPACE_PASSWORD', 'ANTHROPIC_API_KEY']
+const ROUTES = ['case', 'login']
+const SECRETS = ['CASES_PASSWORD', 'CMS_PASSWORD', 'WORKSPACE_PASSWORD']
 
 function readPrivate() {
   try {

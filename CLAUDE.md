@@ -28,7 +28,7 @@
   - Classe base de card: `.wsCard`
   - Classes de header/seção: `.wsPageHeader`, `.wsPageTitle`, `.wsPageSubtitle`, `.wsSectionTitle`, `.wsDivider`
 - `Home.tsx/css` — banner ritual, 3 métricas, streak 8 semanas, checklist
-- `Semana.tsx/css` — 5 perguntas + análise via `api/analyze.ts` (chave só no servidor)
+- `Semana.tsx/css` — 5 perguntas salvas no localStorage (análise com IA removida por enquanto)
 - `Planos.tsx/css` — PDI, chegada 2 semanas, tabela 90 dias (tudo estático)
 - `Benchmarks.tsx/css` — chips clicáveis, salva apps em localStorage
 - `Historico.tsx/css` — lista de rituais + detalhe inline
@@ -40,10 +40,10 @@
 
 ## Variáveis de ambiente (.env.local)
 - `CASES_PASSWORD` — senha dos cases (só servidor)
-- `WORKSPACE_PASSWORD` — login do workspace e `api/analyze.ts` (só servidor)
+- `WORKSPACE_PASSWORD` — login do workspace (só servidor)
 - `CASES_CONTENT` — JSON com o conteúdo dos cases (local: `private/cases.json`, fora do git)
 - `CMS_PASSWORD` — login de `/cases-admin` (só servidor)
-- `ANTHROPIC_API_KEY` — só servidor; nunca usar prefixo `VITE_` em segredos
+- Nunca usar prefixo `VITE_` em segredos: tudo com `VITE_` vai para o bundle público
 
 ## CSS — padrão de variáveis
 ```css

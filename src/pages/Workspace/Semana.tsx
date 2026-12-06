@@ -44,7 +44,6 @@ export default function Semana() {
 
   const [answers, setAnswers] = useState<Record<QuestionKey, string>>({ q1: "", q2: "", q3: "", q4: "", q5: "" });
   const [analysis, setAnalysis] = useState("");
-  const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
 
@@ -64,62 +63,26 @@ export default function Semana() {
     setAnswers(prev => ({ ...prev, [key]: value }));
   }
 
-  async function handleSubmit(e: FormEvent) {
+  // A análise com IA foi desligada por enquanto: o ritual só é salvo no navegador
+  function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (saved) return;
-    setLoading(true);
-    setError("");
 
-    const respostas = `Semana de ${currentWeekId}
-
-1. O que me propus a fazer essa semana?
-${answers.q1}
-
-2. O que não fiz — e por quê?
-${answers.q2}
-
-3. O que está travado agora?
-${answers.q3}
-
-4. Quais são os 3 próximos passos da semana que vem?
-${answers.q4}
-
-5. O que preciso comunicar pro time ou gestor?
-${answers.q5}`;
+    const ritual: Ritual = {
+      id: Date.now().toString(),
+      week_id: currentWeekId,
+      date: new Date().toISOString(),
+      ...answers,
+      analysis: "",
+    };
 
     try {
-      const res = await fetch("/api/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ respostas }),
-      });
-
-      if (res.status === 401) throw new Error("Sessão expirada. Saia e entre de novo no Workspace.");
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({})) as { error?: string };
-        throw new Error(errData?.error || `Erro ${res.status}`);
-      }
-
-      const data = await res.json() as { analysis: string };
-      const aiText = data.analysis;
-      setAnalysis(aiText);
-
-      const ritual: Ritual = {
-        id: Date.now().toString(),
-        week_id: currentWeekId,
-        date: new Date().toISOString(),
-        ...answers,
-        analysis: aiText,
-      };
-
       const existing: Ritual[] = JSON.parse(localStorage.getItem("lv:rituals") || "[]");
       const updated = [...existing.filter(r => r.week_id !== currentWeekId), ritual];
       localStorage.setItem("lv:rituals", JSON.stringify(updated));
       setSaved(true);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Erro ao analisar. Tente novamente.");
-    } finally {
-      setLoading(false);
+    } catch {
+      setError("Não foi possível salvar. Tente novamente.");
     }
   }
 
@@ -153,9 +116,9 @@ ${answers.q5}`;
         <button
           type="submit"
           className={`wsSemanaBtn${saved ? " wsSemanaBtn--saved" : ""}`}
-          disabled={saved || loading}
+          disabled={saved}
         >
-          {loading ? "Analisando..." : saved ? "Salvo ✓" : "Analisar com IA ↗"}
+          {saved ? "Salvo ✓" : "Salvar ritual"}
         </button>
       </form>
 
