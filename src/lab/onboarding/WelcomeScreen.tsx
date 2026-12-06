@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import illustration from "../../assets/demos/welcome/illustration.svg?raw";
-import iconLock from "../../assets/demos/welcome/icon-lock.svg";
-import iconMobileCheck from "../../assets/demos/welcome/icon-mobile-check.svg";
-import iconArrowRight from "../../assets/demos/welcome/icon-arrow-right.svg";
-import statusTime from "../../assets/demos/welcome/status-time.svg";
-import statusWifi from "../../assets/demos/welcome/status-wifi.svg";
-import statusSignal from "../../assets/demos/welcome/status-signal.svg";
-import statusBattery from "../../assets/demos/welcome/status-battery.svg";
-import "./WelcomeDemo.css";
+import illustration from "./assets/illustration.svg?raw";
+import iconLock from "./assets/icon-lock.svg";
+import iconMobileCheck from "./assets/icon-mobile-check.svg";
+import iconArrowRight from "./assets/icon-arrow-right.svg";
+import statusTime from "./assets/status-time.svg";
+import statusWifi from "./assets/status-wifi.svg";
+import statusSignal from "./assets/status-signal.svg";
+import statusBattery from "./assets/status-battery.svg";
+import "./WelcomeScreen.css";
 
 /**
  * Tela "boas vindas" do app (Figma: Portfolio-WEB › boas vindas), recriada para o case.
  * Quando entra na tela, roda em cadeia: ilustração → selo de check → passos → seta do botão.
  * A ilustração entra inline (sem alterar o SVG) para o CSS animar o selo e o braço separados.
  */
-export default function WelcomeDemo() {
+export default function WelcomeScreen() {
   const ref = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   // Trocar a key remonta a tela e recomeça a sequência

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 import { ColorSchemeProvider } from "./contexts/ColorSchemeContext";
@@ -21,6 +22,9 @@ import Stakeholders from "./pages/Workspace/Stakeholders";
 import UmaUm from "./pages/Workspace/UmaUm";
 import Dados from "./pages/Workspace/Dados";
 
+// Laboratório de protótipos: só existe no dev server, nunca entra no site publicado
+const Lab = import.meta.env.DEV ? lazy(() => import("./lab/Lab")) : null;
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -34,6 +38,16 @@ export default function App() {
             <Route path="case/:slug" element={<CaseView />} />
           </Route>
 
+          {Lab && (
+            <Route
+              path="/lab/*"
+              element={
+                <Suspense fallback={null}>
+                  <Lab />
+                </Suspense>
+              }
+            />
+          )}
           <Route path="/workspace/login" element={<WorkspaceLogin />} />
           <Route path="/workspace" element={<WorkspaceGuard />}>
             <Route index element={<Navigate to="/workspace/home" replace />} />

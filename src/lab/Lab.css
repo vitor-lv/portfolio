@@ -1,0 +1,55 @@
+.lab {
+  min-height: 100vh;
+  padding: 48px 24px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.labTitle {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.labNote {
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.labList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.labList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.labList a {
+  color: var(--text);
+}
+
+.labList span {
+  color: var(--muted);
+}
+
+.labBack {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}

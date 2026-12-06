@@ -1,0 +1,46 @@
+import { Link, Route, Routes } from "react-router-dom";
+import WelcomeScreen from "./onboarding/WelcomeScreen";
+import "./Lab.css";
+
+/** Protótipos guardados para uso futuro. Só abre em localhost:5173/lab. */
+const ITEMS = [{ path: "boas-vindas", title: "Boas-vindas", note: "Onboarding · Figma Portfolio-WEB", Screen: WelcomeScreen }];
+
+export default function Lab() {
+  return (
+    <div className="lab">
+      <Routes>
+        <Route
+          index
+          element={
+            <>
+              <h1 className="labTitle">Lab</h1>
+              <p className="labNote">Protótipos locais. Não aparecem no site publicado.</p>
+              <ul className="labList">
+                {ITEMS.map((it) => (
+                  <li key={it.path}>
+                    <Link to={it.path}>{it.title}</Link>
+                    <span>{it.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          }
+        />
+        {ITEMS.map(({ path, Screen }) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <>
+                <Link to="/lab" className="labBack">
+                  ← Lab
+                </Link>
+                <Screen />
+              </>
+            }
+          />
+        ))}
+      </Routes>
+    </div>
+  );
+}

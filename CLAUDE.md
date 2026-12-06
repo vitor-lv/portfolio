@@ -12,6 +12,7 @@
 - `/cases-admin` → CMS de cases (acessível via 3 cliques no botão Login do header)
 - `/workspace/login` → senha via `WORKSPACE_PASSWORD` (checada em `api/login.ts`)
 - `/workspace/*` → protegido por WorkspaceGuard (sessionStorage `lv:ws_auth`)
+- `/lab/*` → protótipos guardados (`src/lab/`); **só existe no dev server**, não entra no build
 
 ## Arquivos principais
 - `src/App.tsx` — rotas

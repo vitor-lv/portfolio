@@ -5,6 +5,4 @@ export type CaseSection = {
   text?: string[];
   stats?: { value: string; unit: string; label: string }[];
   items?: { tag?: string; title: string; text: string }[];
-  /** Tela animada do produto, feita em código (src/components/demos) */
-  demo?: "welcome";
 };
