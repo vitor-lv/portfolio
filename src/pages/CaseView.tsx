@@ -1,9 +1,11 @@
 import { useState, useEffect, useLayoutEffect } from "react";
+import { flushSync } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { arrived, closeCase, isEntering } from "../data/caseTransition";
 import "../components/CaseTransition.css";
 import CaseBody from "../components/CaseBody";
 import CaseHero from "../components/CaseHero";
+import CaseGate from "../components/CaseGate";
 import type { CaseSection } from "../data/caseContent";
 import { loadCases } from "../data/casesStorage";
 import "./CaseView.css";
@@ -42,6 +44,8 @@ export default function CaseView() {
   const project = slug ? cases.find((c) => c.slug === slug) : null;
   const navigate = useNavigate();
   const [enter] = useState(isEntering);
+  /** Liberado pela tela de senha: a transição já anima a capa, sem repetir a entrada */
+  const [viaGate, setViaGate] = useState(false);
   const endpoint = `/api/case?slug=${encodeURIComponent(slug ?? "")}`;
 
   useLayoutEffect(() => {
@@ -69,6 +73,24 @@ export default function CaseView() {
     return () => ctrl.abort();
   }, [endpoint]);
 
+  /** Da tela de senha para o case: a capa cresce até virar o topo da página */
+  const reveal = (show: () => void) => {
+    const root = document.documentElement;
+    const animate =
+      !!document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!animate) {
+      show();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    root.classList.add("caseNav");
+    const t = document.startViewTransition(() => {
+      flushSync(show);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    t.finished.finally(() => root.classList.remove("caseNav"));
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -84,10 +106,14 @@ export default function CaseView() {
       } else if (!res.ok) {
         throw new Error();
       } else {
-        setContent((await res.json()).content);
-        setPassword("");
+        const sections = (await res.json()).content as CaseSection[];
         writeHint(true);
-        setStatus("open");
+        reveal(() => {
+          setContent(sections);
+          setPassword("");
+          setViaGate(true);
+          setStatus("open");
+        });
       }
     } catch {
       setError("Something went wrong. Please try again.");
@@ -116,35 +142,23 @@ export default function CaseView() {
           ← Selected Work
         </Link>
       </div>
-      <article className={`caseViewArticle ${enter ? "caseViewArticle--enter" : ""}`}>
-        <CaseHero project={project} enter={enter} locked={status === "locked" || status === "error"}>
-          {status === "locked" && (
-            <form className="caseUnlock" onSubmit={handleLogin}>
-              <p>This project is protected. Enter the password to view.</p>
-              <div className="caseUnlockRow">
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Password"
-                  aria-label="Password"
-                  className="caseViewInput"
-                />
-                <button type="submit" disabled={sending} className="primary caseViewBtn">
-                  View project
-                </button>
-              </div>
-              {error && (
-                <p className="caseViewError" role="alert">
-                  {error}
-                </p>
-              )}
-            </form>
-          )}
-          {status === "error" && <p className="caseUnlock">Something went wrong. Please try again later.</p>}
-        </CaseHero>
-        {status === "open" && <CaseBody sections={content} />}
-      </article>
+      {status === "locked" || status === "error" ? (
+        <CaseGate
+          project={project}
+          enter={enter}
+          failed={status === "error"}
+          password={password}
+          onPassword={setPassword}
+          error={error}
+          sending={sending}
+          onSubmit={handleLogin}
+        />
+      ) : (
+        <article className={`caseViewArticle ${enter && !viaGate ? "caseViewArticle--enter" : ""}`}>
+          <CaseHero project={project} enter={enter && !viaGate} />
+          {status === "open" && <CaseBody sections={content} />}
+        </article>
+      )}
     </div>
   );
 }

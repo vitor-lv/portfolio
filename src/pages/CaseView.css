@@ -100,26 +100,3 @@
     padding-right: 0;
   }
 }
-
-.caseUnlock {
-  width: 100%;
-  max-width: 420px;
-  margin: 32px 0 0;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.caseUnlock p {
-  margin: 0 0 12px;
-}
-
-.caseUnlockRow {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.caseUnlockRow .caseViewBtn {
-  flex-shrink: 0;
-  border: none;
-}

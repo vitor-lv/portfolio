@@ -1,0 +1,138 @@
+.caseGate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: clamp(8px, 4vh, 48px) 0 64px;
+  box-sizing: border-box;
+}
+
+/* Prévia da capa, desfocada: dá para reconhecer o projeto sem ver o conteúdo */
+.caseGateMedia.caseHeroMedia {
+  width: 100%;
+  margin-top: 0;
+  display: grid;
+  place-items: center;
+}
+
+.caseGateMedia img {
+  position: absolute;
+  inset: 0;
+  filter: blur(18px);
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+.caseGateLock {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.caseGateLock svg {
+  width: 20px;
+  height: 20px;
+}
+
+.caseGateText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 32px;
+  text-align: center;
+}
+
+.caseGateBadge {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.caseGateTitle {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.caseGateLead {
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.caseGateForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.caseGateForm .caseViewBtn {
+  width: 100%;
+  border: none;
+}
+
+.caseGateForm .caseViewBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.caseGateForm .caseViewError {
+  text-align: center;
+}
+
+.caseGateHelp {
+  margin: 24px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.caseGateHelp a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Vindo do card: a capa já chega pela transição; o texto surge logo depois */
+.caseGate--enter .caseGateText > * {
+  animation: caseGateIn 550ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.caseGate--enter .caseGateText > :nth-child(1) { animation-delay: 380ms; }
+.caseGate--enter .caseGateText > :nth-child(2) { animation-delay: 440ms; }
+.caseGate--enter .caseGateText > :nth-child(3) { animation-delay: 500ms; }
+.caseGate--enter .caseGateText > :nth-child(4) { animation-delay: 560ms; }
+.caseGate--enter .caseGateText > :nth-child(5) { animation-delay: 620ms; }
+
+@keyframes caseGateIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caseGate--enter .caseGateText > * {
+    animation: none;
+  }
+}
