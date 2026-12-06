@@ -41,7 +41,8 @@
 ## Variáveis de ambiente (.env.local)
 - `CASES_PASSWORD` — senha dos cases (só servidor)
 - `WORKSPACE_PASSWORD` — login do workspace (só servidor)
-- `CASES_CONTENT` — JSON com o conteúdo dos cases (local: `private/cases.json`, fora do git)
+- `CASES_CONTENT` — JSON com o conteúdo dos cases (local: `private/cases.json`, fora do git).
+  Depois de editar o arquivo, `npm run cases:publish` atualiza a variável na Vercel e refaz o deploy atual
 - `CMS_PASSWORD` — login de `/cases-admin` (só servidor)
 - Nunca usar prefixo `VITE_` em segredos: tudo com `VITE_` vai para o bundle público
 
@@ -59,6 +60,9 @@
 1. Commitar todas as mudanças antes de deployar (`git add` + `git commit`)
 2. Fazer push pro GitHub (`git push origin main`)
 3. Deployar com `npx vercel --prod` (projeto `vite-react`, domínio `vitorlv.com`)
+
+> ⚠️ O projeto `vite-react` está ligado ao GitHub: **todo push no `main` já vira deploy de produção**.
+> Antes de dar push, confira se as variáveis de ambiente que o código novo usa já estão na Vercel.
 
 > ⚠️ Nunca deployar sem commitar antes — o source real do site está no git,
 > e deploys sem commit deixam o código fora de sincronia com o que está no ar.
