@@ -1,6 +1,6 @@
 .caseViewGate,
 .caseView {
-  min-height: 60vh;
+  min-height: calc(60vh / var(--z));
   padding: 32px 24px;
 }
 

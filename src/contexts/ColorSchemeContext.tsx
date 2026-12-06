@@ -37,9 +37,10 @@ function changeTheme(next: Theme, apply: () => void, origin?: Element) {
   // A animação é toda em CSS (App.css), já valendo no primeiro quadro: em JS ela
   // começava um instante depois e o tema novo piscava na tela inteira
   const root = document.documentElement;
-  root.style.setProperty("--theme-x", `${x}px`);
-  root.style.setProperty("--theme-y", `${y}px`);
-  root.style.setProperty("--theme-r", `${radius}px`);
+  // Em porcentagem da tela: assim o círculo sai do botão mesmo com o zoom de monitores grandes
+  root.style.setProperty("--theme-x", `${(x / innerWidth) * 100}%`);
+  root.style.setProperty("--theme-y", `${(y / innerHeight) * 100}%`);
+  root.style.setProperty("--theme-r", `${(radius / (Math.hypot(innerWidth, innerHeight) / Math.SQRT2)) * 100}%`);
   root.classList.toggle("themeOpening", next === "light");
   root.classList.toggle("themeClosing", next === "dark");
 

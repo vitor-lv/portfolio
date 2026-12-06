@@ -1,5 +1,5 @@
 .casesCmsGate {
-  min-height: 60vh;
+  min-height: calc(60vh / var(--z));
   display: flex;
   align-items: center;
   justify-content: center;

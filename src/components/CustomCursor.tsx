@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { pageZoom } from "../pageZoom";
 import "./CustomCursor.css";
 
 export default function CustomCursor() {
@@ -33,7 +34,8 @@ export default function CustomCursor() {
     const onMove = (e: MouseEvent) => {
       const el = elRef.current;
       if (el) {
-        el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        const z = pageZoom();
+        el.style.transform = `translate(${e.clientX / z}px, ${e.clientY / z}px)`;
         el.style.opacity = "1";
       }
       last = { x: e.clientX, y: e.clientY };

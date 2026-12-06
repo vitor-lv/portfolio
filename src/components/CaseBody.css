@@ -31,7 +31,7 @@
 .caseLead {
   max-width: 800px;
   margin: 0;
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(28px, calc(4vw / var(--z)), 44px);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -61,7 +61,7 @@
 
 .caseStatValue {
   margin: 0 0 8px;
-  font-size: clamp(48px, 6vw, 72px);
+  font-size: clamp(48px, calc(6vw / var(--z)), 72px);
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--color-accent);

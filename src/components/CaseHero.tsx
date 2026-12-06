@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { titleLines, type CaseItem } from "../data/casesStorage";
+import { pageZoom } from "../pageZoom";
 import "./CaseHero.css";
 
 /** Topo da página do case. Também é a prévia do CMS, para os dois ficarem sempre iguais. */
@@ -22,7 +23,7 @@ export default function CaseHero({ project, preview, locked, enter, children }: 
     const text = textRef.current;
     const media = mediaRef.current;
     if (!enter || !text || !media) return;
-    const shift = media.getBoundingClientRect().top - text.getBoundingClientRect().top;
+    const shift = (media.getBoundingClientRect().top - text.getBoundingClientRect().top) / pageZoom();
     const animations = [
       media.animate([{ transform: `translateY(${-shift}px)` }, { transform: "none" }], {
         duration: 750,

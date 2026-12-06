@@ -64,8 +64,9 @@ export default function InteractiveBackground() {
 
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      // Em CSS, a tela inteira (o zoom de monitores grandes não pode esticar o canvas)
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       glowCanvas.width = width * dpr;
