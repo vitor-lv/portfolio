@@ -2,7 +2,7 @@ import type { CaseItem } from "./casesStorage";
 
 export const CASES: CaseItem[] = [
   {
-    title: "Investment Funds Marketplace",
+    title: "Investment Fund Marketplace",
     image: "/cases/investment-funds.jpg",
     heroImage: "/cases/investment-funds.jpg",
     heroCompare: {
@@ -12,40 +12,40 @@ export const CASES: CaseItem[] = [
       afterAlt: "After: curated suggestions titled by what each fund delivers, like Highest liquidity",
     },
     description:
-      "Making it easier for businesses to compare funds by risk, return and liquidity.",
+      "Helping businesses discover, compare, and manage investment funds based on risk, returns, and liquidity.",
     tags: ["Product Design", "Investments", "Fintech"],
     pt: {
       title: "Vitrine de Fundos de Investimento",
-      description: "Facilitando para empresas a comparação de fundos por risco, retorno e liquidez.",
+      description: "Ajudando empresas a encontrar, comparar e acompanhar fundos de investimento com base em risco, rentabilidade e liquidez.",
     },
     year: "2026",
   },
   {
     title: "Account Opening Experience",
     description:
-      "Turning personal clients into business clients with a near-seamless account opening.",
+      "Helping personal banking clients open a business account with minimal friction.",
     tags: ["Product Design", "UX", "Mobile"],
     pt: {
       title: "Abertura de Conta PJ",
-      description: "Transformando clientes pessoa física em clientes PJ com uma abertura de conta quase sem atrito.",
+      description: "Facilitando a abertura de contas PJ para clientes pessoa física, com menos etapas e atritos.",
     },
     year: "2025",
     image: "/cases/account-opening.webp",
     heroImage: "/cases/account-opening.webp",
   },
   {
-    title: "PJ Onboarding",
-    // Curto: fica numa linha só na página interna
+    title: "Business Account Onboarding",
+    // Curto: fica numa linha só na página interna (o conteúdo interno não muda com o título do card)
     heroTitle: "PJ Onboarding",
     image: "/cases/pj-onboarding.jpg",
     heroImage: "/cases/pj-onboarding.jpg",
     description:
-      "Turning a newly opened business account into an active one, with one-click setup steps.",
+      "Helping businesses activate newly opened accounts with one-click setup steps.",
     tags: ["Product Design", "Onboarding", "Mobile"],
     pt: {
       title: "Onboarding PJ",
       heroTitle: "Onboarding PJ",
-      description: "Transformando uma conta PJ recém-aberta em uma conta ativa, com passos de configuração em um clique.",
+      description: "Ajudando empresas a ativar suas novas contas PJ com etapas de configuração em um clique.",
     },
     year: "2025",
   },

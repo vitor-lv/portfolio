@@ -109,6 +109,7 @@
 .caseViewBackLink,
 .caseHeroText,
 .caseBody,
+.caseMore,
 .caseGateText {
   transition:
     opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -119,6 +120,7 @@
 .caseView--swapping .caseViewBackLink,
 .caseView--swapping .caseHeroText,
 .caseView--swapping .caseBody,
+.caseView--swapping .caseMore,
 .caseView--swapping .caseGateText {
   opacity: 0;
   filter: blur(6px);

@@ -10,6 +10,8 @@ export type CaseSection = {
   stats?: { value: string; unit: string; label: string }[];
   /** Lista curta, uma ideia por linha */
   bullets?: string[];
+  /** Parágrafos depois da lista, para fechar a seção */
+  textAfter?: string[];
   /** Citação em destaque */
   quote?: { text: string; source?: string };
   items?: { tag?: string; title: string; text: string }[];

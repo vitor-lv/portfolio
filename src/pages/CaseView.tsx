@@ -10,6 +10,7 @@ import type { CaseSection } from "../data/caseContent";
 import { loadCases } from "../data/casesStorage";
 import { loadCaseLang, localizeCase, saveCaseLang, tr, type CaseLang } from "../data/caseLang";
 import LangSwitch from "../components/LangSwitch";
+import CaseMore from "../components/CaseMore";
 import "./CaseView.css";
 
 type Status = "loading" | "locked" | "open" | "error";
@@ -65,9 +66,15 @@ export default function CaseView() {
   };
   useEffect(() => () => clearTimeout(swapTimer.current), []);
 
+  // Trocar de case pelo fim da página: não mostra o corpo do case anterior com o topo do novo
+  const shownSlug = useRef(slug);
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     arrived();
+    if (shownSlug.current !== slug) {
+      shownSlug.current = slug;
+      setContent([]);
+    }
   }, [slug]);
 
   // Se a senha já foi digitada em outro case, o cookie libera este direto
@@ -179,7 +186,12 @@ export default function CaseView() {
       ) : (
         <article className={`caseViewArticle ${enter && !viaGate ? "caseViewArticle--enter" : ""}`}>
           <CaseHero project={project} enter={enter && !viaGate} lang={lang} />
-          {status === "open" && <CaseBody sections={content} lang={lang} />}
+          {status === "open" && content.length > 0 && (
+            <>
+              <CaseBody sections={content} lang={lang} />
+              <CaseMore cases={cases} current={slug} lang={lang} />
+            </>
+          )}
         </article>
       )}
     </div>

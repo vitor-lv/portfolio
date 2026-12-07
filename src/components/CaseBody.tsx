@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import type { CaseSection } from "../data/caseContent";
 import RollingNumber from "./RollingNumber";
 import BeforeAfter from "./BeforeAfter";
@@ -8,21 +8,9 @@ import "./CaseBody.css";
 // Só baixa o protótipo quando o case usa
 const CompareScreen = lazy(() => import("./demos/compare/CompareScreen"));
 
-function EyeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-      <circle cx="12" cy="12" r="3" />
-      <line x1="3" y1="3" x2="21" y2="21" />
-    </svg>
-  );
-}
-
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 export default function CaseBody({ sections, lang = "en" }: { sections: CaseSection[]; lang?: CaseLang }) {
-  // Como nos apps de banco: um olho esconde todos os valores de uma vez
-  const [hidden, setHidden] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   // Cada seção surge ao entrar na tela, como numa landing page
@@ -57,18 +45,6 @@ export default function CaseBody({ sections, lang = "en" }: { sections: CaseSect
               {s.title && (
                 <div>
                   <h2 className="caseSectionTitle">{s.title}</h2>
-                  {s.stats && (
-                    <button
-                      type="button"
-                      className="valueToggle"
-                      onClick={() => setHidden((h) => !h)}
-                      aria-pressed={hidden}
-                      aria-label={tr(lang, "Hide values", "Esconder valores")}
-                      title={hidden ? tr(lang, "Show values", "Mostrar valores") : tr(lang, "Hide values", "Esconder valores")}
-                    >
-                      <EyeIcon />
-                    </button>
-                  )}
                 </div>
               )}
             </header>
@@ -79,7 +55,7 @@ export default function CaseBody({ sections, lang = "en" }: { sections: CaseSect
                 {s.stats.map((n) => (
                   <div key={n.label}>
                     <p className="caseStatValue">
-                      <RollingNumber value={n.value} unit={n.unit} hidden={hidden} />
+                      <RollingNumber value={n.value} unit={n.unit} />
                     </p>
                     <p className="caseStatLabel">{n.label}</p>
                   </div>
@@ -112,6 +88,11 @@ export default function CaseBody({ sections, lang = "en" }: { sections: CaseSect
                 ))}
               </ul>
             )}
+            {s.textAfter?.map((t, j) => (
+              <p key={j} className="caseText">
+                {t}
+              </p>
+            ))}
             {s.quote && (
               <figure className="caseQuote">
                 <blockquote>“{s.quote.text}”</blockquote>
@@ -121,7 +102,7 @@ export default function CaseBody({ sections, lang = "en" }: { sections: CaseSect
             {s.compare && <BeforeAfter {...s.compare} labels={[tr(lang, "Before", "Antes"), tr(lang, "After", "Depois")]} />}
             {s.demo === "compare-funds" && (
               <Suspense fallback={<div className="caseDemoSlot" />}>
-                <CompareScreen caption={tr(lang, "Tap two funds to compare them", "Toque em dois fundos para compará-los")} />
+                <CompareScreen caption={tr(lang, "Select two funds to compare them.", "Selecione dois fundos para compará-los.")} />
               </Suspense>
             )}
             {s.image && (

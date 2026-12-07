@@ -39,45 +39,8 @@
   white-space: nowrap;
 }
 
-.valueToggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin: -11px 0 -11px 4px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--muted);
-  vertical-align: middle;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.valueToggle:hover {
-  color: var(--text);
-}
-
-.valueToggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* O risco do olho se desenha ao esconder */
-.valueToggle line {
-  stroke-dasharray: 28;
-  stroke-dashoffset: 28;
-  transition: stroke-dashoffset 300ms ease;
-}
-
-.valueToggle[aria-pressed="true"] line {
-  stroke-dashoffset: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .rollingReel,
-  .valueToggle line {
+  .rollingReel {
     transition: none;
   }
 }

@@ -25,15 +25,17 @@ export type CaseItem = {
 /** Título do case -> endereço em /case/:slug */
 export const CASE_SLUGS: Record<string, string> = {
   "Account Opening Experience": "account-opening-experience",
-  "PJ Onboarding": "pj-onboarding",
-  "Investment Funds Marketplace": "investment-funds-marketplace",
+  "Business Account Onboarding": "pj-onboarding",
+  "Investment Fund Marketplace": "investment-funds-marketplace",
 };
 
 /** Cases renomeados no código: atualiza o título em dados já salvos pelo CMS */
 const RENAMED: Record<string, string> = {
-  "Design System Foundations": "PJ Onboarding",
-  "Investments PJ": "PJ Onboarding",
-  "Payments & Pix Improvements": "Investment Funds Marketplace",
+  "Design System Foundations": "Business Account Onboarding",
+  "Investments PJ": "Business Account Onboarding",
+  "PJ Onboarding": "Business Account Onboarding",
+  "Payments & Pix Improvements": "Investment Fund Marketplace",
+  "Investment Funds Marketplace": "Investment Fund Marketplace",
 };
 
 /** Textos dos cases antigos que podem ter ficado salvos pelo CMS */
@@ -42,9 +44,14 @@ const OLD_DESCRIPTIONS = [
   "Simplifying high-frequency payment journeys with better hierarchy and microinteractions.",
   "Redesigning onboarding flows to improve clarity, conversion and user confidence.",
   "Helping businesses discover their investor profile and put idle cash to work with clarity.",
+  "Making it easier for businesses to compare funds by risk, return and liquidity.",
+  "Turning personal clients into business clients with a near-seamless account opening.",
+  "Turning a newly opened business account into an active one, with one-click setup steps.",
 ];
 
-const OLD_COVER = "/cases/investments-pj.webp";
+/** Capas que já saíram do site e podem ter ficado salvas pelo CMS: dão lugar à capa atual */
+const OLD_COVERS = ["/cases/investments-pj.webp", "/cases/investment-funds.webp"];
+const isOld = (src?: string) => !src || OLD_COVERS.includes(src);
 
 function normalize(c: CaseItem): CaseItem {
   const title = RENAMED[c.title] ?? c.title;
@@ -56,9 +63,8 @@ function normalize(c: CaseItem): CaseItem {
     title,
     slug,
     heroTitle: c.heroTitle ?? base?.heroTitle,
-    // Capa do antigo case Investments PJ, que pode ter ficado salva pelo CMS
-    ...(base && c.image === OLD_COVER && { image: base.image }),
-    heroImage: c.heroImage && c.heroImage !== OLD_COVER ? c.heroImage : base?.heroImage,
+    image: isOld(c.image) ? (base?.image ?? c.image) : c.image,
+    heroImage: isOld(c.heroImage) ? base?.heroImage : c.heroImage,
     heroCompare: base?.heroCompare,
     pt: base?.pt,
     // Ano antigo dos cases de investimentos, que pode ter ficado salvo pelo CMS
