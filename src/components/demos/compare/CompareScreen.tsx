@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePhoneScale } from "../usePhoneScale";
 import checkboxOff from "./assets/checkbox-off.svg";
 import checkboxOn from "./assets/checkbox-on.svg";
@@ -160,6 +160,47 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
   const full = selected.length === MAX;
   const scale = usePhoneScale(PHONE_HEIGHT, PHONE_MARGIN);
 
+  // Ao aparecer no scroll: a tela entra e um dedo "fantasma" marca um fundo,
+  // para mostrar que o protótipo responde ao toque. Qualquer toque da pessoa interrompe.
+  const phone = useRef<HTMLDivElement>(null);
+  const timers = useRef<number[]>([]);
+  const [seen, setSeen] = useState(false);
+  const [touch, setTouch] = useState<{ id: string; press: boolean } | null>(null);
+
+  const stopDemo = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setTouch(null);
+  };
+
+  useEffect(() => {
+    const el = phone.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        setSeen(true);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
+        // Marca só o primeiro fundo: o segundo fica para a pessoa escolher
+        const id = FUNDS[0].id;
+        at(1300, () => setTouch({ id, press: false }));
+        at(1750, () => {
+          setTouch({ id, press: true });
+          setSelected((prev) => (prev.includes(id) || prev.length >= MAX ? prev : [...prev, id]));
+        });
+        at(2150, () => setTouch(null));
+      },
+      { threshold: 0.55 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.current.forEach(clearTimeout);
+    };
+  }, []);
+
   const toggle = (id: string) => {
     // Atualização funcional: toques rápidos seguidos não se atropelam
     setSelected((prev) => {
@@ -191,8 +232,8 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
   return (
     <figure className="cmpDemo">
       <GlassFilter />
-      <div className="cmpPhone" style={{ zoom: scale }}>
-        <div className={`cmpScreen${comparing ? " isComparing" : ""}`}>
+      <div className="cmpPhone" ref={phone} style={{ zoom: scale }} onPointerDownCapture={stopDemo}>
+        <div className={`cmpScreen${seen ? " isIn" : ""}${comparing ? " isComparing" : ""}`}>
           <div className="cmpScroll" aria-hidden={comparing}>
             <div className="cmpSearch" aria-hidden>
               <img src={search} alt="" width={24} height={24} />
@@ -213,6 +254,7 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
               {FUNDS.map((f) => {
                 const on = selected.includes(f.id);
                 const locked = full && !on;
+                const touched = touch?.id === f.id;
                 return (
                   <li key={f.id}>
                     <div
@@ -220,7 +262,7 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
                       aria-checked={on}
                       aria-disabled={locked}
                       tabIndex={0}
-                      className={`cmpCard${on ? " isOn" : ""}${locked ? " isLocked" : ""}`}
+                      className={`cmpCard${on ? " isOn" : ""}${locked ? " isLocked" : ""}${touched && touch.press ? " isPressing" : ""}`}
                       onClick={() => toggle(f.id)}
                       onKeyDown={(e) => {
                         if (e.key === " " || e.key === "Enter") {
@@ -254,6 +296,7 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
                           </div>
                         ))}
                       </dl>
+                      {touched && <span key={String(touch.press)} className={`cmpTouch${touch.press ? " isPress" : ""}`} aria-hidden />}
                       <div className="cmpMore">
                         <span>Conhecer</span>
                         <img src={arrowRightSmall} alt="" width={5.35} height={5.35} />

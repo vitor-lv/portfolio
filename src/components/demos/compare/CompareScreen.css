@@ -775,3 +775,105 @@
     transition-duration: 0ms !important;
   }
 }
+
+/* ── Entrada no scroll e dedo de demonstração ───────────── */
+.cmpScreen .cmpSearch,
+.cmpScreen .cmpHead,
+.cmpScreen .cmpList > li,
+.cmpScreen .cmpFooter {
+  opacity: 0;
+}
+
+.cmpScreen.isIn .cmpSearch,
+.cmpScreen.isIn .cmpHead,
+.cmpScreen.isIn .cmpList > li {
+  opacity: 1;
+  animation: cmpRise 700ms var(--c-ease) backwards;
+}
+
+.cmpScreen.isIn .cmpHead { animation-delay: 80ms; }
+.cmpScreen.isIn .cmpList > li:nth-child(1) { animation-delay: 180ms; }
+.cmpScreen.isIn .cmpList > li:nth-child(2) { animation-delay: 270ms; }
+.cmpScreen.isIn .cmpList > li:nth-child(3) { animation-delay: 360ms; }
+
+@keyframes cmpRise {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+}
+
+.cmpScreen.isIn .cmpFooter {
+  opacity: 1;
+  animation: cmpFooterIn 800ms var(--c-ease) 420ms backwards;
+}
+
+@keyframes cmpFooterIn {
+  from {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+
+/* Toque simulado: o card afunda como no :active */
+.cmpCard.isPressing {
+  scale: 0.975;
+}
+
+.cmpTouch {
+  position: absolute;
+  top: 46%;
+  left: 62%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: rgba(0, 13, 60, 0.18);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  outline: 1.5px solid rgba(0, 13, 60, 0.25);
+  pointer-events: none;
+  animation: cmpTouchIn 420ms var(--c-ease) both;
+}
+
+.cmpTouch.isPress {
+  animation: cmpTouchPress 400ms var(--c-ease) both;
+}
+
+/* Onda que sai do dedo no momento do toque */
+.cmpTouch.isPress::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid var(--c-orange);
+  animation: cmpTouchRing 560ms var(--c-ease) both;
+}
+
+@keyframes cmpTouchIn {
+  from {
+    opacity: 0;
+    scale: 1.5;
+    translate: 24px 30px;
+  }
+}
+
+@keyframes cmpTouchPress {
+  0% { scale: 1; }
+  35% { scale: 0.78; }
+  100% { scale: 0.9; opacity: 0.85; }
+}
+
+@keyframes cmpTouchRing {
+  from { opacity: 1; scale: 0.8; }
+  to { opacity: 0; scale: 2.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmpScreen .cmpSearch,
+  .cmpScreen .cmpHead,
+  .cmpScreen .cmpList > li,
+  .cmpScreen .cmpFooter {
+    opacity: 1;
+    animation: none;
+  }
+}

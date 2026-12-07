@@ -85,12 +85,24 @@ export function titleLines({ title, heroTitle }: CaseItem): string[] {
   return at(best);
 }
 
+/**
+ * A ordem dos cases vem do código (CASES): dados salvos pelo CMS num navegador não
+ * prendem a ordem antiga. Projetos criados só no CMS vão para o fim, na ordem salva.
+ */
+function sortByCode(cases: CaseItem[]): CaseItem[] {
+  const rank = (c: CaseItem) => {
+    const i = CASES.findIndex((d) => c.slug && CASE_SLUGS[d.title] === c.slug);
+    return i === -1 ? CASES.length : i;
+  };
+  return cases.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i).map(({ c }) => c);
+}
+
 export function loadCases(): CaseItem[] {
   try {
     const raw = localStorage.getItem(CMS_DATA_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed.map(normalize);
+      if (Array.isArray(parsed)) return sortByCode(parsed.map(normalize));
     }
   } catch (_) {}
   return CASES.map(normalize);
