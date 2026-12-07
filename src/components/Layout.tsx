@@ -6,6 +6,8 @@ import "./Layout.css";
 
 const SCROLL_THRESHOLD = 40;
 const TOP_THRESHOLD = 24;
+/** Botão Login escondido do header; o CMS continua em /cases-admin. Mude para true para voltar a mostrar. */
+const SHOW_LOGIN = false;
 
 const LockIcon = () => (
   <svg className="navLoginIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -91,7 +93,7 @@ export default function Layout() {
             <button type="button" className="themeToggle" onClick={(e) => toggleTheme(e.currentTarget)} aria-label={themeLabel} title={themeLabel}>
               <ThemeIcon light={light} />
             </button>
-            {loginUnlocked ? (
+            {SHOW_LOGIN && (loginUnlocked ? (
               <NavLink to="/cases-admin" className="navLogin navLoginUnlocked" onClick={closeMenu}>
                 <LockIcon />
                 <span>Login</span>
@@ -106,7 +108,7 @@ export default function Layout() {
                 <LockIcon />
                 <span>Login</span>
               </button>
-            )}
+            ))}
           </div>
 
           <button
@@ -134,6 +136,7 @@ export default function Layout() {
                 <span>{light ? "Dark mode" : "Light mode"}</span>
               </button>
             </li>
+            {SHOW_LOGIN && (
             <li className="navMobileLogin">
               {loginUnlocked ? (
                 <NavLink to="/cases-admin" onClick={closeMenu} className="navLoginUnlocked">
@@ -147,6 +150,7 @@ export default function Layout() {
                 </button>
               )}
             </li>
+            )}
           </ul>
         </nav>
       </header>
