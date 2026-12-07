@@ -3,11 +3,15 @@
   margin: 72px auto 0;
 }
 
+/* Título em cima, conteúdo embaixo ocupando a largura toda */
 .caseSection {
   display: grid;
-  gap: 24px;
-  padding: 48px 0;
+  gap: 32px;
+  padding: clamp(64px, calc(9vh / var(--z)), 112px) 0;
   border-top: 1px solid var(--border);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .caseSection:first-child {
@@ -15,81 +19,199 @@
   border-top: 0;
 }
 
-@media (min-width: 820px) {
-  .caseSection:not(.caseSection--full) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 48px;
-  }
+/* Surge ao entrar na tela */
+.caseSection--hidden {
+  opacity: 0;
+  translate: 0 32px;
+}
+
+.caseSectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.caseEyebrow {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
 }
 
 .caseSectionBody {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 40px;
 }
 
 .caseLead {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0;
-  font-size: clamp(28px, calc(4vw / var(--z)), 44px);
+  font-size: clamp(34px, calc(5vw / var(--z)), 60px);
   font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .caseSectionTitle {
   display: inline;
   margin: 0;
-  font-size: 18px;
+  font-size: clamp(28px, calc(3.4vw / var(--z)), 42px);
   font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-wrap: balance;
 }
 
 .caseText {
-  max-width: 680px;
+  max-width: 820px;
   margin: 0;
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: clamp(18px, calc(1.5vw / var(--z)), 21px);
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* Ficha técnica */
+.caseFacts {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Todas as informações numa linha só, em colunas de largura igual */
+@media (min-width: 640px) {
+  .caseFacts {
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+}
+
+.caseFacts > div {
+  padding: 20px 24px 0 0;
+}
+
+.caseFacts dt {
+  margin-bottom: 6px;
+  font-size: 13px;
   color: var(--muted);
 }
 
+.caseFacts dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Números */
 .caseStats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 32px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px 32px;
 }
 
 .caseStatValue {
-  margin: 0 0 8px;
-  font-size: clamp(48px, calc(6vw / var(--z)), 72px);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+  font-size: clamp(64px, calc(9vw / var(--z)), 112px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
   color: var(--color-accent);
 }
 
 .caseStatLabel {
+  max-width: 320px;
   margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--muted);
 }
 
+/* Lista curta */
+.caseBullets {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 820px) {
+  .caseBullets {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+}
+
+.caseBullets li {
+  position: relative;
+  padding: 18px 0 18px 28px;
+  border-top: 1px solid var(--border);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.caseBullets li::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+/* Citação */
+.caseSection--quote {
+  padding-block: clamp(80px, calc(14vh / var(--z)), 160px);
+}
+
+.caseQuote {
+  margin: 0;
+}
+
+.caseQuote blockquote {
+  max-width: 980px;
+  margin: 0;
+  font-size: clamp(36px, calc(5.6vw / var(--z)), 72px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.caseQuote figcaption {
+  margin-top: 24px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Items */
 .caseItems {
   display: grid;
   gap: 16px;
 }
 
-@media (min-width: 640px) {
-  .caseItems {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
+.caseItems h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-.caseItems article {
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
+.caseItems p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 .caseItems .tag {
@@ -97,18 +219,110 @@
   margin-bottom: 16px;
 }
 
-.caseItems h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.35;
+/* Cards (padrão) e números grandes */
+@media (min-width: 640px) {
+  .caseItems--cards,
+  .caseItems--numbered {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
 }
 
-.caseItems p {
-  margin: 0;
+.caseItems--cards article,
+.caseItems--numbered article {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.caseItems--cards article:hover,
+.caseItems--numbered article:hover {
+  background: var(--surface-hover);
+}
+
+.caseItems--numbered .caseItemNumber {
+  display: block;
+  margin-bottom: 40px;
   font-size: 15px;
-  line-height: 1.6;
-  color: var(--muted);
+  color: var(--color-accent);
+}
+
+/* Linhas editoriais: número grande à esquerda */
+.caseItems--rows {
+  gap: 0;
+}
+
+.caseItems--rows article {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 36px 0;
+  border-top: 1px solid var(--border);
+}
+
+.caseItems--rows article:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 820px) {
+  .caseItems--rows article {
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+  }
+}
+
+.caseItems--rows .caseItemNumber {
+  font-size: clamp(40px, calc(4.5vw / var(--z)), 56px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-accent);
+}
+
+.caseItems--rows h3 {
+  margin-bottom: 12px;
+  font-size: clamp(22px, calc(2.2vw / var(--z)), 28px);
+  letter-spacing: -0.02em;
+}
+
+.caseItems--rows p {
+  max-width: 760px;
+  font-size: 17px;
+}
+
+/* Equipe */
+.caseItems--team {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0 32px;
+}
+
+.caseItems--team article {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.caseItems--team h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.caseItems--team p {
+  font-size: 14px;
+}
+
+/* Etiquetas */
+.caseChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.caseChips .tag {
+  padding: 10px 16px;
+  font-size: 14px;
 }
 
 .caseBody {
@@ -131,4 +345,73 @@
 /* Espera a imagem descer */
 .caseViewArticle--enter .caseBody {
   animation-delay: 800ms;
+}
+
+/* Imagem na largura toda */
+.caseImage {
+  margin: 0;
+}
+
+.caseImage img {
+  display: block;
+  /* Sai da coluna do texto e ocupa a tela toda, de ponta a ponta */
+  width: calc(100vw / var(--z));
+  max-width: none;
+  height: auto;
+  margin-left: calc(50% - 50vw / var(--z));
+}
+
+.caseImage figcaption {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Espaço do protótipo enquanto ele carrega */
+.caseDemoSlot {
+  height: 772px;
+}
+
+/* Bolinha de "Live": dois anéis saem dela, um atrás do outro, como num radar */
+.liveDot {
+  --live: #4cc38a;
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--live);
+}
+
+.liveDot::before,
+.liveDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--live);
+  animation: liveEcho 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.liveDot::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes liveEcho {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveDot::before,
+  .liveDot::after {
+    animation: none;
+    opacity: 0;
+  }
 }

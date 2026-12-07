@@ -3,14 +3,23 @@ import { checkPassword, grant, hasAccess, readJson, send } from "./_auth.js";
 import type { CaseSection } from "../src/data/caseContent.js";
 
 // A senha e o conteúdo dos cases só existem no servidor: nada disso vai para o bundle nem para o git.
-const SLUGS = ["account-opening-experience", "investments-pj", "investment-funds-marketplace"];
+const SLUGS = ["account-opening-experience", "pj-onboarding", "investment-funds-marketplace"];
 const PLACEHOLDER: CaseSection[] = [{ text: ["Full case study coming soon."] }];
 
-/** O conteúdo real vem de CASES_CONTENT (JSON), para não ficar no repositório. */
-function loadContent(slug: string): CaseSection[] | null {
+const PLACEHOLDER_PT: CaseSection[] = [{ text: ["Case completo em breve."] }];
+
+/**
+ * O conteúdo real vem de CASES_CONTENT (JSON), para não ficar no repositório.
+ * Formato: { "<slug>": [seções em inglês], "pt": { "<slug>": [seções em português] } }.
+ * Sem tradução, o português cai no inglês.
+ */
+function loadContent(slug: string, lang: string): CaseSection[] | null {
   if (!SLUGS.includes(slug)) return null;
   try {
-    const all = JSON.parse(process.env.CASES_CONTENT || "{}") as Record<string, CaseSection[]>;
+    const all = JSON.parse(process.env.CASES_CONTENT || "{}") as Record<string, CaseSection[]> & {
+      pt?: Record<string, CaseSection[]>;
+    };
+    if (lang === "pt") return all.pt?.[slug] ?? all[slug] ?? PLACEHOLDER_PT;
     return all[slug] ?? PLACEHOLDER;
   } catch {
     return PLACEHOLDER;
@@ -22,8 +31,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const secret = process.env.CASES_PASSWORD;
   if (!secret) return send(res, 500, { error: "Not configured" });
 
-  const slug = new URL(req.url ?? "/", "http://x").searchParams.get("slug") ?? "";
-  const content = loadContent(slug);
+  const params = new URL(req.url ?? "/", "http://x").searchParams;
+  const slug = params.get("slug") ?? "";
+  const content = loadContent(slug, params.get("lang") ?? "en");
 
   if (req.method === "POST") {
     let password: unknown;

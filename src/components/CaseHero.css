@@ -33,19 +33,12 @@
 }
 
 .caseHeroDescription {
-  max-width: 520px;
-  margin: 0 0 24px;
+  max-width: none;
+  margin: 0;
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--muted);
   text-wrap: balance;
-}
-
-.caseHeroTags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
 }
 
 .caseHeroMedia {

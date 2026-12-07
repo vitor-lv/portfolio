@@ -15,19 +15,24 @@ export type CaseItem = {
   heroTitle?: string;
   /** Imagem principal da página interna */
   heroImage?: string;
+  /** No topo da página interna, no lugar da imagem: antes e depois arrastável */
+  heroCompare?: { before: string; after: string; beforeAlt?: string; afterAlt?: string };
   hidden?: boolean;
+  /** Versão em português do topo do case (o corpo vem do servidor, já traduzido) */
+  pt?: { title?: string; heroTitle?: string; description?: string };
 };
 
 /** Título do case -> endereço em /case/:slug */
 export const CASE_SLUGS: Record<string, string> = {
   "Account Opening Experience": "account-opening-experience",
-  "Investments PJ": "investments-pj",
+  "PJ Onboarding": "pj-onboarding",
   "Investment Funds Marketplace": "investment-funds-marketplace",
 };
 
 /** Cases renomeados no código: atualiza o título em dados já salvos pelo CMS */
 const RENAMED: Record<string, string> = {
-  "Design System Foundations": "Investments PJ",
+  "Design System Foundations": "PJ Onboarding",
+  "Investments PJ": "PJ Onboarding",
   "Payments & Pix Improvements": "Investment Funds Marketplace",
 };
 
@@ -35,7 +40,11 @@ const RENAMED: Record<string, string> = {
 const OLD_DESCRIPTIONS = [
   "Building scalable components and tokens to increase consistency across squads.",
   "Simplifying high-frequency payment journeys with better hierarchy and microinteractions.",
+  "Redesigning onboarding flows to improve clarity, conversion and user confidence.",
+  "Helping businesses discover their investor profile and put idle cash to work with clarity.",
 ];
+
+const OLD_COVER = "/cases/investments-pj.webp";
 
 function normalize(c: CaseItem): CaseItem {
   const title = RENAMED[c.title] ?? c.title;
@@ -46,10 +55,15 @@ function normalize(c: CaseItem): CaseItem {
     ...c,
     title,
     slug,
-    heroImage: c.heroImage ?? base?.heroImage,
+    heroTitle: c.heroTitle ?? base?.heroTitle,
+    // Capa do antigo case Investments PJ, que pode ter ficado salva pelo CMS
+    ...(base && c.image === OLD_COVER && { image: base.image }),
+    heroImage: c.heroImage && c.heroImage !== OLD_COVER ? c.heroImage : base?.heroImage,
+    heroCompare: base?.heroCompare,
+    pt: base?.pt,
     // Ano antigo dos cases de investimentos, que pode ter ficado salvo pelo CMS
     ...(base?.year === "2026" && c.year === "2024" && { year: base.year }),
-    ...(outdated && { description: base.description, tags: base.tags }),
+    ...(outdated && { description: base.description, tags: base.tags, year: base.year }),
   };
 }
 

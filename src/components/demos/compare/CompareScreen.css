@@ -1,0 +1,777 @@
+.cmpDemo {
+  --c-ink: #000d23;
+  --c-navy: #000d3c;
+  --c-orange: #ff6200;
+  --c-line: #d4d8de;
+  --c-chip-line: #e4e6ea;
+  --c-success: #0b5b38;
+  --c-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --c-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.cmpPhone {
+  width: 333px;
+  height: 740px;
+  box-sizing: border-box;
+  border: 5px solid #ececec;
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* A tela é desenhada na largura do Figma (450) e encolhe para caber no aparelho */
+.cmpScreen {
+  position: relative;
+  width: 450px;
+  height: 1017px;
+  zoom: 0.7178;
+  color: var(--c-ink);
+  font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-align: left;
+}
+
+.cmpScroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 40px 30px 200px;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+.cmpScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Busca */
+.cmpSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding-left: 23px;
+  box-sizing: border-box;
+  border: 1.25px solid #adb8b3;
+  border-radius: 15px;
+  background: #f1f2f4;
+}
+
+.cmpSearch img {
+  opacity: 0.8;
+}
+
+.cmpSearch span {
+  font-size: 20px;
+  color: #000;
+  opacity: 0.4;
+}
+
+/* Cabeçalho da seleção */
+.cmpHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 30px 0;
+}
+
+.cmpHead h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #000;
+}
+
+.cmpHead p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #000;
+}
+
+.cmpCancel {
+  min-height: 40px;
+  padding: 7.5px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--c-navy);
+  color: #fff;
+  font: inherit;
+  font-size: 17.5px;
+  cursor: pointer;
+  transition: scale 150ms var(--c-ease);
+}
+
+.cmpCancel:active {
+  scale: 0.95;
+}
+
+/* Cards */
+.cmpList {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmpCard {
+  position: relative;
+  padding: 30px 30px 12.5px;
+  border-radius: 15px;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  transition:
+    scale 220ms var(--c-ease),
+    opacity 300ms var(--c-ease),
+    filter 300ms var(--c-ease);
+}
+
+/* A borda fica numa camada própria: acende em laranja sem mexer no layout */
+.cmpCard::before,
+.cmpCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cmpCard::before {
+  border: 1.25px solid var(--c-line);
+}
+
+.cmpCard::after {
+  border: 2.5px solid var(--c-orange);
+  opacity: 0;
+  scale: 1.015;
+  transition:
+    opacity 260ms var(--c-ease),
+    scale 360ms var(--c-spring);
+}
+
+.cmpCard:active {
+  scale: 0.985;
+}
+
+.cmpCard:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 98, 0, 0.35);
+}
+
+.cmpCard.isOn::after {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Limite atingido: os outros cards recuam */
+.cmpCard.isLocked {
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+
+.cmpCard.isLocked:active {
+  scale: 1;
+}
+
+.cmpCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.cmpCardTop h4 {
+  max-width: 266px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--c-navy);
+}
+
+.cmpCheck {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: -5px -5px 0 0;
+}
+
+.cmpCheck img {
+  grid-area: 1 / 1;
+  transition:
+    opacity 180ms var(--c-ease),
+    scale 420ms var(--c-spring);
+}
+
+.cmpCheckOn {
+  opacity: 0;
+  scale: 0.4;
+}
+
+.isOn .cmpCheckOn {
+  opacity: 1;
+  scale: 1;
+}
+
+.isOn .cmpCheckOff {
+  opacity: 0;
+  scale: 0.8;
+}
+
+/* Um pulso laranja sai do check ao marcar */
+.cmpCheck::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 6px;
+  border: 2px solid var(--c-orange);
+  opacity: 0;
+}
+
+.isOn .cmpCheck::after {
+  animation: cmpPulse 520ms var(--c-ease);
+}
+
+@keyframes cmpPulse {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.9;
+  }
+}
+
+.cmpChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12.7px;
+  margin: 12.5px 0 20px;
+}
+
+.cmpChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11.5px;
+  border: 1.15px solid var(--c-chip-line);
+  border-radius: 11.5px;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+
+.cmpRiskBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+}
+
+.cmpRiskBars span {
+  width: 2.5px;
+  border-radius: 125px;
+  background: #cfd1d3;
+}
+
+.cmpRiskBars span:nth-child(1) { height: 7.5px; }
+.cmpRiskBars span:nth-child(2) { height: 10px; }
+.cmpRiskBars span:nth-child(3) { height: 12.5px; }
+
+.cmpRiskBars span.isOn {
+  background: var(--c-navy);
+}
+
+.cmpRows {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+}
+
+.cmpRows > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cmpRows dt,
+.cmpRows dd {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 25px;
+}
+
+.cmpRows dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.cmpRows dd.isUp {
+  color: var(--c-success);
+}
+
+.cmpMore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  margin-top: 20px;
+  padding: 0 1.25px;
+  border-top: 1.25px solid var(--c-line);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--c-orange);
+}
+
+/* Rodapé fixo */
+.cmpFooter {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 30px;
+}
+
+/* Liquid glass dos rodapés, na largura toda: deixa o conteúdo aparecer por trás,
+   desfocado e mais saturado, com brilho nas bordas como vidro curvo */
+.cmpGlass {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(9px) saturate(1.9) brightness(1.06);
+  -webkit-backdrop-filter: blur(9px) saturate(1.9) brightness(1.06);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 18px 22px -18px rgba(255, 255, 255, 0.7),
+    0 -1px 0 rgba(0, 13, 60, 0.06);
+  isolation: isolate;
+}
+
+/* No Chrome, a refração de verdade: o fundo se curva nas bordas do vidro (filtro SVG no CompareScreen) */
+.cmpGlass.isRefract {
+  backdrop-filter: url(#cmpGlass) blur(7px) saturate(1.9) brightness(1.06);
+}
+
+/* Reflexo diagonal no vidro */
+.cmpGlass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+
+.cmpCount {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #000;
+}
+
+/* O número rola para cima a cada mudança */
+.cmpCountNumber {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.5em;
+  vertical-align: bottom;
+}
+
+.cmpCountNumber > span {
+  display: inline-block;
+  animation: cmpRoll 380ms var(--c-ease);
+}
+
+@keyframes cmpRoll {
+  from {
+    translate: 0 100%;
+    opacity: 0;
+  }
+}
+
+/* Tentou passar do limite: o contador balança e fica laranja */
+.cmpCount.isNudge {
+  animation: cmpShake 420ms var(--c-ease);
+}
+
+@keyframes cmpShake {
+  0%, 100% { translate: 0; color: #000; }
+  20% { translate: -6px; color: var(--c-orange); }
+  40% { translate: 5px; color: var(--c-orange); }
+  60% { translate: -3px; color: var(--c-orange); }
+  80% { translate: 2px; }
+}
+
+.cmpButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 30px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 15px;
+  background: #d9dadc;
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: not-allowed;
+  isolation: isolate;
+  transition: scale 160ms var(--c-ease);
+}
+
+/* O laranja varre o botão da esquerda para a direita quando o 2º fundo entra */
+.cmpButton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 480ms var(--c-ease);
+}
+
+.cmpButton.isReady {
+  cursor: pointer;
+}
+
+.cmpButton.isReady::before {
+  transform: scaleX(1);
+}
+
+.cmpButton img {
+  transition: translate 300ms var(--c-ease);
+}
+
+.cmpButton.isReady img {
+  animation: cmpNudge 900ms var(--c-ease) 420ms 2;
+}
+
+@keyframes cmpNudge {
+  50% {
+    translate: 6px 0;
+  }
+}
+
+.cmpButton.isReady:active {
+  scale: 0.98;
+}
+
+/* Ao tocar: a seta segue em frente e volta pelo outro lado */
+.cmpButton.isPressed img {
+  animation: cmpGo 900ms var(--c-ease);
+}
+
+@keyframes cmpGo {
+  40% {
+    translate: 60px 0;
+    opacity: 0;
+  }
+  41% {
+    translate: -60px 0;
+  }
+  100% {
+    translate: 0;
+    opacity: 1;
+  }
+}
+
+/* ── Ida e volta entre seleção e comparação ─────────────── */
+.cmpScroll,
+.cmpFooter {
+  transition:
+    translate 520ms var(--c-ease),
+    opacity 520ms var(--c-ease),
+    visibility 0ms linear 0ms;
+}
+
+.isComparing .cmpScroll,
+.isComparing .cmpFooter {
+  translate: -28% 0;
+  opacity: 0.4;
+  visibility: hidden;
+  transition:
+    translate 520ms var(--c-ease),
+    opacity 520ms var(--c-ease),
+    visibility 0ms linear 520ms;
+}
+
+.cmpTablePane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  translate: 100% 0;
+  visibility: hidden;
+  transition:
+    translate 520ms var(--c-ease),
+    visibility 0ms linear 520ms;
+}
+
+.isComparing .cmpTablePane {
+  translate: 0 0;
+  visibility: visible;
+  transition:
+    translate 520ms var(--c-ease),
+    visibility 0ms linear 0ms;
+}
+
+/* ── Compare os produtos (Figma 2222:220831, medidas × 1,1538) ── */
+.cmpTable {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  --c-body: #4c4c4c;
+  --c-soft: #cfd1d3;
+}
+
+.cmpTableScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 52px 30px 150px;
+  scrollbar-width: none;
+}
+
+.cmpTableScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.cmpBack {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-left: -15px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: translate 200ms var(--c-ease);
+}
+
+.cmpBack:hover {
+  translate: -3px 0;
+}
+
+.cmpTableTitle {
+  margin: 15px 0 40px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000;
+}
+
+.cmpCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 20px;
+}
+
+.cmpColHead {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 101px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--c-navy);
+}
+
+.cmpColHead span {
+  width: 155px;
+}
+
+.cmpColHead img {
+  flex: none;
+}
+
+.cmpCell {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 10px;
+  color: var(--c-body);
+}
+
+/* O divisor fica num pseudo-elemento para poder se desenhar */
+.cmpColHead::after,
+.cmpCell::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.25px;
+  background: var(--c-soft);
+  transform-origin: left;
+}
+
+.cmpCellText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.cmpCellLabel {
+  font-size: 15px;
+}
+
+.cmpCellValue {
+  font-size: 17.5px;
+  font-weight: 700;
+}
+
+.cmpInfo {
+  flex: none;
+}
+
+.cmpNote {
+  margin: 30px 0 0;
+  font-size: 17.5px;
+  line-height: 1.5;
+  color: var(--c-body);
+}
+
+/* Botões fixos no rodapé */
+/* Fica por cima da lista, para a tabela passar por trás do vidro */
+.cmpInvest {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.cmpInvestButton {
+  height: 60px;
+  margin: 30px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--c-orange);
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: default;
+}
+
+/* Montagem em cadeia */
+.cmpBack,
+.cmpTableTitle {
+  animation: cmpRise 520ms var(--c-ease) 200ms backwards;
+}
+
+.cmpColHead.cmpSide--left > * {
+  animation: cmpFromLeft 560ms var(--c-ease) 330ms backwards;
+}
+
+.cmpColHead.cmpSide--right > * {
+  animation: cmpFromRight 560ms var(--c-ease) 400ms backwards;
+}
+
+.cmpColHead::after {
+  animation: cmpDraw 560ms var(--c-ease) 420ms backwards;
+}
+
+.cmpCell > * {
+  animation: cmpRise 460ms var(--c-ease) backwards;
+  animation-delay: calc(520ms + var(--i) * 70ms);
+}
+
+.cmpCell.cmpSide--right > * {
+  animation-delay: calc(570ms + var(--i) * 70ms);
+}
+
+.cmpCell::after {
+  animation: cmpDraw 520ms var(--c-ease) backwards;
+  animation-delay: calc(560ms + var(--i) * 70ms);
+}
+
+.cmpCell.cmpSide--right::after {
+  animation-delay: calc(610ms + var(--i) * 70ms);
+}
+
+.cmpNote {
+  animation: cmpRise 460ms var(--c-ease) 1300ms backwards;
+}
+
+/* Os botões sobem por último, já com a tabela montada */
+.cmpInvest {
+  animation: cmpUp 560ms var(--c-ease) 900ms backwards;
+}
+
+@keyframes cmpUp {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes cmpRise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes cmpFromLeft {
+  from {
+    opacity: 0;
+    translate: -18px 0;
+  }
+}
+
+@keyframes cmpFromRight {
+  from {
+    opacity: 0;
+    translate: 18px 0;
+  }
+}
+
+@keyframes cmpDraw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.cmpCaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmpDemo *,
+  .cmpDemo *::before,
+  .cmpDemo *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+  }
+}

@@ -1,9 +1,13 @@
 import { Link, Route, Routes } from "react-router-dom";
 import WelcomeScreen from "./onboarding/WelcomeScreen";
+import CompareScreen from "../components/demos/compare/CompareScreen";
 import "./Lab.css";
 
 /** Protótipos guardados para uso futuro. Só abre em localhost:5173/lab. */
-const ITEMS = [{ path: "boas-vindas", title: "Boas-vindas", note: "Onboarding · Figma Portfolio-WEB", Screen: WelcomeScreen }];
+const ITEMS = [
+  { path: "boas-vindas", title: "Boas-vindas", note: "Onboarding · Figma Portfolio-WEB", Screen: WelcomeScreen },
+  { path: "comparar-fundos", title: "Comparar fundos", note: "Vitrine de fundos PJ · Figma LV World", Screen: CompareScreen },
+];
 
 export default function Lab() {
   return (

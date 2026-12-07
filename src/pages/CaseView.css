@@ -86,6 +86,10 @@
 }
 
 .caseViewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 32px;
 }
 
@@ -99,4 +103,35 @@
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+/* Troca de idioma: o texto desfoca e some; volta assentando quando o novo idioma chega */
+.caseViewBackLink,
+.caseHeroText,
+.caseBody,
+.caseGateText {
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.caseView--swapping .caseViewBackLink,
+.caseView--swapping .caseHeroText,
+.caseView--swapping .caseBody,
+.caseView--swapping .caseGateText {
+  opacity: 0;
+  filter: blur(6px);
+  translate: 0 6px;
+  transition-duration: 200ms;
+  transition-timing-function: ease-in;
+}
+
+/* O corpo vem logo atrás do topo, em cascata */
+.caseBody {
+  transition-delay: 60ms;
+}
+
+.caseView--swapping .caseBody {
+  transition-delay: 0ms;
 }

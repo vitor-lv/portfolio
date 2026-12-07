@@ -81,3 +81,8 @@
     transition: none;
   }
 }
+
+/* Ao copiar o texto, vem só o valor, não a fita de dígitos da animação */
+.rolling > [aria-hidden] {
+  user-select: none;
+}

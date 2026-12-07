@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { titleLines, type CaseItem } from "../data/casesStorage";
 import { pageZoom } from "../pageZoom";
+import BeforeAfter from "./BeforeAfter";
+import { tr, type CaseLang } from "../data/caseLang";
 import "./CaseHero.css";
 
 /** Topo da página do case. Também é a prévia do CMS, para os dois ficarem sempre iguais. */
@@ -13,9 +15,10 @@ type Props = {
   enter?: boolean;
   /** Formulário de senha, abaixo das tags */
   children?: ReactNode;
+  lang?: CaseLang;
 };
 
-export default function CaseHero({ project, preview, locked, enter, children }: Props) {
+export default function CaseHero({ project, preview, locked, enter, children, lang = "en" }: Props) {
   const textRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
 
@@ -54,17 +57,19 @@ export default function CaseHero({ project, preview, locked, enter, children }: 
           ))}
         </Title>
         <p className="caseHeroDescription">{project.description}</p>
-        <div className="caseHeroTags">
-          {project.tags.map((tag) => (
-            <span key={tag} className="tag">
-              {tag}
-            </span>
-          ))}
-        </div>
         {children}
       </header>
       <div className="caseHeroMedia" ref={mediaRef}>
-        {project.heroImage && <img key={project.heroImage} src={project.heroImage} alt="" decoding="sync" />}
+        {project.heroCompare && !locked ? (
+          // Começa todo no "depois" (igual à capa, para a expansão casar) e a divisória entra em seguida
+          <BeforeAfter
+            {...project.heroCompare}
+            introDelay={enter ? 1200 : 500}
+            labels={[tr(lang, "Before", "Antes"), tr(lang, "After", "Depois")]}
+          />
+        ) : (
+          project.heroImage && <img key={project.heroImage} src={project.heroImage} alt="" decoding="sync" />
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { titleLines, type CaseItem } from "../data/casesStorage";
+import { tr, type CaseLang } from "../data/caseLang";
 import "./CaseGate.css";
 
 /** Tela intermediária: o case é protegido, então a senha vem antes de tudo */
@@ -14,6 +15,7 @@ type Props = {
   error: string;
   sending: boolean;
   onSubmit: (e: FormEvent) => void;
+  lang?: CaseLang;
 };
 
 function LockIcon() {
@@ -25,8 +27,9 @@ function LockIcon() {
   );
 }
 
-export default function CaseGate({ project, enter, failed, password, onPassword, error, sending, onSubmit }: Props) {
+export default function CaseGate({ project, enter, failed, password, onPassword, error, sending, onSubmit, lang = "en" }: Props) {
   const cover = project.heroImage ?? project.image;
+  const t = (en: string, pt: string) => tr(lang, en, pt);
 
   return (
     <section className={`caseGate ${enter ? "caseGate--enter" : ""}`} aria-labelledby="caseGateTitle">
@@ -39,30 +42,30 @@ export default function CaseGate({ project, enter, failed, password, onPassword,
       </div>
 
       <div className="caseGateText">
-        <span className="caseGateBadge">Protected case</span>
+        <span className="caseGateBadge">{t("Protected case", "Case protegido")}</span>
         <h1 id="caseGateTitle" className="caseGateTitle">
           {titleLines(project).join(" ")}
         </h1>
 
         {failed ? (
-          <p className="caseGateLead">Something went wrong. Please try again later.</p>
+          <p className="caseGateLead">{t("Something went wrong. Please try again later.", "Algo deu errado. Tente de novo mais tarde.")}</p>
         ) : (
           <>
-            <p className="caseGateLead">This case covers confidential work. Enter the password to continue.</p>
+            <p className="caseGateLead">{t("This case covers confidential work. Enter the password to continue.", "Este case mostra um trabalho confidencial. Digite a senha para continuar.")}</p>
             <form className="caseGateForm" onSubmit={onSubmit}>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => onPassword(e.target.value)}
-                placeholder="Password"
-                aria-label="Password"
+                placeholder={t("Password", "Senha")}
+                aria-label={t("Password", "Senha")}
                 aria-invalid={!!error}
                 autoFocus
                 autoComplete="current-password"
                 className="caseViewInput"
               />
               <button type="submit" disabled={sending || !password} className="primary caseViewBtn">
-                {sending ? "Checking…" : "View case"}
+                {sending ? t("Checking…", "Verificando…") : t("View case", "Ver case")}
               </button>
               {error && (
                 <p className="caseViewError" role="alert">
@@ -71,7 +74,8 @@ export default function CaseGate({ project, enter, failed, password, onPassword,
               )}
             </form>
             <p className="caseGateHelp">
-              Don&apos;t have the password? <Link to="/contact">Get in touch</Link>
+              {t("Don’t have the password?", "Não tem a senha?")}{" "}
+              <Link to="/contact">{t("Get in touch", "Fale comigo")}</Link>
             </p>
           </>
         )}
