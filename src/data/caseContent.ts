@@ -22,7 +22,7 @@ export type CaseSection = {
   /** Imagem na largura toda (caminho em /public) */
   image?: { src: string; alt: string; caption?: string };
   /** Protótipo interativo dentro do case */
-  demo?: "compare-funds" | "security-kit";
+  demo?: "compare-funds" | "security-kit" | "mission-done";
   /** Antes e depois com divisória arrastável (caminhos em /public) */
   compare?: { before: string; after: string; beforeAlt?: string; afterAlt?: string };
 };

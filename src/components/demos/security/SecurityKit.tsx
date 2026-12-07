@@ -205,6 +205,24 @@ export default function SecurityKit({ caption = "Tap the buttons to turn on each
   const timers = useRef<number[]>([]);
   const scale = usePhoneScale(PHONE_HEIGHT);
 
+  // A tela só monta (e faz a entrada) quando o celular aparece no scroll
+  const phone = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = phone.current;
+    if (!el) return;
+    const ob = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        ob.disconnect();
+        setSeen(true);
+      },
+      { threshold: 0.55 }
+    );
+    ob.observe(el);
+    return () => ob.disconnect();
+  }, []);
+
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
   };
@@ -284,11 +302,11 @@ export default function SecurityKit({ caption = "Tap the buttons to turn on each
 
   return (
     <figure className="skDemo">
-      <div className="skPhone" style={{ zoom: scale }}>
+      <div className="skPhone" ref={phone} style={{ zoom: scale }}>
         <div className={`skScreen${done ? " isDone" : ""}`}>
           <StatusBar />
 
-          {!done ? (
+          {!seen ? null : !done ? (
             <>
               <div className="skProgress">
                 <div className="skBar" role="progressbar" aria-valuemin={0} aria-valuemax={7} aria-valuenow={step.number}>

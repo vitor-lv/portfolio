@@ -1181,3 +1181,25 @@
     transition-duration: 1ms !important;
   }
 }
+
+/* Entrada no scroll: a barra cresce do zero e os botões sobem (só na primeira montagem) */
+.skBar span {
+  animation: skBarGrow 1100ms var(--k-ease) 120ms backwards;
+}
+
+@keyframes skBarGrow {
+  from {
+    width: 0;
+  }
+}
+
+.skButtons {
+  animation: skButtonsIn 600ms var(--k-ease) 420ms backwards;
+}
+
+@keyframes skButtonsIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

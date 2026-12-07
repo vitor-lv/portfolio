@@ -1,0 +1,637 @@
+/* Missão realizada — medidas do Figma (tela de 543 × 1205, reduzida para o aparelho) */
+.msDemo {
+  --m-navy: #000d3c;
+  --m-orange: #ff6200;
+  --m-gold: #ffc800;
+  --m-green: #1b8200;
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.msPhone {
+  width: 330px;
+  height: 720px;
+  box-sizing: border-box;
+  border: 5px solid #ececec;
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.msScreen {
+  position: relative;
+  width: 543px;
+  height: 1205px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--m-navy);
+  font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.msScreen img {
+  display: block;
+}
+
+.msScreen button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.msScreen button:focus-visible {
+  outline: 3px solid #1a40ff;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.msStage {
+  position: absolute;
+  inset: 0;
+}
+
+/* Status bar */
+.msStatus {
+  position: absolute;
+  top: 0.35px;
+  left: 30.15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 482.67px;
+  height: 45.25px;
+  padding: 12.07px 30.17px;
+  box-sizing: border-box;
+}
+
+.msStatus span {
+  display: flex;
+  gap: 3px;
+}
+
+/* Título: cada letra salta no lugar */
+.msTitle {
+  position: absolute;
+  top: 154.2px;
+  left: 66.35px;
+  margin: 0;
+  color: var(--m-navy);
+  font-family: "Itau Display Pro", "Itau Text", ui-sans-serif, system-ui, sans-serif;
+  font-size: 36.2px;
+  font-weight: 700;
+  line-height: 48.27px;
+  white-space: nowrap;
+}
+
+.msTitle span {
+  display: inline-block;
+  white-space: pre;
+  transform-origin: 50% 100%;
+  animation: msLetter 700ms var(--m-spring) backwards;
+  animation-delay: calc(120ms + var(--i) * 32ms);
+}
+
+@keyframes msLetter {
+  from {
+    opacity: 0;
+    transform: translateY(34px) rotate(10deg) scale(0.6);
+  }
+}
+
+/* Fechar */
+.msClose {
+  position: absolute;
+  top: 138.36px;
+  left: 412px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72.4px;
+  height: 72.4px;
+  animation: msFade 500ms ease 500ms backwards;
+}
+
+.msClose img {
+  transition: transform 300ms var(--m-spring);
+}
+
+.msClose:hover img {
+  transform: rotate(90deg);
+}
+
+.msClose:active img {
+  transform: rotate(90deg) scale(0.85);
+}
+
+@keyframes msFade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Ilustração */
+.msArt {
+  position: absolute;
+  width: 313px;
+  height: 293px;
+}
+
+/* Recorte na linha da barra: a pessoa nasce de trás dela */
+.msRise {
+  position: absolute;
+  top: 0;
+  left: 20.48px;
+  width: 247.976px;
+  height: 252.568px;
+  clip-path: inset(-200px -200px 0 -200px);
+}
+
+.msRiseInner {
+  animation: msRise 900ms var(--m-spring) 280ms backwards;
+}
+
+@keyframes msRise {
+  from {
+    transform: translateY(78%);
+  }
+}
+
+.msSpot svg {
+  overflow: visible;
+}
+
+/* Selo do check (círculo branco + verde) estoura e depois flutua */
+.msSpot #Vector_20,
+.msSpot #Vector_21 {
+  transform-box: view-box;
+  transform-origin: 34.26px 34.47px;
+  animation:
+    msCheckIn 650ms var(--m-spring) 950ms backwards,
+    msFloat 2600ms ease-in-out 1700ms infinite;
+}
+
+.msSpot[data-pop] #Vector_20,
+.msSpot[data-pop] #Vector_21 {
+  animation:
+    msCheckTap 620ms var(--m-spring),
+    msFloat 2600ms ease-in-out 700ms infinite;
+}
+
+@keyframes msCheckIn {
+  from {
+    transform: scale(0) rotate(-60deg);
+  }
+  60% {
+    transform: scale(1.25) rotate(8deg);
+  }
+}
+
+@keyframes msCheckTap {
+  35% {
+    transform: scale(1.3) rotate(-14deg);
+  }
+  65% {
+    transform: scale(0.92) rotate(6deg);
+  }
+}
+
+@keyframes msFloat {
+  50% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+}
+
+.msCheckHit {
+  position: absolute;
+  top: 0;
+  left: 20.5px;
+  width: 69px;
+  height: 69px;
+  border-radius: 50%;
+}
+
+.msScreen .msCheckHit {
+  border-radius: 50%;
+}
+
+/* Anéis que se abrem no estouro */
+.msRing {
+  position: absolute;
+  width: 82.9px;
+  height: 82.9px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.msRing--check {
+  top: -7px;
+  left: 13.3px;
+  border: 4px solid var(--m-green);
+  animation: msRing 900ms var(--m-ease) 1050ms;
+}
+
+.msRing--coin {
+  top: 209.82px;
+  border: 5px solid var(--m-gold);
+  animation: msRing 900ms var(--m-ease);
+}
+
+@keyframes msRing {
+  from {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+/* Barra de progresso */
+.msBar {
+  position: absolute;
+  top: 234.12px;
+  left: 0;
+  width: 313px;
+  height: 34.3px;
+  transform-origin: left center;
+  animation: msBarIn 600ms var(--m-ease) 150ms backwards;
+}
+
+@keyframes msBarIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+}
+
+.msTrack {
+  position: absolute;
+  top: 0;
+  left: 0.7px;
+}
+
+.msFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 34.3px;
+  overflow: hidden;
+  border-radius: 17.15px 0 0 17.15px;
+}
+
+/* Brilho que atravessa a barra quando ela termina de encher */
+.msFillShine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.6) 50%, transparent 80%);
+  transform: translateX(-100%);
+}
+
+.msArt[data-landed] .msFillShine {
+  animation: msShine 900ms ease-out 80ms;
+}
+
+@keyframes msShine {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Moeda: presa na ponta da barra, rola enquanto ela enche */
+.msCoin {
+  position: absolute;
+  top: 209.82px;
+  width: 82.9px;
+  height: 82.9px;
+  border-radius: 50%;
+  animation: msCoinIn 650ms var(--m-spring) 600ms backwards;
+}
+
+.msScreen .msCoin {
+  border-radius: 50%;
+}
+
+@keyframes msCoinIn {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+.msCoinRoll {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.msCoinFlip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+/* Chegou: pulo, giro de moeda e aterrissagem amassada */
+.msCoin.isLanded .msCoinFlip {
+  animation: msCoinLand 900ms var(--m-ease);
+}
+
+.msCoinFlip[data-spin] {
+  animation: msCoinSpin 800ms var(--m-ease) !important;
+}
+
+@keyframes msCoinLand {
+  0% {
+    transform: translateY(0) scale(1.08, 0.86);
+  }
+  35% {
+    transform: translateY(-46px) rotateY(180deg) scale(1);
+  }
+  70% {
+    transform: translateY(0) rotateY(360deg) scale(1.1, 0.88);
+  }
+  85% {
+    transform: translateY(-6px) rotateY(360deg) scale(0.97, 1.04);
+  }
+  100% {
+    transform: translateY(0) rotateY(360deg);
+  }
+}
+
+@keyframes msCoinSpin {
+  40% {
+    transform: translateY(-40px) rotateY(540deg) scale(1.1);
+  }
+  80% {
+    transform: translateY(0) rotateY(720deg) scale(1.08, 0.9);
+  }
+  100% {
+    transform: rotateY(720deg);
+  }
+}
+
+.msCoin:hover .msCoinRoll {
+  filter: brightness(1.06);
+}
+
+/* Reflexo que passa pela moeda de tempos em tempos */
+.msGlint {
+  position: absolute;
+  inset: -10%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.85) 48%, transparent 58%);
+  transform: translateX(-120%);
+}
+
+.msCoin.isLanded .msGlint {
+  animation: msGlint 3600ms ease-in-out 700ms infinite;
+}
+
+@keyframes msGlint {
+  0% {
+    transform: translateX(-120%);
+  }
+  25%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Brilhos */
+.msSparkles {
+  position: absolute;
+  pointer-events: none;
+}
+
+.msSparkles svg {
+  position: absolute;
+  fill: var(--m-gold);
+  opacity: 0;
+  animation: msTwinkle 1800ms ease-in-out infinite;
+  animation-delay: calc(var(--i) * 420ms + var(--d, 0ms));
+}
+
+.msSparkles--check {
+  top: -18px;
+  left: 4px;
+  width: 110px;
+  height: 100px;
+  --d: 1300ms;
+}
+
+.msSparkles--check svg {
+  fill: var(--m-green);
+}
+
+.msSparkles--coin {
+  top: 190px;
+  left: 168px;
+  width: 120px;
+  height: 120px;
+  --d: 300ms;
+}
+
+.msSparkles svg:nth-child(1) {
+  top: 0;
+  left: 8%;
+  width: 18px;
+  height: 18px;
+}
+
+.msSparkles svg:nth-child(2) {
+  top: 12%;
+  right: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.msSparkles svg:nth-child(3) {
+  bottom: 6%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.msSparkles svg:nth-child(4) {
+  right: 10%;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes msTwinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* +10 passos: sai da moeda, voa até o lugar e conta no caminho */
+.msSteps {
+  position: absolute;
+  top: 412.1px;
+  left: 202.5px;
+  margin: 0;
+  color: var(--m-navy);
+  font-size: 36.2px;
+  font-weight: 700;
+  line-height: 48.27px;
+  white-space: nowrap;
+  animation: msFly 950ms var(--m-spring);
+}
+
+.msCount {
+  display: inline-block;
+  min-width: 1.15em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes msFly {
+  from {
+    opacity: 0;
+    transform: translate(62px, 286px) scale(0.25);
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+/* Confete por cima de tudo, sem pegar o toque */
+.msConfetti {
+  position: absolute;
+  inset: 0;
+  width: 543px;
+  height: 1205px;
+  pointer-events: none;
+}
+
+/* Botão fixo */
+.msFooter {
+  position: absolute;
+  top: 1032px;
+  left: 0;
+  width: 543px;
+  padding: 36.2px;
+  box-sizing: border-box;
+  animation: msUp 600ms var(--m-ease) 900ms backwards;
+}
+
+@keyframes msUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+.msScreen .msButton {
+  display: flex;
+  align-items: center;
+  gap: 12.07px;
+  width: 100%;
+  height: 72.4px;
+  padding: 0 36.2px;
+  border-radius: 18.1px;
+  background: var(--m-orange);
+  color: #fff;
+  font-size: 24.13px;
+  font-weight: 700;
+  line-height: 36.2px;
+  transition:
+    transform 180ms var(--m-spring),
+    filter 180ms ease;
+}
+
+.msButton > span:first-child {
+  flex: 1;
+  text-align: left;
+}
+
+.msButton:hover {
+  filter: brightness(1.05);
+}
+
+.msButton:active {
+  transform: scale(0.97);
+}
+
+.msArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36.2px;
+  height: 36.2px;
+  transition: transform 260ms var(--m-spring);
+}
+
+.msButton:hover .msArrow {
+  transform: translateX(5px);
+}
+
+.msButton:active .msArrow {
+  transform: translateX(12px);
+}
+
+.msCaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msDemo *,
+  .msDemo *::before,
+  .msDemo *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Liga e desliga o som, ao lado da legenda */
+.msCaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.msSound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.msSound:hover {
+  background: var(--surface-hover);
+}
+
+.msSound[aria-pressed="false"] {
+  color: var(--muted);
+}
