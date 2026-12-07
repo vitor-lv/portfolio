@@ -1,0 +1,1526 @@
+/* Abertura de conta PJ — medidas do Figma. As telas lá têm 117,024 de largura; aqui, 320 px (tudo × 2,7345). */
+.aoDemo {
+  --o-orange: #ff6200;
+  --o-ink: #000;
+  --o-body: #4c4c4c;
+  --o-success: #0b5b38;
+  --o-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --o-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.aoPhone {
+  width: 332px;
+  height: 708px;
+  box-sizing: border-box;
+  border: 6px solid #313131;
+  border-radius: 26.5px;
+  background: #313131;
+  overflow: hidden;
+}
+
+.aoScreen {
+  position: relative;
+  width: 320px;
+  height: 696px;
+  overflow: hidden;
+  overflow: clip; /* nem o foco nem scrollIntoView conseguem rolar a tela de lado */
+  border-radius: 20.5px;
+  background: #313131;
+  color: var(--o-ink);
+  font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.aoScreen img {
+  display: block;
+}
+
+.aoScreen button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.aoScreen button:focus-visible,
+.aoAgree input:focus-visible + .aoCheck {
+  outline: 2px solid #1a40ff;
+  outline-offset: 2px;
+}
+
+/* Recomeçar: a tela inteira pisca para branco e volta na home */
+.aoScreen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.aoScreen.isFading::after {
+  opacity: 1;
+}
+
+/* Telas empilhadas: a próxima entra pela direita, a anterior recua um pouco e escurece */
+.aoPage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  background: #fff;
+  transition:
+    transform 560ms var(--o-ease),
+    opacity 560ms var(--o-ease);
+}
+
+.aoPage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 560ms var(--o-ease);
+}
+
+.aoPage.isAfter {
+  /* Uns pixels a mais: com o zoom do celular, a borda da próxima tela não vaza na direita */
+  transform: translateX(calc(100% + 4px));
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 560ms var(--o-ease),
+    opacity 560ms var(--o-ease),
+    visibility 0s linear 560ms;
+}
+
+.aoPage.isBefore {
+  transform: translateX(-30%);
+  pointer-events: none;
+}
+
+.aoPage.isBefore::after {
+  opacity: 0.25;
+}
+
+.aoScreen.isFading .aoPage,
+.aoScreen.isFading .aoPage::after {
+  transition: none;
+}
+
+/* Status bar */
+.aoStatus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 320px;
+  height: 32.81px;
+  pointer-events: none;
+}
+
+.aoStatusTime {
+  position: absolute;
+  top: 11.13px;
+  left: 40.88px;
+  transform: translateX(-50%);
+  font-family: Roboto, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 12.74px;
+  font-weight: 900;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.aoStatusBars {
+  position: absolute;
+  top: 15.12px;
+  left: 240.42px;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.19px;
+  height: 7.96px;
+}
+
+.aoStatusBars i {
+  width: 2.39px;
+  border-radius: 0.8px;
+  background: currentColor;
+}
+
+.aoStatusBars i:nth-child(1) { height: 3.58px; }
+.aoStatusBars i:nth-child(2) { height: 4.78px; }
+.aoStatusBars i:nth-child(3) { height: 6.37px; }
+.aoStatusBars i:nth-child(4) { height: 7.96px; }
+
+.aoStatusWifi {
+  position: absolute;
+  top: 14.33px;
+  left: 257.94px;
+  width: 13.53px;
+  height: 9.54px;
+}
+
+.aoStatusBattery {
+  position: absolute;
+  top: 14.33px;
+  left: 275.44px;
+  width: 21.09px;
+  height: 9.16px;
+}
+
+.aoStatus--light {
+  color: #fff;
+}
+
+.aoStatus--dark {
+  color: #000;
+}
+
+/* Botões: afundada no toque e onda saindo do ponto tocado */
+.aoRipple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: aoRipple 650ms var(--o-ease);
+}
+
+@keyframes aoRipple {
+  from {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(40);
+  }
+}
+
+.aoPrimary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7.11px;
+  width: 100%;
+  height: 42.67px;
+  padding: 0 21.33px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10.67px;
+  background: var(--o-orange);
+  color: #fff !important;
+  transition:
+    transform 160ms var(--o-ease),
+    opacity 240ms ease,
+    filter 160ms ease;
+}
+
+.aoPrimary:hover {
+  filter: brightness(1.05);
+}
+
+.aoPrimary:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+.aoPrimary:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+  filter: none;
+}
+
+.aoPrimaryLabel {
+  flex: 1;
+  font-size: 14.22px;
+  font-weight: 700;
+  line-height: 21.33px;
+  text-align: left;
+}
+
+.aoPrimaryIcon {
+  display: grid;
+  place-items: center;
+  width: 21.33px;
+  height: 21.33px;
+}
+
+.aoPrimaryIcon img {
+  width: 8.59px;
+  height: 17.09px;
+}
+
+.aoFixed--line .aoPrimaryIcon img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Carregando: brilho passando e o ícone vira um spinner */
+.aoPrimary.isBusy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: aoShine 1100ms ease-in-out infinite;
+}
+
+@keyframes aoShine {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.aoSpinner {
+  width: 14.22px;
+  height: 14.22px;
+  box-sizing: border-box;
+  border: 2.19px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: aoSpin 700ms linear infinite;
+}
+
+@keyframes aoSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aoFixed {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  padding: 21.33px;
+  background: #fff;
+}
+
+.aoFixedLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 0.89px;
+}
+
+/* 1 · Home */
+.aoHomeShot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aoHomeStatusCover {
+  position: absolute;
+  top: 13.45px;
+  left: 21.14px;
+  width: 280.6px;
+  height: 20.18px;
+  background: #f0f0f0;
+}
+
+/* O resto da tela escurece e o atalho fica aceso */
+.aoSpotlight {
+  position: absolute;
+  top: -39.4px;
+  left: 0;
+  width: 327.69px;
+  height: calc(100% + 39.4px); /* vai até o pé da tela */
+  max-width: none;
+  opacity: 0;
+  transition: opacity 900ms var(--o-ease) 350ms;
+}
+
+.aoHome.isLit .aoSpotlight {
+  opacity: 1;
+}
+
+.aoHomeLabelCover {
+  position: absolute;
+  top: 210.45px;
+  left: 176.81px;
+  width: 65.35px;
+  height: 26.91px;
+  background: #fff;
+}
+
+.aoHomeLabel {
+  position: absolute;
+  top: 217.17px;
+  left: 227.29px;
+  transform: translateX(-50%);
+  color: #484848;
+  font-size: 13.45px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Anel laranja respirando em volta do atalho, chamando o toque */
+.aoPulse {
+  position: absolute;
+  top: 110.53px;
+  left: 165.27px;
+  width: 134.54px;
+  height: 135.49px;
+  box-sizing: border-box;
+  border: 2.46px solid var(--o-orange);
+  border-radius: 12.5px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aoHome.isLit .aoPulse {
+  animation: aoPulse 1800ms var(--o-ease) 1300ms infinite;
+}
+
+@keyframes aoPulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+.aoHomeTile {
+  position: absolute;
+  top: 110.53px;
+  left: 165.27px;
+  width: 134.54px;
+  height: 135.49px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12.5px;
+  background: transparent;
+  color: var(--o-orange) !important;
+  transition: background-color 160ms ease;
+}
+
+.aoHomeTile:active {
+  background: rgba(255, 98, 0, 0.06);
+}
+
+/* 2 · Página da conta PJ */
+.aoScroll {
+  position: absolute;
+  inset: 0;
+  padding-bottom: 90.24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.aoScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.aoHero {
+  position: relative;
+  height: 423.48px;
+  overflow: hidden;
+  border-radius: 0 0 19.1px 19.1px;
+  background: #00061e;
+}
+
+.aoVideo {
+  position: absolute;
+  top: calc(50% + 41.4px);
+  left: 50%;
+  width: 100%;
+  height: 568.36px;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.aoHeroShade {
+  position: absolute;
+  top: 34.21px;
+  right: 0;
+  left: 0;
+  height: 389.25px;
+  border-radius: 0 0 19.1px 19.1px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
+}
+
+.aoHeroTitle {
+  position: absolute;
+  top: 305.66px;
+  left: calc(50% + 1.45px);
+  margin: 0;
+  transform: translateX(-50%);
+  color: #fff;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 16.67px;
+  font-weight: 600;
+  line-height: 1.21;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.aoWatch {
+  position: absolute;
+  top: 360.57px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.18px;
+  height: 38.21px;
+  padding: 0 12.74px;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  border: 0.8px solid #fff;
+  border-radius: 38.21px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 11.14px;
+  font-weight: 700;
+  line-height: 15.92px;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.aoWatch img {
+  width: 9.55px;
+  height: 9.55px;
+  margin: 0 1.59px;
+}
+
+/* O texto do vídeo sobe quando a página entra */
+.aoLanding.isActive .aoHeroTitle {
+  animation: aoRiseX 700ms var(--o-ease) 420ms backwards;
+}
+
+.aoLanding.isActive .aoWatch {
+  animation: aoRiseX 700ms var(--o-ease) 540ms backwards;
+}
+
+@keyframes aoRiseX {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10.94px);
+  }
+}
+
+.aoOffer {
+  display: flex;
+  flex-direction: column;
+  gap: 19.9px;
+  width: 277.81px;
+  margin: 32.62px 0 0 21.49px;
+}
+
+.aoOfferTitle {
+  margin: 0;
+  color: #040609;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 21.14px;
+  font-weight: 600;
+  line-height: 1.21;
+  white-space: nowrap;
+}
+
+.aoMachine {
+  position: relative;
+  height: 234.03px;
+}
+
+.aoMachineImg {
+  position: absolute;
+  top: 0;
+  left: 16.71px;
+  width: 234.03px;
+  height: 234.03px;
+  object-fit: cover;
+}
+
+.aoMachineMask {
+  position: absolute;
+  top: 155.24px;
+  left: 0;
+  width: 80.8px;
+  height: 39px;
+}
+
+.aoLanding.isActive .aoMachineImg {
+  animation: aoFloat 4200ms ease-in-out 900ms infinite;
+}
+
+@keyframes aoFloat {
+  50% {
+    transform: translateY(-3.83px) rotate(-1deg);
+  }
+}
+
+.aoPerks {
+  display: flex;
+  flex-direction: column;
+  gap: 15.49px;
+  width: 255.52px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aoPerks li {
+  display: flex;
+  align-items: center;
+  gap: 11.61px;
+  color: var(--o-body);
+  font-size: 13.55px;
+  line-height: 19.36px;
+}
+
+.aoPerks strong {
+  display: block;
+  color: #000;
+  font-weight: 700;
+}
+
+.aoPerkIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.aoPerkIcon--credit {
+  width: 14.33px;
+  height: 14.33px;
+}
+
+.aoPerkIcon--credit img {
+  width: 12.72px;
+  height: 12.72px;
+}
+
+.aoPerkIcon--earth {
+  width: 15.49px;
+  height: 15.49px;
+}
+
+.aoPerkIcon--earth img {
+  width: 12.91px;
+  height: 12.91px;
+}
+
+.aoRule {
+  width: 277.01px;
+  height: 0.8px;
+  max-width: none;
+}
+
+.aoRule--first {
+  margin: 20.15px 0 0 21.49px;
+}
+
+.aoForm {
+  display: flex;
+  flex-direction: column;
+  gap: 25.94px;
+  width: 277.72px;
+  margin: 25.13px 0 0 21.14px;
+}
+
+.aoFor {
+  width: 192.74px;
+  margin: 0;
+  color: var(--o-body);
+  font-size: 13.29px;
+  font-weight: 700;
+  line-height: 18.99px;
+}
+
+.aoCompany {
+  display: flex;
+  align-items: center;
+  gap: 15.19px;
+  width: 277.01px;
+  min-height: 64.56px;
+  margin-top: -13.1px;
+  padding: 15.19px;
+  box-sizing: border-box;
+  border: 0.95px solid #f1f2f4;
+  border-radius: 11.39px;
+  font-size: 11.39px;
+  line-height: 17.09px;
+}
+
+.aoCompany strong {
+  display: block;
+  font-size: 13.29px;
+  font-weight: 700;
+  line-height: 18.99px;
+}
+
+.aoCompanyIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22.79px;
+  height: 22.79px;
+}
+
+.aoCompanyIcon img {
+  width: 19.33px;
+  height: 19.33px;
+}
+
+.aoHelpTitle {
+  margin: 0 0 -6.73px;
+  font-size: 16.02px;
+  font-weight: 700;
+  line-height: 22.42px;
+}
+
+.aoHelp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12.81px;
+  width: 100%;
+  min-height: 64.06px;
+  padding: 12.81px 19.22px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12.81px;
+  background: #eaeef1;
+  color: var(--o-body) !important;
+  text-align: left;
+  transition:
+    transform 160ms var(--o-ease),
+    background-color 160ms ease;
+}
+
+.aoHelp:hover {
+  background: #e2e7eb;
+}
+
+.aoHelp:active {
+  transform: scale(0.98);
+}
+
+.aoHelpIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 19.22px;
+  height: 19.22px;
+}
+
+.aoHelpIcon img {
+  width: 16.02px;
+  height: 16.02px;
+}
+
+.aoHelp:hover .aoHelpIcon img {
+  animation: aoTwinkle 900ms var(--o-ease);
+}
+
+@keyframes aoTwinkle {
+  40% {
+    transform: rotate(-14deg) scale(1.15);
+  }
+}
+
+.aoHelpLabel {
+  flex: 1;
+  font-size: 12.81px;
+  font-weight: 700;
+  line-height: 19.22px;
+}
+
+.aoHelpChevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 12.81px;
+  height: 12.81px;
+  transition: transform 200ms var(--o-ease);
+}
+
+.aoHelpChevron img {
+  width: 5.14px;
+  height: 10.25px;
+}
+
+.aoHelp:hover .aoHelpChevron {
+  transform: translateX(2.19px);
+}
+
+.aoAgree {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 67.66px;
+  margin-top: 9.38px;
+  cursor: pointer;
+}
+
+.aoAgreeText {
+  flex: 1;
+  max-width: 184.4px;
+  margin-right: auto;
+  color: var(--o-body);
+  font-size: 11.94px;
+  line-height: 1.21;
+}
+
+.aoAgreeText u {
+  color: #006;
+  text-underline-offset: 1.09px;
+}
+
+.aoAgree input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aoCheck {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 62.92px;
+  height: 62.92px;
+  border-radius: 5.47px;
+}
+
+.aoCheck::before {
+  content: "";
+  position: absolute;
+  width: 20.97px;
+  height: 20.97px;
+  box-sizing: border-box;
+  border: 1.64px solid var(--o-body);
+  border-radius: 3.94px;
+}
+
+.aoCheck img {
+  position: relative;
+  width: 20.97px;
+  height: 20.97px;
+  transform: scale(0);
+  transition: transform 260ms var(--o-ease);
+}
+
+.aoCheck.isOn img {
+  transform: scale(1);
+  transition-timing-function: var(--o-spring);
+}
+
+/* 3 · Bottom sheet */
+.aoSheetLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.aoScrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.4);
+  animation: aoFadeIn 320ms ease both;
+  cursor: default !important;
+}
+
+.aoSheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 14.22px 14.22px 0 0;
+  background: #fff;
+  animation: aoSheetUp 520ms var(--o-ease) both;
+}
+
+.aoSheetLayer.isOut .aoScrim {
+  animation: aoFadeOut 300ms ease both;
+}
+
+.aoSheetLayer.isOut .aoSheet {
+  animation: aoSheetDown 300ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes aoFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes aoFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aoSheetUp {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes aoSheetDown {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.aoGrab {
+  position: relative;
+  width: 100%;
+  height: 17.78px;
+}
+
+.aoGrab::before {
+  content: "";
+  position: absolute;
+  bottom: 7.11px;
+  left: calc(50% - 0.9px);
+  width: 37.33px;
+  height: 3.55px;
+  transform: translateX(-50%);
+  border-radius: 88.89px;
+  background: #3b3b3b;
+  opacity: 0.5;
+}
+
+.aoSheetHead {
+  display: flex;
+  align-items: center;
+  gap: 14.22px;
+  width: 100%;
+  padding: 0 10.67px 7.11px 21.33px;
+  box-sizing: border-box;
+}
+
+.aoSheetHead p {
+  flex: 1;
+  margin: 0;
+  padding: 10.67px 0;
+  font-size: 14.22px;
+  line-height: 21.33px;
+}
+
+.aoClose {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42.67px;
+  height: 42.67px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #3b3b3b !important;
+  transition: background-color 160ms ease;
+}
+
+.aoClose:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.aoClose img {
+  width: 13.55px;
+  height: 13.55px;
+}
+
+.aoOptions {
+  display: flex;
+  flex-direction: column;
+  width: 277.33px;
+  padding-top: 10.67px;
+}
+
+.aoOption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14.22px;
+  width: 100%;
+  min-height: 71.11px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.aoOption:first-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0.89px;
+  background: #cfd1d3;
+}
+
+.aoOptIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 21.33px;
+  height: 21.33px;
+}
+
+.aoOptIcon--key img {
+  width: 17.77px;
+  height: 8.89px;
+}
+
+.aoOptIcon--password img {
+  width: 17.8px;
+  height: 10.53px;
+}
+
+.aoOptText {
+  flex: 1;
+  margin-right: -7.11px;
+  color: var(--o-body);
+  font-size: 14.22px;
+  line-height: 21.33px;
+  transition: color 200ms ease;
+}
+
+.aoOption.isChecked .aoOptText {
+  color: #000;
+}
+
+.aoRadio {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42.67px;
+  height: 42.67px;
+}
+
+.aoRadio img {
+  position: absolute;
+  width: 17.06px;
+  height: 17.06px;
+  transition:
+    transform 320ms var(--o-spring),
+    opacity 200ms ease;
+}
+
+.aoRadioOn {
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+.aoOption.isChecked .aoRadioOn {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.aoOption.isChecked .aoRadioOff {
+  opacity: 0;
+}
+
+.aoOption:active .aoRadio img {
+  transform: scale(0.85);
+}
+
+.aoSheetButton {
+  width: 100%;
+  padding: 21.33px;
+  box-sizing: border-box;
+}
+
+/* 4 · Conta aberta */
+.aoCelebrate {
+  position: absolute;
+  top: 47.09px;
+  left: calc(50% - 0.05px);
+  width: 103.65px;
+  height: 110.65px;
+  transform: translateX(-50%);
+}
+
+.aoPedra {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: 12.85%;
+  width: 73.13%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
+
+.aoSpotWrap {
+  position: absolute;
+  top: 0.96px;
+  right: -14.05%;
+  left: -17.23%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.aoSpot {
+  position: absolute;
+  top: 2.51%;
+  left: 21.33%;
+  width: 57.36%;
+  height: 95.01%;
+  transform-origin: 50% 90%;
+}
+
+/* As mãos sobem e batem; o selo de pedra estoura atrás */
+.aoDone.isActive .aoPedra {
+  animation: aoPop 620ms var(--o-spring) 380ms backwards;
+}
+
+.aoDone.isActive .aoSpot {
+  animation:
+    aoHands 700ms var(--o-spring) 520ms backwards,
+    aoClap 520ms ease-in-out 1240ms;
+}
+
+@keyframes aoPop {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.3);
+  }
+}
+
+@keyframes aoHands {
+  from {
+    opacity: 0;
+    transform: translateY(40%) scale(0.7);
+  }
+}
+
+@keyframes aoClap {
+  30% {
+    transform: rotate(-6deg) scale(1.06);
+  }
+  65% {
+    transform: rotate(4deg);
+  }
+}
+
+.aoDoneBody {
+  position: absolute;
+  top: 157.59px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 22.04px;
+  width: 286.57px;
+  transform: translateX(-50%);
+}
+
+.aoDoneTitle {
+  margin: 0;
+  color: #212529;
+  font-size: 18.37px;
+  font-weight: 700;
+  line-height: 25.72px;
+  text-align: center;
+}
+
+.aoDone.isActive .aoDoneTitle {
+  animation: aoRise 640ms var(--o-ease) 700ms backwards;
+}
+
+@keyframes aoRise {
+  from {
+    opacity: 0;
+    transform: translateY(10.94px);
+  }
+}
+
+.aoTracker {
+  display: flex;
+  flex-direction: column;
+  gap: 14.7px;
+  margin: 0;
+  padding: 22.04px;
+  border: 0.92px solid #f1f2f4;
+  border-radius: 14.7px;
+  list-style: none;
+}
+
+.aoStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 14.7px;
+}
+
+.aoStepRail {
+  display: flex;
+  align-self: stretch;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 11.02px;
+  min-height: 47.76px;
+}
+
+.aoStepCheck,
+.aoStepCircle {
+  width: 16.49px;
+  height: 16.49px;
+  margin: 2.76px;
+}
+
+.aoStepLine {
+  flex: 1;
+  width: 1.84px;
+  border-radius: 7.35px;
+  background: var(--o-success);
+  transform-origin: top;
+}
+
+.aoStepBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3.68px;
+}
+
+.aoStepBody strong {
+  font-size: 14.7px;
+  font-weight: 700;
+  line-height: 22.04px;
+}
+
+.aoStepSub {
+  color: var(--o-body);
+  font-size: 12.86px;
+  line-height: 22.04px;
+}
+
+.aoStepNote {
+  width: 213.09px;
+  color: var(--o-body);
+  font-size: 12.86px;
+  font-weight: 700;
+  line-height: 18.37px;
+}
+
+.aoStep--todo {
+  height: 31.23px;
+}
+
+.aoStep--todo .aoStepRail {
+  opacity: 0.5;
+}
+
+/* Cada etapa se confirma em sequência: o check estoura, a linha desce, o texto aparece */
+.aoDone.isActive .aoStepCheck,
+.aoDone.isActive .aoStepCircle {
+  animation: aoCheck 520ms var(--o-spring) calc(1000ms + var(--i) * 300ms) backwards;
+}
+
+.aoDone.isActive .aoStepLine {
+  animation: aoLine 420ms var(--o-ease) calc(1180ms + var(--i) * 300ms) backwards;
+}
+
+.aoDone.isActive .aoStepBody {
+  animation: aoRiseSoft 520ms var(--o-ease) calc(1060ms + var(--i) * 300ms) backwards;
+}
+
+.aoDone.isActive .aoTracker {
+  animation: aoFadeIn 500ms ease 860ms backwards;
+}
+
+.aoDone.isActive .aoFeedback {
+  animation: aoRise 600ms var(--o-ease) 2200ms backwards;
+}
+
+@keyframes aoCheck {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+}
+
+@keyframes aoLine {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes aoRiseSoft {
+  from {
+    opacity: 0;
+    transform: translateX(-5.47px);
+  }
+}
+
+.aoCopy {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  width: 44.09px;
+  height: 44.09px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--o-success) !important;
+  transition: background-color 160ms ease;
+}
+
+.aoCopy:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.aoCopy img {
+  width: 14.66px;
+  height: 18.32px;
+}
+
+.aoCopy.isCopied img {
+  animation: aoCopied 460ms var(--o-spring);
+}
+
+@keyframes aoCopied {
+  40% {
+    transform: scale(0.7) rotate(-8deg);
+  }
+}
+
+.aoToast {
+  position: absolute;
+  bottom: 103.91px;
+  left: 50%;
+  z-index: 6;
+  padding: 8.75px 16.41px;
+  transform: translate(-50%, 10.94px);
+  border-radius: 999px;
+  background: #212529;
+  color: #fff;
+  font-size: 12.58px;
+  font-weight: 700;
+  line-height: 17.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 240ms ease,
+    transform 320ms var(--o-ease);
+}
+
+.aoToast.isOn {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.aoFeedback {
+  display: flex;
+  align-items: center;
+  gap: 14.7px;
+  min-height: 62.46px;
+  padding: 14.7px;
+  box-sizing: border-box;
+  border-radius: 11.02px;
+  background: #f1f2f4;
+  font-size: 11.02px;
+  line-height: 16.53px;
+}
+
+.aoFeedbackText {
+  flex: 1;
+}
+
+.aoFeedbackText strong {
+  display: block;
+  font-size: 12.86px;
+  font-weight: 700;
+  line-height: 18.37px;
+}
+
+.aoFeedbackIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22.04px;
+  height: 22.04px;
+}
+
+.aoFeedbackIcon img {
+  width: 17.45px;
+  height: 18.32px;
+}
+
+.aoFeedbackArrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 14.7px;
+  height: 14.7px;
+}
+
+.aoFeedbackArrow img {
+  width: 5.91px;
+  height: 11.76px;
+}
+
+/* 5 · App Store: sobe de baixo como o card da loja no iPhone; a tela de trás encolhe e escurece */
+.aoPage.aoStore {
+  transition: transform 600ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.aoPage.aoStore.isAfter {
+  transform: translateY(calc(100% + 4px));
+  transition:
+    transform 480ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s linear 480ms;
+}
+
+.aoPage.aoDone.isBefore {
+  transform: scale(0.93);
+  border-radius: 20.5px;
+  transition:
+    transform 600ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 600ms ease;
+}
+
+.aoPage.aoDone.isBefore::after {
+  opacity: 0.35;
+}
+
+.aoStoreShot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aoStoreStatusCover {
+  position: absolute;
+  top: 8.97px;
+  left: 22.91px;
+  width: 270.16px;
+  height: 25.92px;
+  background: #feffff;
+}
+
+.aoStoreStatus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 318.85px;
+  height: 24.34px;
+  padding: 6.49px 16.23px;
+  box-sizing: border-box;
+}
+
+.aoStoreTime {
+  width: 23.95px;
+  height: 7.11px;
+}
+
+.aoStoreIcons {
+  display: flex;
+  gap: 1.63px;
+}
+
+.aoStoreIcons img {
+  width: 11.36px;
+  height: 11.36px;
+}
+
+.aoStoreOpen,
+.aoStoreBack {
+  position: absolute;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+}
+
+.aoStoreOpen {
+  top: 167.08px;
+  left: 123.87px;
+  width: 56.33px;
+  height: 22.97px;
+  border-radius: 999px;
+  color: #fff !important;
+}
+
+.aoStoreBack {
+  top: 51.13px;
+  left: 17.23px;
+  width: 33.91px;
+  height: 33.91px;
+  border-radius: 50%;
+  color: #000 !important;
+}
+
+/* "Abrir" respira para mostrar onde recomeçar */
+.aoStore.isActive .aoStoreOpen {
+  animation: aoGlow 1800ms ease-out 1200ms infinite;
+}
+
+@keyframes aoGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.55);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 8.2px rgba(10, 132, 255, 0);
+  }
+}
+
+.aoCaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aoDemo *,
+  .aoDemo *::before,
+  .aoDemo *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

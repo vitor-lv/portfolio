@@ -9,6 +9,7 @@ import "./CaseBody.css";
 const CompareScreen = lazy(() => import("./demos/compare/CompareScreen"));
 const SecurityKit = lazy(() => import("./demos/security/SecurityKit"));
 const MissionDone = lazy(() => import("./demos/mission/MissionDone"));
+const AccountOpening = lazy(() => import("./demos/opening/AccountOpening"));
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -115,6 +116,11 @@ export default function CaseBody({ sections, lang = "en" }: { sections: CaseSect
             {s.demo === "mission-done" && (
               <Suspense fallback={<div className="caseDemoSlot" />}>
                 <MissionDone caption={tr(lang, "Tap the coin or the check to celebrate again.", "Toque na moeda ou no check para comemorar de novo.")} />
+              </Suspense>
+            )}
+            {s.demo === "account-opening" && (
+              <Suspense fallback={<div className="caseDemoSlot" />}>
+                <AccountOpening caption={tr(lang, "Tap the highlighted shortcut to open a business account.", "Toque no atalho em destaque para abrir a conta PJ.")} />
               </Suspense>
             )}
             {s.image && (
