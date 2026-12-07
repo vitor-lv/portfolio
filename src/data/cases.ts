@@ -21,19 +21,6 @@ export const CASES: CaseItem[] = [
     year: "2026",
   },
   {
-    title: "Account Opening Experience",
-    description:
-      "Helping personal banking clients open a business account with minimal friction.",
-    tags: ["Product Design", "UX", "Mobile"],
-    pt: {
-      title: "Abertura de Conta PJ",
-      description: "Facilitando a abertura de contas PJ para clientes pessoa física, com menos etapas e atritos.",
-    },
-    year: "2025",
-    image: "/cases/account-opening.webp",
-    heroImage: "/cases/account-opening.webp",
-  },
-  {
     title: "Business Account Onboarding",
     // Curto: fica numa linha só na página interna (o conteúdo interno não muda com o título do card)
     heroTitle: "PJ Onboarding",
@@ -48,5 +35,18 @@ export const CASES: CaseItem[] = [
       description: "Ajudando empresas a ativar suas novas contas PJ com etapas de configuração em um clique.",
     },
     year: "2025",
+  },
+  {
+    title: "Account Opening Experience",
+    description:
+      "Helping personal banking clients open a business account with minimal friction.",
+    tags: ["Product Design", "UX", "Mobile"],
+    pt: {
+      title: "Abertura de Conta PJ",
+      description: "Facilitando a abertura de contas PJ para clientes pessoa física, com menos etapas e atritos.",
+    },
+    year: "2025",
+    image: "/cases/account-opening.webp",
+    heroImage: "/cases/account-opening.webp",
   },
 ];
