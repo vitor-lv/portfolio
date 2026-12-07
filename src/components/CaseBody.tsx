@@ -7,6 +7,7 @@ import "./CaseBody.css";
 
 // Só baixa o protótipo quando o case usa
 const CompareScreen = lazy(() => import("./demos/compare/CompareScreen"));
+const SecurityKit = lazy(() => import("./demos/security/SecurityKit"));
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -103,6 +104,11 @@ export default function CaseBody({ sections, lang = "en" }: { sections: CaseSect
             {s.demo === "compare-funds" && (
               <Suspense fallback={<div className="caseDemoSlot" />}>
                 <CompareScreen caption={tr(lang, "Select two funds to compare them.", "Selecione dois fundos para compará-los.")} />
+              </Suspense>
+            )}
+            {s.demo === "security-kit" && (
+              <Suspense fallback={<div className="caseDemoSlot" />}>
+                <SecurityKit caption={tr(lang, "Tap the buttons to turn on each item.", "Toque nos botões para ativar cada item.")} />
               </Suspense>
             )}
             {s.image && (

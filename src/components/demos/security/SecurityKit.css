@@ -1,0 +1,1183 @@
+/* Kit Segurança — medidas do Figma (tela de 320 × 710) */
+.skDemo {
+  --k-ink: #0c1727;
+  --k-navy: #000d3c;
+  --k-orange: #ff6200;
+  --k-neutral: #3f475a;
+  --k-body: #3d4757;
+  --k-success: #007a47;
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.skPhone {
+  width: 330px;
+  height: 720px;
+  box-sizing: border-box;
+  border: 5px solid #ececec;
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.skScreen {
+  position: relative;
+  width: 320px;
+  height: 710px;
+  overflow: hidden;
+  border-radius: 14.2px;
+  background: #fff;
+  color: var(--k-ink);
+  font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-align: left;
+  transition: background-color 600ms var(--k-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skScreen.isDone {
+  background: #eff2f6;
+}
+
+.skScreen img {
+  display: block;
+}
+
+/* Status bar */
+.skStatus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  padding: 6.5px 16.3px;
+  box-sizing: border-box;
+}
+
+.skStatus span {
+  display: flex;
+  gap: 1.62px;
+}
+
+/* Progresso */
+.skProgress {
+  margin-top: 19.5px;
+  padding: 0 21.3px;
+}
+
+.skBar {
+  height: 7.1px;
+  overflow: hidden;
+  border-radius: 7.1px;
+  background: rgba(12, 23, 39, 0.1);
+}
+
+.skBar span {
+  display: block;
+  height: 100%;
+  border-radius: 7.1px;
+  background: var(--k-navy);
+  transition: width 900ms var(--k-spring) 150ms;
+}
+
+.skStepLabel {
+  margin: 14.2px 0 0;
+  color: #000;
+  font-size: 12.4px;
+  font-weight: 700;
+  line-height: 17.7px;
+}
+
+/* O número da etapa rola para cima quando muda */
+.skStepNumber {
+  display: inline-block;
+  height: 17.7px;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.skStepNumber > span {
+  display: block;
+  animation: skRollUp 500ms var(--k-spring) 120ms backwards;
+}
+
+@keyframes skRollUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+/* Conteúdo de cada etapa */
+.skContent {
+  position: absolute;
+  top: 139.3px;
+  left: 21.6px;
+  width: 276.8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35.5px;
+}
+
+.skContent > .skArt,
+.skContent .skTitle,
+.skContent .skItem {
+  animation: skEnter 620ms var(--k-ease) backwards;
+}
+
+.skContent > .skArt {
+  animation-name: skEnterArt;
+}
+
+.skContent .skTitle {
+  animation-delay: 90ms;
+}
+
+.skContent .skItem {
+  animation-delay: calc(170ms + var(--i) * 70ms);
+}
+
+@keyframes skEnter {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+}
+
+@keyframes skEnterArt {
+  from {
+    opacity: 0;
+    transform: translateX(30px) scale(0.92);
+  }
+}
+
+.skContent.isLeaving > *,
+.skDone.isLeaving > * {
+  opacity: 0;
+  transform: translateX(-22px);
+  transition:
+    opacity 260ms ease,
+    transform 300ms var(--k-ease);
+}
+
+.skDone.isLeaving > * {
+  transform: translateY(-10px);
+}
+
+.skArt {
+  position: relative;
+  width: 213px;
+  height: 142px;
+}
+
+.skText {
+  display: flex;
+  flex-direction: column;
+  gap: 10.6px;
+  width: 100%;
+}
+
+.skTitle {
+  margin: 0;
+  color: var(--k-ink);
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+
+.skItems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 65px;
+  padding: 13px 0;
+  box-sizing: border-box;
+  color: var(--k-neutral);
+  font-size: 13px;
+  line-height: 19.5px;
+}
+
+.skItem.isStrong {
+  font-weight: 700;
+}
+
+.skIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 19.5px;
+  height: 19.5px;
+}
+
+.skIcon--md {
+  width: 21.3px;
+  height: 21.3px;
+}
+
+.skDivider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 276.8px;
+  height: 0.813px;
+}
+
+/* Botões fixos */
+.skButtons {
+  position: absolute;
+  right: 0;
+  bottom: -2.66px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9.75px;
+  padding: 19.5px;
+  background: #fff;
+}
+
+.skPrimary,
+.skSecondary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 39px;
+  padding: 0 19.5px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6.5px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 19.5px;
+  cursor: pointer;
+  transition:
+    transform 180ms var(--k-spring),
+    filter 180ms ease;
+}
+
+.skPrimary {
+  background: var(--k-orange);
+  color: #fff;
+}
+
+.skSecondary {
+  border: 0.813px solid var(--k-navy);
+  background: #fff;
+  color: #006;
+}
+
+.skPrimary:hover {
+  filter: brightness(1.05);
+}
+
+.skSecondary:hover {
+  background: #f6f7f9;
+}
+
+.skPrimary:active,
+.skSecondary:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+.skPrimary:focus-visible,
+.skSecondary:focus-visible,
+.skAlertActions button:focus-visible {
+  outline: 2px solid #1a40ff;
+  outline-offset: 2px;
+}
+
+/* Onda que sai do ponto tocado */
+.skRipple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: skRipple 650ms var(--k-ease);
+}
+
+@keyframes skRipple {
+  from {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(40);
+  }
+}
+
+/* Rótulo do botão troca subindo */
+.skLabel {
+  display: block;
+  height: 19.5px;
+  overflow: hidden;
+}
+
+.skLabel > span {
+  display: block;
+  animation: skRollUp 480ms var(--k-spring) 200ms backwards;
+}
+
+/* Enquanto a permissão acontece, um brilho atravessa o botão */
+.skPrimary.isBusy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: skShine 1100ms ease-in-out infinite;
+}
+
+@keyframes skShine {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ——— Face ID ——— */
+.skArtFace {
+  position: absolute;
+  inset: 0;
+}
+
+.skVec {
+  position: absolute;
+  width: auto;
+  height: auto;
+}
+
+.skScreen .skVec {
+  display: block;
+}
+
+.skVec--v12 {
+  transform-origin: center;
+  transition:
+    transform 500ms var(--k-spring),
+    filter 400ms ease;
+}
+
+.skArt[data-scanning] .skVec--v12 {
+  animation: skCorners 900ms ease-in-out infinite;
+}
+
+/* Rosto reconhecido: os cantos se fecham e ficam verdes */
+.skArt[data-step="face"][data-granted] .skVec--v12 {
+  transform: scale(0.9);
+  filter: hue-rotate(110deg) saturate(1.2) brightness(0.85);
+}
+
+@keyframes skCorners {
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* Linha de leitura sobre o rosto */
+.skScan {
+  position: absolute;
+  inset: 18.18% 38.4% 54.1% 43.12%;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.skScan::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  height: 26%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 98, 0, 0.45) 85%, rgba(255, 98, 0, 0.9));
+  border-radius: 2px;
+  transform: translateY(-100%);
+}
+
+.skArt[data-scanning] .skScan {
+  opacity: 1;
+}
+
+.skArt[data-scanning] .skScan::before {
+  animation: skScanLine 1050ms ease-in-out infinite alternate;
+}
+
+@keyframes skScanLine {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(400%);
+  }
+}
+
+/* Leitura no estilo do sistema */
+.skHud {
+  position: absolute;
+  top: 300px;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 118px;
+  margin-left: -59px;
+  border-radius: 26px;
+  background: rgba(28, 28, 30, 0.78);
+  color: #fff;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  animation: skHudIn 380ms var(--k-spring);
+}
+
+@keyframes skHudIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.skHud svg {
+  overflow: visible;
+}
+
+.skHudFace {
+  transform-origin: 32px 32px;
+  transition:
+    opacity 220ms ease,
+    transform 300ms var(--k-ease);
+}
+
+/* Procurando: o rosto balança de leve, como o glifo do sistema */
+.skHud.is-scan .skHudFace {
+  animation: skHudLook 1200ms ease-in-out infinite;
+}
+
+@keyframes skHudLook {
+  25% {
+    transform: translateX(-3px) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(3px) rotate(3deg);
+  }
+}
+
+.skHudCheck {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 4;
+}
+
+.skHud.is-ok {
+  animation:
+    skHudPop 420ms var(--k-spring),
+    skHudOut 240ms ease 620ms forwards;
+}
+
+.skHud.is-ok .skHudFace {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.skHud.is-ok .skHudCheck {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 420ms var(--k-ease) 120ms;
+}
+
+@keyframes skHudPop {
+  40% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes skHudOut {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* ——— Localização ——— */
+.skArtGeo {
+  position: absolute;
+  inset: 0;
+}
+
+.skGeoSpot {
+  position: absolute;
+  inset: 2.03% 21.71% 2.97% 21.53%;
+}
+
+.skGeoSpot svg {
+  overflow: visible;
+}
+
+/* Pino (Vector_12 e o furo, Vector_13) e escudo (Vector_14 e o check, Vector_15) */
+.skGeoSpot #Vector_12,
+.skGeoSpot #Vector_13,
+.skGeoSpot #Vector_14,
+.skGeoSpot #Vector_15 {
+  transform-box: fill-box;
+}
+
+.skGeoSpot #Vector_12,
+.skGeoSpot #Vector_13 {
+  transform-origin: 50% 100%;
+  animation: skPinDrop 700ms var(--k-spring) 380ms backwards;
+}
+
+.skGeoSpot #Vector_13 {
+  transform-origin: 50% 300%;
+}
+
+.skGeoSpot #Vector_14,
+.skGeoSpot #Vector_15 {
+  transform-origin: center;
+  animation: skPop 520ms var(--k-spring) 560ms backwards;
+}
+
+@keyframes skPinDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+
+@keyframes skPop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* Permitiu: o pino pula, o escudo confirma */
+.skArt[data-step="location"][data-granted] #Vector_12,
+.skArt[data-step="location"][data-granted] #Vector_13 {
+  animation: skPinHop 760ms var(--k-ease);
+}
+
+.skArt[data-step="location"][data-granted] #Vector_14,
+.skArt[data-step="location"][data-granted] #Vector_15 {
+  animation: skShield 620ms var(--k-spring) 220ms;
+}
+
+@keyframes skPinHop {
+  30% {
+    transform: translateY(-14px) scale(1.04, 0.96);
+  }
+  55% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  75% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes skShield {
+  45% {
+    transform: scale(1.28) rotate(-8deg);
+  }
+}
+
+/* Onda saindo da base do pino */
+.skPinRing {
+  position: absolute;
+  top: 69px;
+  left: 92px;
+  width: 26px;
+  height: 9px;
+  border: 2px solid var(--k-orange);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skArt[data-step="location"][data-granted] .skPinRing {
+  animation: skRing 900ms var(--k-ease) 200ms 2;
+}
+
+@keyframes skRing {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ——— Notificações ——— */
+.skArtNotif {
+  position: absolute;
+  inset: 0;
+  width: 212px;
+  height: 141.3px;
+}
+
+.skHand {
+  position: absolute;
+  inset: 14.52% 18.93% 2.26% 19.34%;
+}
+
+.skBell {
+  position: absolute;
+  top: -3.3px;
+  left: 36px;
+  width: 58.5px;
+  height: 58.5px;
+}
+
+.skBell img {
+  position: absolute;
+  inset: 6.5% 11.5% 6.51% 11.5%;
+  transform-origin: 50% 6%;
+  animation: skBellHello 900ms var(--k-ease) 450ms backwards;
+}
+
+@keyframes skBellHello {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) rotate(0);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) rotate(10deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+.skArt[data-step="notifications"][data-granted] .skBell img {
+  animation: skBellRing 1100ms ease-out;
+}
+
+@keyframes skBellRing {
+  10% {
+    transform: rotate(22deg);
+  }
+  22% {
+    transform: rotate(-20deg);
+  }
+  34% {
+    transform: rotate(16deg);
+  }
+  46% {
+    transform: rotate(-12deg);
+  }
+  58% {
+    transform: rotate(8deg);
+  }
+  70% {
+    transform: rotate(-4deg);
+  }
+  82% {
+    transform: rotate(2deg);
+  }
+}
+
+/* Ondas do som, dos dois lados do sino */
+.skWave {
+  position: absolute;
+  top: 18%;
+  width: 18px;
+  height: 26px;
+  border: 2.4px solid transparent;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.skWave--l {
+  left: -12px;
+  border-left-color: var(--k-orange);
+}
+
+.skWave--r {
+  right: -12px;
+  border-right-color: var(--k-orange);
+}
+
+.skArt[data-step="notifications"][data-granted] .skWave {
+  animation: skWaveL 700ms var(--k-ease) 3;
+}
+
+.skArt[data-step="notifications"][data-granted] .skWave--r {
+  animation-name: skWaveR;
+}
+
+@keyframes skWaveL {
+  from {
+    opacity: 1;
+    transform: translateX(8px) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-6px) scale(1.15);
+  }
+}
+
+@keyframes skWaveR {
+  from {
+    opacity: 1;
+    transform: translateX(-8px) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(6px) scale(1.15);
+  }
+}
+
+/* Notificação que chega do topo */
+.skBanner {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: rgba(245, 245, 247, 0.9);
+  box-shadow: 0 8px 28px rgba(12, 23, 39, 0.16);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  color: #000;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font-size: 11.5px;
+  line-height: 15px;
+  animation:
+    skBannerIn 560ms var(--k-spring),
+    skBannerOut 340ms var(--k-ease) 1600ms forwards;
+}
+
+@keyframes skBannerIn {
+  from {
+    transform: translateY(-130%);
+  }
+}
+
+@keyframes skBannerOut {
+  to {
+    opacity: 0;
+    transform: translateY(-130%);
+  }
+}
+
+.skBannerIcon {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #fff1e8;
+}
+
+.skBannerIcon img {
+  position: absolute;
+  inset: 5px 7px;
+  width: 20px;
+  height: 24px;
+}
+
+.skBannerText strong {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.skBannerText small {
+  color: rgba(60, 60, 67, 0.6);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ——— Pedido de permissão do sistema ——— */
+.skScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.24);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  animation: skFade 220ms ease;
+}
+
+.skScrim.isOut {
+  animation: skFadeOut 220ms ease forwards;
+}
+
+@keyframes skFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes skFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.skAlert {
+  width: 250px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(242, 242, 247, 0.94);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  color: #000;
+  text-align: center;
+  animation: skAlertIn 340ms var(--k-spring);
+}
+
+.skScrim.isOut .skAlert {
+  animation: skAlertOut 220ms ease forwards;
+}
+
+@keyframes skAlertIn {
+  from {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes skAlertOut {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.skAlertBody {
+  padding: 18px 16px 14px;
+}
+
+.skAlertTitle {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.skAlertText {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 15px;
+}
+
+/* Mapinho do pedido de localização, com o ponto azul pulsando */
+.skAlertMap {
+  position: relative;
+  height: 92px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 9px;
+  background:
+    linear-gradient(28deg, transparent 46%, #fff 46%, #fff 52%, transparent 52%),
+    linear-gradient(-62deg, transparent 58%, #fff 58%, #fff 62%, transparent 62%),
+    linear-gradient(90deg, transparent 30%, #fde9a7 30%, #fde9a7 33%, transparent 33%),
+    repeating-linear-gradient(0deg, #e8ecef 0 22px, #dfe5d8 22px 24px),
+    #e8ecef;
+}
+
+.skAlertDot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  background: #007aff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.skAlertDot::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: rgba(0, 122, 255, 0.25);
+  animation: skDotPulse 1600ms ease-out infinite;
+}
+
+@keyframes skDotPulse {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.skAlertActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 0.5px solid rgba(60, 60, 67, 0.29);
+}
+
+.skAlertActions.isStacked {
+  grid-template-columns: 1fr;
+}
+
+.skAlertActions button {
+  height: 42px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #007aff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.skAlertActions button + button {
+  border-left: 0.5px solid rgba(60, 60, 67, 0.29);
+}
+
+.skAlertActions.isStacked button + button {
+  border-top: 0.5px solid rgba(60, 60, 67, 0.29);
+  border-left: 0;
+}
+
+.skAlertActions button:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.skAlertActions button:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.skAlertActions .isBold {
+  font-weight: 600;
+}
+
+/* A tela pediu essa opção: ela respira para chamar o toque */
+.skAlertActions .isHint {
+  font-weight: 600;
+  animation: skHint 1600ms ease-in-out 500ms infinite;
+}
+
+@keyframes skHint {
+  50% {
+    background: rgba(0, 122, 255, 0.1);
+  }
+}
+
+/* ——— Fechamento ——— */
+.skDone {
+  position: absolute;
+  inset: 24px 0 0;
+}
+
+.skDoneHead {
+  margin-top: 28.4px;
+  padding: 0 21.3px;
+}
+
+.skDoneIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42.6px;
+  height: 42.6px;
+}
+
+.skDoneIcon img {
+  position: relative;
+  animation: skCheckIn 700ms var(--k-spring) 150ms backwards;
+}
+
+@keyframes skCheckIn {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-35deg);
+  }
+}
+
+/* Anel verde que estoura atrás do check */
+.skBurst {
+  position: absolute;
+  inset: 5px;
+  border: 2px solid var(--k-success);
+  border-radius: 50%;
+  opacity: 0;
+  animation: skBurst 800ms var(--k-ease) 380ms;
+}
+
+@keyframes skBurst {
+  from {
+    opacity: 0.6;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.skDoneTitle {
+  margin: 14.2px 0 7.1px;
+  color: var(--k-ink);
+  font-size: 21.3px;
+  font-weight: 700;
+  line-height: 28.4px;
+  animation: skRise 560ms var(--k-ease) 260ms backwards;
+}
+
+.skDoneText {
+  margin: 0;
+  color: var(--k-body);
+  font-size: 14.2px;
+  line-height: 21.3px;
+  animation: skRise 560ms var(--k-ease) 330ms backwards;
+}
+
+@keyframes skRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.skCard {
+  margin: 28.4px 21.3px 0;
+  padding-top: 21.3px;
+  border-radius: 10.6px;
+  background: #fff;
+  transform-origin: top center;
+  animation: skCardIn 620ms var(--k-ease) 380ms backwards;
+}
+
+@keyframes skCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+.skCardHead {
+  display: flex;
+  align-items: center;
+  gap: 14.2px;
+  margin: 0 0 7.1px;
+  padding: 7.1px 21.3px;
+  color: var(--k-success);
+  font-size: 14.2px;
+  font-weight: 700;
+  line-height: 21.3px;
+}
+
+.skDoneList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skDoneList li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14.2px;
+  height: 71px;
+  padding: 0 21.3px;
+  color: var(--k-body);
+  font-size: 14.2px;
+  line-height: 21.3px;
+  animation: skRise 480ms var(--k-ease) backwards;
+  animation-delay: calc(520ms + var(--i) * 90ms);
+}
+
+.skDoneList li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 21.3px;
+  left: 21.3px;
+  border-top: 0.887px solid #cbcbcd;
+}
+
+.skCheck img {
+  animation: skPop 480ms var(--k-spring) backwards;
+  animation-delay: calc(640ms + var(--i) * 90ms);
+}
+
+.skDoneFooter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 21.3px;
+  background: #eff2f6;
+  animation: skRise 560ms var(--k-ease) 760ms backwards;
+}
+
+.skPrimary--next {
+  justify-content: space-between;
+  height: 42.6px;
+  padding: 0 21.3px;
+  border-radius: 7.1px;
+  font-size: 14.2px;
+  line-height: 21.3px;
+}
+
+.skArrow {
+  transition: transform 260ms var(--k-spring);
+}
+
+.skPrimary--next:hover .skArrow {
+  transform: translateX(3px);
+}
+
+.skPrimary--next:active .skArrow {
+  transform: translateX(7px);
+}
+
+.skCaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skDemo *,
+  .skDemo *::before,
+  .skDemo *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

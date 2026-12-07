@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { usePhoneScale } from "../usePhoneScale";
 import checkboxOff from "./assets/checkbox-off.svg";
 import checkboxOn from "./assets/checkbox-on.svg";
 import arrowUp from "./assets/arrow-up.svg";
@@ -125,23 +126,6 @@ const PHONE_HEIGHT = 740;
 // Folga para o celular e a legenda caberem inteiros na janela, com respiro em cima e embaixo
 const PHONE_MARGIN = 120;
 
-/** Escala do celular para ele sempre caber inteiro na altura da janela (nunca maior que 1) */
-function usePhoneScale() {
-  const [scale, setScale] = useState(1);
-  useEffect(() => {
-    const fit = () => {
-      // O site inteiro tem zoom (--z) em telas grandes: a altura útil é a da janela dividida por ele
-      const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1;
-      const room = window.innerHeight / z - PHONE_MARGIN;
-      setScale(Math.max(0.55, Math.min(1, room / PHONE_HEIGHT)));
-    };
-    fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, []);
-  return scale;
-}
-
 /** Lente do liquid glass: ruído suave que entorta o que está atrás do vidro */
 function GlassFilter() {
   return (
@@ -174,7 +158,7 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
   const [comparing, setComparing] = useState(false);
   const [run, setRun] = useState(0);
   const full = selected.length === MAX;
-  const scale = usePhoneScale();
+  const scale = usePhoneScale(PHONE_HEIGHT, PHONE_MARGIN);
 
   const toggle = (id: string) => {
     // Atualização funcional: toques rápidos seguidos não se atropelam
