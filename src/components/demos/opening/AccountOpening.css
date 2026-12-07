@@ -1524,3 +1524,731 @@
     transition-duration: 1ms !important;
   }
 }
+
+/* ───────── Telas do design system (CNPJ, plano, dados) ─────────
+   Desenhadas na medida do Figma (360px de largura); o zoom leva para os 320px da tela. */
+.aoNative {
+  --o-navy: #000d3c;
+  --o-deep: #000d23;
+  --o-link: #006;
+  --o-soft: #cfd1d3;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  height: 783px; /* 696 / (320/360) */
+  padding-top: 37px; /* status bar do iPhone */
+  box-sizing: border-box;
+  zoom: 0.888889;
+  background: #fff;
+}
+
+.aoNativeScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.aoNativeScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.aoNativeBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  padding: 24px 24px 0;
+}
+
+.aoNativeBody--card {
+  padding-top: 24px;
+}
+
+.aoNativeFoot {
+  position: relative;
+  padding: 24px;
+  background: #fff;
+}
+
+.aoNativeFoot--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aoNativeFoot--line {
+  border-top: 1px solid var(--o-soft);
+}
+
+/* Cabeçalho: voltar, ajuda e título */
+.aoNav {
+  display: flex;
+  flex-direction: column;
+}
+
+.aoNavTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+}
+
+.aoNav--tight .aoNavTop {
+  height: 72px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.aoNavTitle {
+  margin: 0;
+  padding: 0 24px;
+  color: #000;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+}
+
+.aoNav--tight .aoNavTitle {
+  padding-top: 16px;
+}
+
+.aoPlan .aoNavTitle {
+  color: var(--o-deep);
+}
+
+.aoIconBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #000 !important;
+  transition:
+    background-color 160ms ease,
+    opacity 200ms ease;
+}
+
+.aoIconBtn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.aoIconBtn:active img {
+  transform: scale(0.88);
+}
+
+.aoIconBtn img {
+  transition: transform 160ms ease;
+}
+
+.aoIconBtn:disabled {
+  opacity: 0.3;
+  cursor: default !important;
+  background: transparent;
+}
+
+.aoBackIcon {
+  width: 9.62px;
+  height: 19.22px;
+}
+
+.aoHelpIcon {
+  width: 19.99px;
+  height: 19.99px;
+}
+
+/* Botões de 48px */
+.aoBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  padding: 0 24px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: var(--o-orange);
+  color: #fff !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: left;
+  transition:
+    background-color 260ms ease,
+    color 260ms ease,
+    transform 160ms var(--o-ease),
+    filter 160ms ease;
+}
+
+.aoBtn:hover {
+  filter: brightness(1.05);
+}
+
+.aoBtn:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+.aoBtn--primary-12,
+.aoBtn--outline {
+  border-radius: 12px;
+}
+
+.aoBtn--outline {
+  border: 1px solid var(--o-link);
+  background: #fff;
+  color: var(--o-link) !important;
+}
+
+.aoBtn.isOff {
+  background: var(--o-soft);
+  color: #999 !important;
+  cursor: default !important;
+  transform: none;
+  filter: none;
+}
+
+.aoBtnLabel {
+  flex: 1;
+}
+
+.aoBtnIcon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.aoBtnIcon img {
+  width: 9.67px;
+  height: 19.22px;
+  transition: transform 260ms var(--o-ease);
+}
+
+.aoBtn:not(.isOff):hover .aoBtnIcon img {
+  transform: translateX(2px);
+}
+
+/* 3 · Escolha do CNPJ */
+.aoLead {
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.aoInfo {
+  display: inline-block !important;
+  width: 13.33px;
+  height: 13.33px;
+  margin-left: 6px;
+  vertical-align: -1px;
+}
+
+.aoList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.aoItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 80px;
+  padding: 16px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #4c4c4c !important;
+  text-align: left;
+}
+
+.aoItem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--o-soft);
+}
+
+.aoItem::before {
+  content: "";
+  position: absolute;
+  inset: 4px -12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.aoItem:active::before {
+  opacity: 1;
+}
+
+.aoItemText {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.aoItemText strong {
+  font-weight: 700;
+  transition: color 200ms ease;
+}
+
+.aoItem.isChecked .aoItemText strong {
+  color: #000;
+}
+
+.aoItemRadio {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+
+.aoItemRadio img {
+  position: absolute;
+  width: 19.2px;
+  height: 19.2px;
+  transition:
+    transform 320ms var(--o-spring),
+    opacity 200ms ease;
+}
+
+.aoItem .aoRadioOn {
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+.aoItem.isChecked .aoRadioOn {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.aoItem.isChecked .aoRadioOff {
+  opacity: 0;
+}
+
+.aoItem:active .aoItemRadio img {
+  transform: scale(0.85);
+}
+
+.aoCnpj.isActive .aoItem {
+  animation: aoRiseY 560ms var(--o-ease) calc(260ms + var(--i) * 70ms) backwards;
+}
+
+@keyframes aoRiseY {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* 4 · Planos */
+.aoPlanLead {
+  margin: 24px 24px 0;
+  color: var(--o-deep);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.aoCarousel {
+  display: flex;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 0 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding: 0 24px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.aoCarousel::-webkit-scrollbar {
+  display: none;
+}
+
+.aoPlanCard {
+  display: flex;
+  flex: 0 0 312px;
+  flex-direction: column;
+  min-height: 481px;
+  box-sizing: border-box;
+  border: 1px solid var(--o-soft);
+  border-radius: 16px;
+  background: #fff;
+  scroll-snap-align: start;
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.aoPlanCard.isOn {
+  border-color: var(--o-orange);
+}
+
+.aoPlanHead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 24px;
+}
+
+.aoPlanHead h4 {
+  flex: 1;
+  margin: 0;
+  color: #000;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+.aoTag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #061;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.aoPlanBody {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 0 24px 24px;
+}
+
+.aoPlanPerk {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aoPlanPerk p {
+  margin: 0;
+}
+
+.aoPlanPerkTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.aoPerkGlyph {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.aoPerkGlyph img {
+  position: absolute;
+}
+
+.aoPerk--transfer img {
+  inset: 14.1% 11.77%;
+  width: 12.24px;
+  height: 11.49px;
+}
+
+.aoPerk--qr img {
+  inset: 10.37% 10.55%;
+  width: 12.62px;
+  height: 12.68px;
+}
+
+.aoPerk--whatsapp img {
+  inset: 8.43% 8.41% 8.35% 8.39%;
+  width: 13.31px;
+  height: 13.32px;
+}
+
+.aoPlanPerkText {
+  color: #4c4c4c;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.aoPlanPerkText b {
+  font-weight: 700;
+}
+
+.aoPlanAbout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: -16px;
+  color: #000;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.aoPlanAbout p {
+  margin: 0;
+}
+
+.aoPlanAbout u {
+  color: var(--o-link);
+}
+
+.aoPlanFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: auto;
+  padding: 0 24px 24px;
+}
+
+.aoPlanRule {
+  width: 264px;
+  height: 1px;
+}
+
+.aoPlanPriceRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 48px;
+}
+
+.aoPlanCard--none .aoPlanPriceRow {
+  gap: 16px;
+}
+
+.aoPlanPrice {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  color: var(--o-deep);
+}
+
+.aoPlanWas {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.aoPlanNow {
+  font-size: 20px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.aoPlanNow b {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.aoPlanNote {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Botão do card: contorno → preenchido quando o plano é o escolhido */
+.aoPick {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 32px;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--o-navy);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--o-navy) !important;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  transition:
+    background-color 260ms ease,
+    color 260ms ease,
+    padding 260ms var(--o-ease),
+    transform 160ms var(--o-ease);
+}
+
+.aoPick.isOn {
+  padding: 0 8px;
+  background: var(--o-navy);
+  color: #fff !important;
+  cursor: default !important;
+}
+
+.aoPick:active {
+  transform: scale(0.95);
+}
+
+.aoPickLabel {
+  animation: aoFadeUp 280ms var(--o-ease) both;
+}
+
+@keyframes aoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* Pontinhos do carrossel */
+.aoDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: 16px 0 24px;
+}
+
+.aoDotsArrow img {
+  width: 6.43px;
+  height: 12.82px;
+}
+
+.aoDotsTrack {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+}
+
+.aoDotsTrack i {
+  width: 6px;
+  height: 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.1);
+  transition:
+    width 320ms var(--o-ease),
+    background-color 320ms ease;
+}
+
+.aoDotsTrack i.isOn {
+  width: 20px;
+  background: var(--o-orange);
+}
+
+.aoPlan.isActive .aoPlanCard {
+  animation: aoSlideIn 700ms var(--o-ease) 240ms backwards;
+}
+
+@keyframes aoSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+/* 5 · Dados pessoais */
+.aoPersonCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 312px;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--o-soft);
+  border-radius: 12px;
+}
+
+.aoPersonList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+}
+
+.aoPersonField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aoPersonField dt {
+  color: #4c4c4c;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.aoPersonField dd {
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.aoData.isActive .aoPersonField {
+  animation: aoRiseY 560ms var(--o-ease) calc(260ms + var(--i) * 60ms) backwards;
+}
+
+.aoEdit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--o-navy) !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.aoEdit img {
+  width: 6.44px;
+  height: 12.17px;
+  margin: 0 4.8px;
+  transition: transform 220ms var(--o-ease);
+}
+
+.aoEdit:hover img {
+  transform: translateX(3px);
+}
+
+/* O bottom sheet foi desenhado na medida de 320px; na tela do plano fica fora do zoom */
+.aoPlan .aoSheetLayer {
+  z-index: 10;
+}
+
+/* No Figma o título cabe em uma linha (fonte Itaú Display, mais estreita) */
+.aoData .aoNavTitle {
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}

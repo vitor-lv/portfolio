@@ -39,20 +39,101 @@ import smile from "./assets/smile.svg";
 import arrowSmall from "./assets/arrow-small.svg";
 import dividerTop from "./assets/divider-top.svg";
 import external from "./assets/external.svg";
+import back from "./assets/back.svg";
+import help from "./assets/help.svg";
+import info from "./assets/info.svg";
+import arrowDisabled from "./assets/arrow-disabled.svg";
+import arrowNavy from "./assets/arrow-navy.svg";
+import arrowNavySmall from "./assets/arrow-navy-small.svg";
+import planTransfer from "./assets/plan-transfer.svg";
+import planQr from "./assets/plan-qr.svg";
+import planWhatsapp from "./assets/plan-whatsapp.svg";
+import planDivider from "./assets/plan-divider.svg";
+import dotsPrev from "./assets/dots-prev.svg";
+import dotsNext from "./assets/dots-next.svg";
 import "./AccountOpening.css";
 
 /**
  * Abertura de conta PJ (Figma: Portfolio WEB › nova jornada).
  * Home do app PF com o atalho em destaque → página da conta PJ com o vídeo do Ronaldo →
- * escolha da senha no bottom sheet → conta aberta na hora → App Store do Itaú Empresas.
+ * escolha do CNPJ → confirmação dos dados → plano Adapt → senha no bottom sheet →
+ * conta aberta na hora → App Store do Itaú Empresas.
+ *
+ * As telas do design system (CNPJ, plano, dados) vêm do Figma em 360px de largura:
+ * ficam desenhadas nessa medida dentro de .aoNative, que tem zoom 320/360.
  */
 
 const PHONE_HEIGHT = 708;
 const VIDEO = "/cases/demos/ronaldo.mp4";
 const POSTER = "/cases/demos/ronaldo-poster.jpg";
 
-type Screen = "home" | "landing" | "done" | "store";
-const ORDER: Screen[] = ["home", "landing", "done", "store"];
+type Screen = "home" | "landing" | "cnpj" | "plan" | "data" | "done" | "store";
+const ORDER: Screen[] = ["home", "landing", "cnpj", "data", "plan", "done", "store"];
+
+const COMPANIES = [
+  { name: "Panificadora Trigo Dourado", cnpj: "98.765.432/0001-00" },
+  { name: "Lanchonete Pão Dourado", cnpj: "87.654.321/0001-00" },
+  { name: "Restaurante Estrela Dourada", cnpj: "76.543.210/0001-00" },
+];
+
+type Perk = { icon: string; iconClass: string; title: string; text: ReactNode };
+type Plan = { name: string; tag?: string; perks?: Perk[]; about?: ReactNode; was?: string; price: string; note?: string; pick: string };
+
+const PLANS: Plan[] = [
+  {
+    name: "Adapt 1",
+    tag: "Recomendado",
+    perks: [
+      { icon: planTransfer, iconClass: "aoPerk--transfer", title: "Transferências grátis", text: <>Pix sem custo e ilimitados para o Itaú e outros bancos por <b>{"{00} meses"}</b></> },
+      { icon: planQr, iconClass: "aoPerk--qr", title: "Recebimentos imediatos", text: <>Emita Pix QR Code grátis e ilimitados por <b>{"{00} meses"}</b></> },
+      { icon: planWhatsapp, iconClass: "aoPerk--whatsapp", title: "Emissões via WhatsApp", text: <>Você tem <b>{"{00} emissões"}</b> grátis todo mês. Conte também com valores individuais diferenciados</> },
+    ],
+    was: "R$ 179,00",
+    price: "0,00",
+    pick: "Selecionar plano",
+  },
+  {
+    name: "Adapt 2",
+    perks: [
+      { icon: planTransfer, iconClass: "aoPerk--transfer", title: "Transferências ilimitadas", text: <>Pix sem custo e ilimitados entre contas Itaú e mais <b>{"{00}"}</b> para outros bancos todo mês</> },
+      { icon: planQr, iconClass: "aoPerk--qr", title: "Recebimentos imediatos", text: "Cadastre sua chave Pix no Itaú e receba sem custos a qualquer hora" },
+      { icon: planWhatsapp, iconClass: "aoPerk--whatsapp", title: "Emissões via WhatsApp", text: <>Até <b>{"{00}"}</b> boletos sem custo todo mês via WhatsApp, app ou Itaú Empresas na Internet</> },
+    ],
+    price: "279,00",
+    pick: "Selecionar plano",
+  },
+  {
+    name: "Adapt 3",
+    perks: [
+      { icon: planTransfer, iconClass: "aoPerk--transfer", title: "Transferências ilimitadas", text: <>Pix sem custo e ilimitados entre contas Itaú e mais <b>{"{00}"}</b> para outros bancos todo mês</> },
+      { icon: planQr, iconClass: "aoPerk--qr", title: "Recebimentos imediatos", text: "Cadastre sua chave Pix no Itaú e receba sem custos a qualquer hora" },
+      { icon: planWhatsapp, iconClass: "aoPerk--whatsapp", title: "Emissões via WhatsApp", text: <>Até <b>{"{00}"}</b> boletos sem custo todo mês via WhatsApp, app ou Itaú Empresas na Internet</> },
+    ],
+    price: "389,00",
+    pick: "Selecionar plano",
+  },
+  {
+    name: "Seguir sem plano",
+    about: (
+      <>
+        <p>Ao continuar sem plano, sua conta terá uma tarifa de R$ 79,00 ao mês e mais valores das tarifas avulsas.</p>
+        <p>
+          Saiba mais sobre nossas tarifas avulsas em nossa <u>tabela geral de tarifas</u>
+        </p>
+      </>
+    ),
+    price: "79,00",
+    note: "+ tarifas avulsas",
+    pick: "Selecionar",
+  },
+];
+
+const PERSON = [
+  { label: "Nome", value: "Antônia Coutinho da Silva" },
+  { label: "E-mail", value: "antonia.csilva@gmail.com" },
+  { label: "Celular", value: "(11) 98765-6012" },
+  { label: "Endereço pessoal", value: <>Rua Diana Costa Santos, 133<br />Perdizes, São Paulo - SP - 05542019</> },
+];
 
 function StatusBar({ tone }: { tone: "light" | "dark" }) {
   return (
@@ -111,12 +192,58 @@ function PrimaryButton({ label, icon, onClick, busy, disabled }: { label: string
   );
 }
 
+/** Botão do design system nas telas em 360px (altura 48) */
+function NativeButton({
+  label,
+  icon,
+  onClick,
+  disabled,
+  variant = "primary",
+}: {
+  label: string;
+  icon: string;
+  onClick: () => void;
+  disabled?: boolean;
+  variant?: "primary" | "outline" | "primary-12";
+}) {
+  return (
+    <TapButton className={`aoBtn aoBtn--${variant}${disabled ? " isOff" : ""}`} onClick={onClick} disabled={disabled}>
+      <span className="aoBtnLabel">{label}</span>
+      <span className="aoBtnIcon">
+        <img src={disabled ? arrowDisabled : icon} alt="" />
+      </span>
+    </TapButton>
+  );
+}
+
+/** Cabeçalho das telas do design system: voltar (+ ajuda) e título */
+function NavHeader({ onBack, title, helpButton, tight }: { onBack: () => void; title: ReactNode; helpButton?: boolean; tight?: boolean }) {
+  return (
+    <header className={`aoNav${tight ? " aoNav--tight" : ""}`}>
+      <div className="aoNavTop">
+        <TapButton className="aoIconBtn" onClick={onBack} label="Voltar">
+          <img className="aoBackIcon" src={back} alt="" />
+        </TapButton>
+        {helpButton && (
+          <TapButton className="aoIconBtn" onClick={() => {}} label="Ajuda">
+            <img className="aoHelpIcon" src={help} alt="" />
+          </TapButton>
+        )}
+      </div>
+      <h3 className="aoNavTitle">{title}</h3>
+    </header>
+  );
+}
+
 export default function AccountOpening({ caption = "Tap through the journey" }: { caption?: string }) {
   const [screen, setScreen] = useState<Screen>("home");
   const [sheet, setSheet] = useState<"closed" | "open" | "closing">("closed");
   const [usePersonal, setUsePersonal] = useState(true);
   const [agree, setAgree] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [firm, setFirm] = useState<number | null>(null);
+  const [plan, setPlan] = useState(0);
+  const [slide, setSlide] = useState(0);
   const [copied, setCopied] = useState(false);
   const [fading, setFading] = useState(false);
   const [run, setRun] = useState(0); // recomeça as animações de entrada
@@ -124,6 +251,8 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
   const timers = useRef<number[]>([]);
   const phone = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const carousel = useRef<HTMLDivElement>(null);
+  const planScroll = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const scale = usePhoneScale(PHONE_HEIGHT);
 
@@ -174,14 +303,40 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
     later(() => setScreen("landing"), 180);
   };
 
-  // "Abrir conta": desce até o fim da página (onde fica o aceite) e abre o bottom sheet
-  const openSheet = () => {
+  // "Abrir conta": desce até o fim da página (onde fica o aceite) e segue para a escolha do CNPJ
+  const openAccount = () => {
     const el = scroller.current;
-    if (!el || sheet !== "closed") return;
+    if (!el) return;
     const bottom = el.scrollHeight - el.clientHeight;
     const far = bottom - el.scrollTop > 4;
     if (far) el.scrollTo({ top: bottom, behavior: "smooth" });
-    later(() => setSheet("open"), far ? 520 : 60);
+    later(() => setScreen("cnpj"), far ? 560 : 160);
+  };
+
+  const go = (s: Screen, ms = 160) => later(() => setScreen(s), ms);
+
+  // Carrossel de planos: um card por vez, com os pontinhos acompanhando
+  const slideTo = (i: number) => {
+    const el = carousel.current;
+    if (!el) return;
+    const n = PLANS.length;
+    const k = Math.max(0, Math.min(n - 1, i));
+    el.scrollTo({ left: ((el.scrollWidth - el.clientWidth) * k) / (n - 1), behavior: "smooth" });
+  };
+  const onSlide = () => {
+    const el = carousel.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setSlide(max > 0 ? Math.round((el.scrollLeft / max) * (PLANS.length - 1)) : 0);
+  };
+  const pickPlan = (i: number) => {
+    setPlan(i);
+    if (i !== slide) slideTo(i);
+  };
+
+  const openSheet = () => {
+    if (sheet !== "closed") return;
+    later(() => setSheet("open"), 140);
   };
 
   const closeSheet = () => {
@@ -214,6 +369,11 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
       setScreen("home");
       setUsePersonal(true);
       setAgree(true);
+      setFirm(null);
+      setPlan(0);
+      setSlide(0);
+      carousel.current?.scrollTo({ left: 0 });
+      planScroll.current?.scrollTo({ top: 0 });
       setCopied(false);
       scroller.current?.scrollTo({ top: 0 });
       setRun((r) => r + 1);
@@ -325,10 +485,159 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
             </div>
 
             <div className="aoFixed">
-              <PrimaryButton label="Abrir conta" icon={arrowButton} onClick={openSheet} disabled={!agree} />
+              <PrimaryButton label="Abrir conta" icon={arrowButton} onClick={openAccount} disabled={!agree} />
             </div>
 
-            {/* 3 · Bottom sheet: qual senha usar na conta nova */}
+          </section>
+
+          {/* 3 · Mais de um CNPJ no CPF: escolher a empresa */}
+          <section className={`aoPage aoCnpj ${place("cnpj")}`} {...off("cnpj")}>
+            <StatusBar tone="dark" />
+            <div className="aoNative">
+              <NavHeader onBack={() => go("landing", 120)} helpButton title="Encontramos mais de um CNPJ atrelado ao seu CPF" />
+              <div className="aoNativeBody">
+                <p className="aoLead">
+                  Selecione um CNPJ para abrir uma conta.
+                  <img className="aoInfo" src={info} alt="" />
+                </p>
+                <div className="aoList" role="radiogroup" aria-label="Empresas">
+                  {COMPANIES.map((c, i) => (
+                    <button
+                      key={c.cnpj}
+                      type="button"
+                      role="radio"
+                      aria-checked={firm === i}
+                      className={`aoItem${firm === i ? " isChecked" : ""}`}
+                      style={{ "--i": i } as CSSProperties}
+                      onClick={() => setFirm(i)}
+                    >
+                      <span className="aoItemText">
+                        <strong>{c.name}</strong>
+                        CNPJ {c.cnpj}
+                      </span>
+                      <span className="aoItemRadio">
+                        <img className="aoRadioOff" src={radioOff} alt="" />
+                        <img className="aoRadioOn" src={radioOn} alt="" />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="aoNativeFoot aoNativeFoot--stack">
+                <NativeButton variant="primary-12" label="Continuar" icon={arrowButton} onClick={() => go("data")} disabled={firm === null} />
+                <NativeButton variant="outline" label="Informar outro CNPJ" icon={arrowNavy} onClick={() => {}} />
+              </div>
+            </div>
+          </section>
+
+          {/* 4 · Confirmar dados pessoais */}
+          <section className={`aoPage aoData ${place("data")}`} {...off("data")}>
+            <StatusBar tone="dark" />
+            <div className="aoNative">
+              <NavHeader onBack={() => go("cnpj", 120)} tight title="Confirme seus dados pessoais" />
+              <div className="aoNativeBody aoNativeBody--card">
+                <div className="aoPersonCard">
+                  <dl className="aoPersonList">
+                    {PERSON.map((f, i) => (
+                      <div key={f.label} className="aoPersonField" style={{ "--i": i } as CSSProperties}>
+                        <dt>{f.label}</dt>
+                        <dd>{f.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <TapButton className="aoEdit" onClick={() => {}}>
+                    Editar dados pessoais
+                    <img src={arrowNavySmall} alt="" />
+                  </TapButton>
+                </div>
+              </div>
+              <div className="aoNativeFoot aoNativeFoot--line">
+                <NativeButton label="Confirmar e continuar" icon={arrowButton} onClick={() => go("plan")} />
+              </div>
+            </div>
+          </section>
+
+          {/* 5 · Plano Adapt (e, por cima, o bottom sheet da senha) */}
+          <section className={`aoPage aoPlan ${place("plan")}`} {...off("plan")}>
+            <StatusBar tone="dark" />
+            <div className="aoNative">
+              <div className="aoNativeScroll" ref={planScroll}>
+                <NavHeader
+                  onBack={() => go("data", 120)}
+                  helpButton
+                  title={
+                    <>
+                      Recomendamos sempre,
+                      <br />o melhor para seu negócio
+                    </>
+                  }
+                />
+                <p className="aoPlanLead">Com um plano, você tem melhores valores nos produtos e serviços.</p>
+                <div className="aoCarousel" ref={carousel} onScroll={onSlide}>
+                  {PLANS.map((p, i) => {
+                    const on = plan === i;
+                    return (
+                      <article key={p.name} className={`aoPlanCard${on ? " isOn" : ""}${p.about ? " aoPlanCard--none" : ""}`}>
+                        <header className="aoPlanHead">
+                          <h4>{p.name}</h4>
+                          {p.tag && <span className="aoTag">{p.tag}</span>}
+                        </header>
+                        <div className="aoPlanBody">
+                          {p.perks?.map((k) => (
+                            <div key={k.title} className="aoPlanPerk">
+                              <p className="aoPlanPerkTitle">
+                                <span className={`aoPerkGlyph ${k.iconClass}`}>
+                                  <img src={k.icon} alt="" />
+                                </span>
+                                {k.title}
+                              </p>
+                              <p className="aoPlanPerkText">{k.text}</p>
+                            </div>
+                          ))}
+                          {p.about && <div className="aoPlanAbout">{p.about}</div>}
+                        </div>
+                        <div className="aoPlanFoot">
+                          <img className="aoPlanRule" src={planDivider} alt="" />
+                          <div className="aoPlanPriceRow">
+                            <div className="aoPlanPrice">
+                              {p.was && <s className="aoPlanWas">de {p.was}</s>}
+                              <span className="aoPlanNow">
+                                {p.was && <b>por </b>}
+                                {p.was ? <b>R$</b> : "R$"} {p.price}
+                              </span>
+                              {p.note && <span className="aoPlanNote">{p.note}</span>}
+                            </div>
+                            <TapButton className={`aoPick${on ? " isOn" : ""}`} onClick={() => pickPlan(i)}>
+                              <span className="aoPickLabel" key={String(on)}>
+                                {on ? "Plano Selecionado" : p.pick}
+                              </span>
+                            </TapButton>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+                <div className="aoDots">
+                  <TapButton className="aoIconBtn aoDotsArrow" onClick={() => slideTo(slide - 1)} disabled={slide === 0} label="Plano anterior">
+                    <img src={dotsPrev} alt="" />
+                  </TapButton>
+                  <span className="aoDotsTrack" aria-hidden>
+                    {PLANS.map((p, i) => (
+                      <i key={p.name} className={i === slide ? "isOn" : undefined} />
+                    ))}
+                  </span>
+                  <TapButton className="aoIconBtn aoDotsArrow" onClick={() => slideTo(slide + 1)} disabled={slide === PLANS.length - 1} label="Próximo plano">
+                    <img src={dotsNext} alt="" />
+                  </TapButton>
+                </div>
+              </div>
+              <div className="aoNativeFoot aoNativeFoot--line">
+                <NativeButton label="Seguir com plano selecionado" icon={arrowButton} onClick={openSheet} />
+              </div>
+            </div>
+
+            {/* 6 · Bottom sheet: qual senha usar na conta nova */}
             {sheet !== "closed" && (
               <div className={`aoSheetLayer${sheet === "closing" ? " isOut" : ""}`}>
                 <button type="button" className="aoScrim" onClick={closeSheet} aria-label="Fechar" />
@@ -375,7 +684,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
             )}
           </section>
 
-          {/* 4 · Conta aberta na hora */}
+          {/* 7 · Conta aberta na hora */}
           <section key={`done-${run}`} className={`aoPage aoDone ${place("done")}`} {...off("done")}>
             <StatusBar tone="dark" />
             <div className="aoCelebrate" aria-hidden>
@@ -443,7 +752,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
             </div>
           </section>
 
-          {/* 5 · App Store do Itaú Empresas */}
+          {/* 8 · App Store do Itaú Empresas */}
           <section className={`aoPage aoStore ${place("store")}`} {...off("store")}>
             <img className="aoStoreShot" src={store} alt="" />
             <span className="aoStoreStatusCover" />
