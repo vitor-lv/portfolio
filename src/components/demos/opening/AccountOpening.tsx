@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { usePhoneScale } from "../usePhoneScale";
-import home from "./assets/home.jpg";
-import spotlight from "./assets/spotlight.svg";
 import store from "./assets/store.jpg";
 import storeTime from "./assets/store-time.svg";
 import storeWifi from "./assets/store-wifi.svg";
@@ -55,7 +53,7 @@ import "./AccountOpening.css";
 
 /**
  * Abertura de conta PJ (Figma: Portfolio WEB › nova jornada).
- * Home do app PF com o atalho em destaque → página da conta PJ com o vídeo do Ronaldo →
+ * Página da conta PJ com o vídeo do Ronaldo →
  * escolha do CNPJ → confirmação dos dados → plano Adapt → senha no bottom sheet →
  * conta aberta na hora → App Store do Itaú Empresas.
  *
@@ -67,8 +65,8 @@ const PHONE_HEIGHT = 708;
 const VIDEO = "/cases/demos/ronaldo.mp4";
 const POSTER = "/cases/demos/ronaldo-poster.jpg";
 
-type Screen = "home" | "landing" | "cnpj" | "plan" | "data" | "done" | "store";
-const ORDER: Screen[] = ["home", "landing", "cnpj", "data", "plan", "done", "store"];
+type Screen = "landing" | "cnpj" | "plan" | "data" | "done" | "store";
+const ORDER: Screen[] = ["landing", "cnpj", "data", "plan", "done", "store"];
 
 const COMPANIES = [
   { name: "Panificadora Trigo Dourado", cnpj: "98.765.432/0001-00" },
@@ -236,7 +234,7 @@ function NavHeader({ onBack, title, helpButton, tight }: { onBack: () => void; t
 }
 
 export default function AccountOpening({ caption = "Tap through the journey" }: { caption?: string }) {
-  const [screen, setScreen] = useState<Screen>("home");
+  const [screen, setScreen] = useState<Screen>("landing");
   const [sheet, setSheet] = useState<"closed" | "open" | "closing">("closed");
   const [usePersonal, setUsePersonal] = useState(true);
   const [agree, setAgree] = useState(true);
@@ -247,7 +245,8 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
   const [copied, setCopied] = useState(false);
   const [fading, setFading] = useState(false);
   const [run, setRun] = useState(0); // recomeça as animações de entrada
-  const [seen, setSeen] = useState(false);
+  const [seen, setSeen] = useState(false); // já apareceu no scroll: roda as entradas
+  const [inView, setInView] = useState(false); // está na tela agora: o vídeo toca
   const timers = useRef<number[]>([]);
   const phone = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -261,17 +260,16 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
   };
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // A home só acende o destaque quando o celular aparece no scroll
+  // O protótipo só começa (entradas e vídeo) quando o celular aparece no scroll
   useEffect(() => {
     const el = phone.current;
     if (!el) return;
     const ob = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
-        ob.disconnect();
-        setSeen(true);
+        setInView(e.isIntersecting);
+        if (e.isIntersecting) setSeen(true);
       },
-      { threshold: 0.55 }
+      { threshold: 0.4 }
     );
     ob.observe(el);
     return () => ob.disconnect();
@@ -281,13 +279,12 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    if (screen === "landing") {
-      v.currentTime = 0;
+    if (screen === "landing" && inView) {
       v.play().catch(() => {});
     } else {
-      later(() => v.pause(), 500);
+      later(() => v.pause(), screen === "landing" ? 0 : 500);
     }
-  }, [screen]);
+  }, [screen, inView]);
 
   const at = ORDER.indexOf(screen);
   const place = (s: Screen) => {
@@ -297,11 +294,6 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
 
   // Telas fora da vez ficam inertes: sem foco nem toque escondido
   const off = (s: Screen) => (s === screen ? {} : { inert: "" as unknown as boolean, "aria-hidden": true });
-
-  const openLanding = () => {
-    if (screen !== "home") return;
-    later(() => setScreen("landing"), 180);
-  };
 
   // "Abrir conta": desce até o fim da página (onde fica o aceite) e segue para a escolha do CNPJ
   const openAccount = () => {
@@ -366,7 +358,8 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
   const restart = () => {
     setFading(true);
     later(() => {
-      setScreen("home");
+      setScreen("landing");
+      if (video.current) video.current.currentTime = 0;
       setUsePersonal(true);
       setAgree(true);
       setFirm(null);
@@ -385,20 +378,8 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
     <figure className="aoDemo">
       <div className="aoPhone" ref={phone} style={{ zoom: scale }}>
         <div className={`aoScreen${fading ? " isFading" : ""}`}>
-          {/* 1 · Home do app PF: o atalho "Abrir conta PJ" em destaque */}
-          <section className={`aoPage aoHome ${place("home")}${seen ? " isLit" : ""}`} {...off("home")}>
-            <img className="aoHomeShot" src={home} alt="" />
-            <span className="aoHomeStatusCover" />
-            <img className="aoSpotlight" src={spotlight} alt="" />
-            <span className="aoHomeLabelCover" />
-            <span className="aoHomeLabel">Abrir conta PJ</span>
-            <span key={run} className="aoPulse" aria-hidden />
-            <TapButton className="aoHomeTile" onClick={openLanding} label="Abrir conta PJ" />
-            <StatusBar tone="dark" />
-          </section>
-
-          {/* 2 · Página da conta PJ, com o vídeo do Ronaldo no topo */}
-          <section className={`aoPage aoLanding ${place("landing")}`} {...off("landing")}>
+          {/* 1 · Página da conta PJ, com o vídeo do Ronaldo no topo */}
+          <section className={`aoPage aoLanding ${place("landing")}${seen ? " isLit" : ""}`} {...off("landing")}>
             <div className="aoScroll" ref={scroller}>
               <div className="aoHero">
                 <video ref={video} className="aoVideo" src={VIDEO} poster={POSTER} muted loop playsInline preload="metadata" />
@@ -490,7 +471,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
 
           </section>
 
-          {/* 3 · Mais de um CNPJ no CPF: escolher a empresa */}
+          {/* 2 · Mais de um CNPJ no CPF: escolher a empresa */}
           <section className={`aoPage aoCnpj ${place("cnpj")}`} {...off("cnpj")}>
             <StatusBar tone="dark" />
             <div className="aoNative">
@@ -530,7 +511,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
             </div>
           </section>
 
-          {/* 4 · Confirmar dados pessoais */}
+          {/* 3 · Confirmar dados pessoais */}
           <section className={`aoPage aoData ${place("data")}`} {...off("data")}>
             <StatusBar tone="dark" />
             <div className="aoNative">
@@ -557,7 +538,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
             </div>
           </section>
 
-          {/* 5 · Plano Adapt (e, por cima, o bottom sheet da senha) */}
+          {/* 4 · Plano Adapt (e, por cima, o bottom sheet da senha) */}
           <section className={`aoPage aoPlan ${place("plan")}`} {...off("plan")}>
             <StatusBar tone="dark" />
             <div className="aoNative">
@@ -637,7 +618,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
               </div>
             </div>
 
-            {/* 6 · Bottom sheet: qual senha usar na conta nova */}
+            {/* 5 · Bottom sheet: qual senha usar na conta nova */}
             {sheet !== "closed" && (
               <div className={`aoSheetLayer${sheet === "closing" ? " isOut" : ""}`}>
                 <button type="button" className="aoScrim" onClick={closeSheet} aria-label="Fechar" />
@@ -684,7 +665,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
             )}
           </section>
 
-          {/* 7 · Conta aberta na hora */}
+          {/* 6 · Conta aberta na hora */}
           <section key={`done-${run}`} className={`aoPage aoDone ${place("done")}`} {...off("done")}>
             <StatusBar tone="dark" />
             <div className="aoCelebrate" aria-hidden>
@@ -752,7 +733,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
             </div>
           </section>
 
-          {/* 8 · App Store do Itaú Empresas */}
+          {/* 7 · App Store do Itaú Empresas */}
           <section className={`aoPage aoStore ${place("store")}`} {...off("store")}>
             <img className="aoStoreShot" src={store} alt="" />
             <span className="aoStoreStatusCover" />

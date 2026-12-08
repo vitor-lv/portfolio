@@ -120,7 +120,7 @@ export default function CaseBody({ sections, lang = "en" }: { sections: CaseSect
             )}
             {s.demo === "account-opening" && (
               <Suspense fallback={<div className="caseDemoSlot" />}>
-                <AccountOpening caption={tr(lang, "Tap the highlighted shortcut to open a business account.", "Toque no atalho em destaque para abrir a conta PJ.")} />
+                <AccountOpening caption={tr(lang, "Tap “Abrir conta” to open a business account.", "Toque em “Abrir conta” para abrir a conta PJ.")} />
               </Suspense>
             )}
             {s.image && (
