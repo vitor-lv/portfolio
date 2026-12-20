@@ -233,7 +233,8 @@ function NavHeader({ onBack, title, helpButton, tight }: { onBack: () => void; t
   );
 }
 
-export default function AccountOpening({ caption = "Tap through the journey" }: { caption?: string }) {
+/** `scale` fixa o tamanho do celular (dentro de um slide, que já escala sozinho); `caption` vazio some com a legenda */
+export default function AccountOpening({ caption = "Tap through the journey", scale: fixedScale }: { caption?: string; scale?: number }) {
   const [screen, setScreen] = useState<Screen>("landing");
   const [sheet, setSheet] = useState<"closed" | "open" | "closing">("closed");
   const [usePersonal, setUsePersonal] = useState(true);
@@ -253,7 +254,8 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
   const carousel = useRef<HTMLDivElement>(null);
   const planScroll = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const scale = usePhoneScale(PHONE_HEIGHT);
+  const autoScale = usePhoneScale(PHONE_HEIGHT);
+  const scale = fixedScale ?? autoScale;
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -750,7 +752,7 @@ export default function AccountOpening({ caption = "Tap through the journey" }: 
           </section>
         </div>
       </div>
-      <figcaption className="aoCaption">{caption}</figcaption>
+      {caption && <figcaption className="aoCaption">{caption}</figcaption>}
     </figure>
   );
 }

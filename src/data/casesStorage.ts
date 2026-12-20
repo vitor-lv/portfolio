@@ -27,6 +27,7 @@ export const CASE_SLUGS: Record<string, string> = {
   "Account Opening Experience": "account-opening-experience",
   "Business Account Onboarding": "pj-onboarding",
   "Investment Fund Marketplace": "investment-funds-marketplace",
+  "Digital Scale": "digital-scale",
 };
 
 /** Cases renomeados no código: atualiza o título em dados já salvos pelo CMS */
@@ -97,12 +98,34 @@ function sortByCode(cases: CaseItem[]): CaseItem[] {
   return cases.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i).map(({ c }) => c);
 }
 
+/** Cases do código que a lista salva pelo CMS já conhecia (os que ela não tem, foram apagados lá) */
+const CMS_KNOWN_KEY = "cases_cms_known";
+/** Listas salvas antes de existir CMS_KNOWN_KEY conheciam só estes */
+const FIRST_CASES = ["investment-funds-marketplace", "pj-onboarding", "account-opening-experience"];
+const codeSlugs = () => CASES.map((c) => CASE_SLUGS[c.title]).filter(Boolean);
+
+function loadKnown(): string[] {
+  try {
+    const known = JSON.parse(localStorage.getItem(CMS_KNOWN_KEY) ?? "null");
+    if (Array.isArray(known)) return known;
+  } catch (_) {}
+  return FIRST_CASES;
+}
+
 export function loadCases(): CaseItem[] {
   try {
     const raw = localStorage.getItem(CMS_DATA_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return sortByCode(parsed.map(normalize));
+      if (Array.isArray(parsed)) {
+        const saved = parsed.map(normalize);
+        // Case novo no código entra também na lista salva; um que foi apagado no CMS não volta
+        const known = loadKnown();
+        const added = CASES.map(normalize).filter(
+          (c) => c.slug && !known.includes(c.slug) && !saved.some((s) => s.slug === c.slug)
+        );
+        return sortByCode([...saved, ...added]);
+      }
     }
   } catch (_) {}
   return CASES.map(normalize);
@@ -118,4 +141,5 @@ export function loadCasesForSite(): CaseItem[] {
 
 export function saveCases(cases: CaseItem[]) {
   localStorage.setItem(CMS_DATA_KEY, JSON.stringify(cases));
+  localStorage.setItem(CMS_KNOWN_KEY, JSON.stringify(codeSlugs()));
 }

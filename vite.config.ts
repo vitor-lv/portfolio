@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 
 const ROUTES = ['case', 'login']
-const SECRETS = ['CASES_PASSWORD', 'CMS_PASSWORD', 'WORKSPACE_PASSWORD']
+const SECRETS = ['CASES_PASSWORD', 'DIGITAL_SCALE_PASSWORD', 'CMS_PASSWORD', 'WORKSPACE_PASSWORD']
 
 function readPrivate() {
   try {

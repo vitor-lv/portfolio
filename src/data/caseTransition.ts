@@ -68,6 +68,18 @@ export function openCase(e: MouseEvent<HTMLAnchorElement>, slug: string, navigat
   morph(() => navigate(`/case/${slug}`));
 }
 
+/** Cases que são uma apresentação: abrem direto em tela cheia, sem a página do case */
+export const PRESENTATIONS = ["digital-scale"];
+
+export function openPresentation(e: MouseEvent<HTMLAnchorElement>, slug: string, navigate: NavigateFunction) {
+  if (!plainClick(e)) return;
+  origin = { slug, scrollY: window.scrollY };
+  e.preventDefault();
+  // Precisa sair do clique: o navegador só libera a tela cheia com um gesto da pessoa
+  document.documentElement.requestFullscreen?.().catch(() => {});
+  navigate(`/case/${slug}`);
+}
+
 export function closeCase(e: MouseEvent<HTMLAnchorElement>, slug: string, navigate: NavigateFunction) {
   if (!plainClick(e)) return;
   returning = { slug, scrollY: origin?.slug === slug ? origin.scrollY : -1 };

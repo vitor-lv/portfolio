@@ -1,0 +1,234 @@
+/* Apresentação em tela cheia: só o slide, fundo preto, sem rolagem */
+
+html.presenting,
+html.presenting body {
+  overflow: hidden;
+  background: #000;
+}
+
+.presentation {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+/* Logo do slide, que vira o botão de voltar: no hover ele dá lugar a uma seta */
+.presentationBack {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 34px;
+}
+
+.presentationBack img,
+.presentationBack svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.presentationBack svg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.presentationBack:hover img,
+.presentationBack:focus-visible img {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.presentationBack:hover svg,
+.presentationBack:focus-visible svg {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dentro da apresentação o logo some: só a seta aparece, ao passar o mouse no canto */
+.deckCorner .presentationBack img {
+  opacity: 0;
+}
+
+.deckCorner .presentationBack::after {
+  content: "";
+  position: absolute;
+  inset: -20px;
+}
+
+.presentationBack:focus-visible {
+  outline: 2px solid #ff5600;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+/* ---- Tela de senha: o mesmo preto, o contorno laranja se desenhando em volta ---- */
+.presentationCorner {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 2;
+}
+
+.presentationGate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+  text-align: center;
+  animation: presentationGateIn 0.8s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+}
+
+.presentationGateFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(520px, 86vw);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.presentationGateFrame path {
+  fill: none;
+  stroke: #ff5600;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.8;
+  animation: presentationGateDraw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+
+.presentationGateFrame {
+  -webkit-mask-image: linear-gradient(#000 25%, transparent 92%);
+  mask-image: linear-gradient(#000 25%, transparent 92%);
+}
+
+.presentationGateLock {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.presentationGateLock svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #ff5600;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.presentationGate h1 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.presentationGateLead {
+  position: relative;
+  max-width: 340px;
+  margin: 12px 0 28px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.presentationGateForm {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  width: min(340px, 100%);
+}
+
+.presentationGateForm input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.presentationGateForm input:focus {
+  border-color: #ff5600;
+}
+
+.presentationGateForm input[aria-invalid="true"] {
+  border-color: #e5484d;
+}
+
+.presentationGateForm button {
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #ff5600;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.presentationGateForm button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.presentationGateError {
+  position: relative;
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #ff8a8a;
+}
+
+.presentationGateHelp {
+  position: relative;
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.presentationGateHelp a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes presentationGateIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes presentationGateDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presentationGate { animation: none; }
+  .presentationGateFrame path { animation: none; stroke-dashoffset: 0; }
+}

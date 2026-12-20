@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loadCasesForSite } from "../data/casesStorage";
-import { arrived, getReturning, openCase } from "../data/caseTransition";
+import { arrived, getReturning, openCase, openPresentation, PRESENTATIONS } from "../data/caseTransition";
 import "../components/CaseTransition.css";
 import InteractiveBackground from "../InteractiveBackground";
 
@@ -21,6 +21,12 @@ export default function Home() {
   const heroInnerRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLAnchorElement>(null);
   const workSectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+  // Telas do carrossel (posições em que ele para) e a que está à vista
+  const [pages, setPages] = useState(1);
+  const [page, setPage] = useState(0);
   const navigate = useNavigate();
   const [back] = useState(getReturning);
   const [workVisible, setWorkVisible] = useState(!!back);
@@ -38,8 +44,51 @@ export default function Home() {
       const y = back.scrollY >= 0 ? back.scrollY : (workSectionRef.current?.offsetTop ?? 0) - 100;
       window.scrollTo({ top: y, behavior: "instant" });
     }
+    // Card fora da vista no carrossel: rola até ele antes da volta
+    const track = trackRef.current;
+    const card = back && track?.querySelector<HTMLElement>(`[href="/case/${back.slug}"]`);
+    if (track && card) track.scrollLeft = card.offsetLeft - track.clientWidth + card.offsetWidth;
     arrived();
   }, [back]);
+
+  // Largura de um passo do carrossel: um card mais o espaço entre eles
+  const stepOf = (track: HTMLElement) => {
+    const card = track.firstElementChild as HTMLElement | null;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return card ? card.offsetWidth + gap : track.clientWidth;
+  };
+
+  // Setas e bolinhas: cada seta só aparece se ainda há cards daquele lado
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const step = stepOf(track);
+      const total = max > 4 ? Math.round(max / step) + 1 : 1;
+      setCanPrev(track.scrollLeft > 4);
+      setCanNext(track.scrollLeft < max - 4);
+      setPages(total);
+      // No fim a última tela pode ser mais curta que um passo: conta como a última
+      setPage(track.scrollLeft >= max - 4 ? total - 1 : Math.min(total - 1, Math.round(track.scrollLeft / step)));
+    };
+    update();
+    track.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(track);
+    return () => {
+      track.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, [cases]);
+
+  const goTo = (i: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollTo({ left: i * stepOf(track), behavior: "smooth" });
+  };
+
+  const slide = (dir: 1 | -1) => goTo(page + dir);
 
   const line2Sentence = HERO_LINE2_SENTENCES[line2Index];
   const line2Delays = useRef<number[]>([]);
@@ -138,10 +187,11 @@ export default function Home() {
       <section id="work" ref={workSectionRef} className={`section sectionWork ${workVisible ? "sectionWork--visible" : ""}`}>
         <div className="sectionTitle">
           <h2>Selected Work</h2>
-          <p>3 projects that represent my craft and product thinking.</p>
+          <p>4 projects that represent my craft and product thinking.</p>
         </div>
 
-        <div className="grid workGrid">
+        <div className="workCarousel">
+        <div className="workTrack" ref={trackRef} role="region" aria-roledescription="carousel" aria-label="Selected work">
           {cases.map((item) => {
             const slug = item.slug;
             const cardContent = (
@@ -166,7 +216,7 @@ export default function Home() {
               </>
             );
             return slug ? (
-              <Link key={item.title} to={`/case/${slug}`} className="card cardLink workCard" data-cursor="grow" data-morph={back?.slug === slug ? "" : undefined} onClick={(e) => openCase(e, slug, navigate)}>
+              <Link key={item.title} to={`/case/${slug}`} className="card cardLink workCard" data-cursor="grow" data-morph={back?.slug === slug ? "" : undefined} onClick={(e) => (PRESENTATIONS.includes(slug) ? openPresentation : openCase)(e, slug, navigate)}>
                 {cardContent}
               </Link>
             ) : (
@@ -176,6 +226,31 @@ export default function Home() {
             );
           })}
         </div>
+          <button type="button" className="workArrow workArrow--prev" data-show={canPrev || undefined} tabIndex={canPrev ? 0 : -1} aria-label="Previous projects" onClick={() => slide(-1)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" className="workArrow workArrow--next" data-show={canNext || undefined} tabIndex={canNext ? 0 : -1} aria-label="More projects" onClick={() => slide(1)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+        {pages > 1 && (
+          <div className="workDots" role="group" aria-label="Project pages">
+            {Array.from({ length: pages }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                className="workDot"
+                aria-label={`Page ${i + 1} of ${pages}`}
+                aria-current={i === page || undefined}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
+        )}
       </section>
     </>
   );

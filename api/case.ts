@@ -3,7 +3,7 @@ import { checkPassword, grant, hasAccess, readJson, send } from "./_auth.js";
 import type { CaseSection } from "../src/data/caseContent.js";
 
 // A senha e o conteúdo dos cases só existem no servidor: nada disso vai para o bundle nem para o git.
-const SLUGS = ["account-opening-experience", "pj-onboarding", "investment-funds-marketplace"];
+const SLUGS = ["account-opening-experience", "pj-onboarding", "investment-funds-marketplace", "digital-scale"];
 const PLACEHOLDER: CaseSection[] = [{ text: ["Full case study coming soon."] }];
 
 const PLACEHOLDER_PT: CaseSection[] = [{ text: ["Case completo em breve."] }];
@@ -13,11 +13,12 @@ const PLACEHOLDER_PT: CaseSection[] = [{ text: ["Case completo em breve."] }];
  * Formato: { "<slug>": [seções em inglês], "pt": { "<slug>": [seções em português] } }.
  * Sem tradução, o português cai no inglês.
  */
-function loadContent(slug: string, lang: string): CaseSection[] | null {
+// Cases em formato de apresentação guardam um objeto com o texto dos slides, não uma lista de seções
+function loadContent(slug: string, lang: string): CaseSection[] | object | null {
   if (!SLUGS.includes(slug)) return null;
   try {
-    const all = JSON.parse(process.env.CASES_CONTENT || "{}") as Record<string, CaseSection[]> & {
-      pt?: Record<string, CaseSection[]>;
+    const all = JSON.parse(process.env.CASES_CONTENT || "{}") as Record<string, CaseSection[] | object> & {
+      pt?: Record<string, CaseSection[] | object>;
     };
     if (lang === "pt") return all.pt?.[slug] ?? all[slug] ?? PLACEHOLDER_PT;
     return all[slug] ?? PLACEHOLDER;
@@ -26,13 +27,19 @@ function loadContent(slug: string, lang: string): CaseSection[] | null {
   }
 }
 
-/** GET ?slug= devolve o conteúdo; POST ?slug= { password } libera todos os cases. */
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  const secret = process.env.CASES_PASSWORD;
-  if (!secret) return send(res, 500, { error: "Not configured" });
+/** Cases com senha própria: cada um tem o seu cookie, que não abre os outros */
+const OWN_PASSWORD: Record<string, { env: string; area: string }> = {
+  "digital-scale": { env: "DIGITAL_SCALE_PASSWORD", area: "deck" },
+};
 
+/** GET ?slug= devolve o conteúdo; POST ?slug= { password } libera os cases daquela senha. */
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const params = new URL(req.url ?? "/", "http://x").searchParams;
   const slug = params.get("slug") ?? "";
+  const own = OWN_PASSWORD[slug];
+  const area = own?.area ?? "cases";
+  const secret = process.env[own?.env ?? "CASES_PASSWORD"];
+  if (!secret) return send(res, 500, { error: "Not configured" });
   const content = loadContent(slug, params.get("lang") ?? "en");
 
   if (req.method === "POST") {
@@ -43,10 +50,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       return send(res, 400, { error: "Invalid request" });
     }
     if (!(await checkPassword(password, secret))) return send(res, 401, { error: "Wrong password." });
-    grant(res, "cases", "/api/case", secret);
+    grant(res, area, "/api/case", secret);
   } else if (req.method !== "GET") {
     return send(res, 405, { error: "Method not allowed" });
-  } else if (!hasAccess(req, "cases", secret)) {
+  } else if (!hasAccess(req, area, secret)) {
     return send(res, 401, { error: "Password required" });
   }
 

@@ -8,6 +8,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import CasesCms from "./pages/CasesCms";
 import CaseView from "./pages/CaseView";
+import Presentation from "./pages/Presentation";
 import WorkspaceGuard from "./pages/Workspace/WorkspaceGuard";
 import WorkspaceLogin from "./pages/Workspace/WorkspaceLogin";
 import WorkspaceLayout from "./pages/Workspace/WorkspaceLayout";
@@ -30,6 +31,9 @@ export default function App() {
     <BrowserRouter>
       <ColorSchemeProvider>
         <Routes>
+          {/* Apresentação em tela cheia, sem o header do site */}
+          <Route path="/case/digital-scale" element={<Presentation />} />
+
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />

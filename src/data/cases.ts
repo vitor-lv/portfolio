@@ -49,4 +49,16 @@ export const CASES: CaseItem[] = [
     image: "/cases/account-opening.webp",
     heroImage: "/cases/account-opening.webp",
   },
+  {
+    title: "Digital Scale",
+    // Texto provisório: trocar pela descrição real do case
+    description: "Full case study coming soon.",
+    tags: ["Product Design"],
+    pt: {
+      title: "Digital Scale",
+      description: "Case completo em breve.",
+    },
+    year: "2025",
+    image: "/cases/digital-scale.webp",
+  },
 ];

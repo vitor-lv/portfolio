@@ -1,0 +1,1304 @@
+/* Slides do case Digital Scale. Medidas em px do board do Figma (1920×1080).
+   A fonte do Figma é a Itaú Text (proprietária); aqui usamos a Inter do site. */
+
+.dsSlide {
+  position: absolute;
+  inset: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.dsSlide > *,
+.dsRowWrap > *,
+.dsBox > *,
+.dsCard > * {
+  position: absolute;
+  margin: 0;
+}
+
+.dsRowWrap {
+  position: static !important;
+}
+
+.dsSlide p,
+.dsSlide h2,
+.dsSlide h3 {
+  margin: 0;
+}
+
+/* Elementos comuns */
+.dsDot {
+  display: block;
+  border-radius: 4px;
+  background: #ff5600;
+}
+
+.dsDotSmall {
+  border-radius: 3px;
+}
+
+.dsSectionTitle {
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.dsLabel {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+.dsAccent {
+  display: block;
+  width: 19px;
+  height: 2px;
+  background: #ff5600;
+}
+
+.dsGradSilver,
+.dsGradGrey,
+.dsGradOrange,
+.dsHeroValue {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.dsGradSilver { background-image: linear-gradient(180deg, #d0d0d0 10%, #3d3d3d 95%); }
+.dsGradGrey { background-image: linear-gradient(180deg, #838383 10%, #373737 95%); }
+.dsGradOrange { background-image: linear-gradient(180deg, #ff6200 10%, #ffb586 100%); }
+
+.dsSquircle {
+  overflow: visible;
+}
+
+.dsSquircle path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ---- Slide 2 · Capa ---- */
+.dsGlow {
+  pointer-events: none;
+}
+
+.dsGlow span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ff5600, #145f88);
+  filter: blur(140px);
+  opacity: 0.55;
+  transform: rotate(-150deg);
+  animation: dsGlowDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes dsGlowDrift {
+  from { transform: rotate(-150deg) translate(0, 0); }
+  to { transform: rotate(-138deg) translate(-80px, 40px); }
+}
+
+.dsCoverTitle {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 57px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* O gradiente do título fica num span interno para não brigar com o filtro da animação */
+.dsCoverTitle {
+  background: linear-gradient(90deg, #ff884c, #fc5501);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.dsCoverSubtitle {
+  font-size: 39.4px;
+  font-weight: 300;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.dsCoverLead {
+  font-size: 18.9px;
+  font-weight: 300;
+  line-height: 1.3;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dsCoverBrand {
+  font-size: 25px;
+  font-weight: 300;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.isActive .dsCoverPhone,
+.isLeaving .dsCoverPhone {
+  animation-name: dsPhoneIn;
+  animation-timing-function: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+@keyframes dsPhoneIn {
+  from { opacity: 0; transform: translateY(220px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.dsCoverFade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), #000);
+  pointer-events: none;
+}
+
+/* ---- Slide 5 · Jornada ---- */
+.dsHeadline {
+  font-size: 59.5px;
+  font-weight: 400;
+  line-height: 72px;
+  letter-spacing: -0.02em;
+}
+
+.dsHeadline b {
+  font-weight: 700;
+}
+
+.dsHeadline .dk {
+  display: block;
+  white-space: nowrap;
+}
+
+.dsCard {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background:
+    linear-gradient(#131316, #131316) padding-box,
+    linear-gradient(160deg, rgba(208, 208, 208, 0.45), rgba(61, 61, 61, 0.45)) border-box;
+}
+
+.dsPrinciple .dsAccent { left: 19px; top: 29px; width: 18px; }
+.dsPrinciple .dsLabel { left: 19px; top: 41px; }
+.dsPrinciple p {
+  left: 19px;
+  top: 74px;
+  width: 213px;
+  font-size: 17.25px;
+  line-height: 1.3;
+}
+
+.dsRule {
+  display: block;
+  height: 1px;
+  background: #2c2c2c;
+}
+
+.dsRowRule {
+  display: block;
+  height: 1px;
+  background: #181818;
+}
+
+.dsRowLine {
+  display: block;
+  height: 1px;
+}
+
+/* Tracejado no mesmo ritmo do Figma (11/11) */
+.dsRowDash {
+  display: block;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 11px, transparent 11px 22px);
+}
+
+.dsRowLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.dsRowLabel i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.dsChip {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 20px;
+  border: 1px solid #434343;
+  border-radius: 999px;
+  background: #0b0b0c;
+  font-size: 15.2px;
+  line-height: 30px;
+  text-align: center;
+  color: #a3a3a3;
+  white-space: nowrap;
+}
+
+.dsJourneyFade {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0), #000 85%);
+  pointer-events: none;
+}
+
+.dsStat .dsStatValue {
+  position: static;
+  font-size: 79px;
+  font-weight: 700;
+  line-height: 79px;
+  letter-spacing: -0.03em;
+}
+
+.dsStat .dsStatUnit {
+  position: static;
+  margin-left: 2px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #474747;
+}
+
+.dsStat p {
+  position: static;
+  width: 150px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.dsStatRule {
+  display: block;
+  width: 1px;
+  background: #2a2a2a;
+}
+
+/* ---- Slide 6 · Processo ---- */
+.dsIntro {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.dsBox {
+  box-sizing: border-box;
+  border-radius: 29px;
+  background: #131316;
+}
+
+.dsBox .dsAccent {
+  height: 2px;
+}
+
+.dsQuote {
+  font-size: 32.3px;
+  line-height: 1.3;
+}
+
+.dsBig {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+
+.dsPlus {
+  position: relative;
+  top: -0.55em;
+  margin-left: 0.04em;
+  letter-spacing: 0;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.dsCaption {
+  font-size: 18.5px;
+  line-height: 1.3;
+}
+
+.dsCaption b,
+.dsCaption strong {
+  font-weight: 700;
+}
+
+.dsLead {
+  font-size: 24.3px;
+  line-height: 1.3;
+}
+
+.dsDivider {
+  display: block;
+  height: 1px;
+  background: #2c2c2c;
+}
+
+.dsFaces {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #373737;
+  opacity: 0.35;
+}
+
+/* "25" tracejado: as linhas andam devagar, como um contorno que ainda falta preencher */
+.dsDashed {
+  overflow: visible;
+}
+
+.dsDashed text {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 137.7px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  fill: none;
+  stroke: #6a6a6a;
+  stroke-width: 1;
+  stroke-dasharray: 5.6 5.6;
+  animation: dsMarch 1.6s linear infinite;
+}
+
+@keyframes dsMarch {
+  to { stroke-dashoffset: -11.2; }
+}
+
+/* ---- Números em destaque (slides 8, 10 e 12) ---- */
+.dsKicker {
+  font-size: 19.9px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.dsSerif {
+  font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  font-size: 16.8px;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dsHero {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.dsHeroValue {
+  font-size: 224px;
+  font-weight: 600;
+  line-height: 271px;
+  letter-spacing: -0.04em;
+}
+
+.dsHeroUnit {
+  margin-left: 4px;
+  font-size: 24px;
+  font-weight: 600;
+  transform: translateY(-48px);
+}
+
+.dsHeroUnit.isBig {
+  margin-left: -6px;
+  font-size: 69px;
+  transform: translateY(-38px);
+}
+
+.dsHeroText {
+  font-size: 24.6px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+
+.dsPill {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(#131316, #131316) padding-box,
+    linear-gradient(160deg, rgba(208, 208, 208, 0.5), rgba(61, 61, 61, 0.5)) border-box;
+  font-size: 18.1px;
+  white-space: nowrap;
+}
+
+.dsPill b {
+  font-weight: 700;
+  color: #00ff7b;
+}
+
+.dsPill i {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ff7b;
+}
+
+/* Bolinha verde "ao vivo" */
+.dsPill i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #00ff7b;
+  animation: dsPulse 2s ease-out infinite;
+}
+
+@keyframes dsPulse {
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 0; transform: scale(3.2); }
+}
+
+.dsLink {
+  display: block;
+  height: 1px;
+  background: #565656;
+}
+
+.dsFocusStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dsFocusStat > * {
+  position: static !important;
+}
+
+.dsFocusValue {
+  display: flex;
+  align-items: flex-start;
+  font-size: 99.3px;
+  font-weight: 600;
+  line-height: 120px;
+  letter-spacing: -0.13em;
+  white-space: nowrap;
+}
+
+.dsFocusPct {
+  margin: 29px 0 0 0.06em;
+  font-size: 68.8px;
+  font-weight: 500;
+  line-height: 83px;
+  letter-spacing: 0;
+}
+
+.dsFocusStat p {
+  font-size: 15.8px;
+  line-height: 19px;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dsFocusNote {
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* ---- Títulos de capítulo ---- */
+.dsChapterLabel {
+  font-size: 27px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  color: #6d6d6d;
+}
+
+.dsChapterTitle {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dsThanks {
+  font-size: 147px;
+  font-weight: 600;
+  line-height: 178px;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+/* ---- Problema ---- */
+.dsIntroSmall {
+  font-size: 20px;
+}
+
+.dsHot {
+  color: #ff5600;
+}
+
+.dsOutline {
+  box-sizing: border-box;
+  border: 1.3px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(#000, #000) padding-box,
+    linear-gradient(180deg, #d9d9d9, #737373 60%, #7d7d7d) border-box;
+}
+
+.dsOutline > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* O título fica em cima da borda, com fundo preto cortando a linha */
+.dsOutlineTitle {
+  top: -20px;
+  left: 32px;
+  padding: 0 6px;
+  background: #000;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.dsOutlineBody {
+  top: 35px;
+  left: 37px;
+  width: 470px;
+  font-size: 19px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dsOutlineBody.isData {
+  top: 29px;
+  left: 40px;
+  color: #b2b2b2;
+}
+
+.dsOutlineBody b {
+  font-weight: 700;
+}
+
+.dsChips {
+  bottom: 28px;
+  left: 37px;
+  display: flex;
+  gap: 8px;
+}
+
+.dsChipSmall {
+  padding: 4px 10px;
+  border: 1.3px solid #494949;
+  border-radius: 999px;
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.isActive .dsFloatIn,
+.isLeaving .dsFloatIn {
+  animation-name: dsFloatIn;
+  animation-timing-function: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+@keyframes dsFloatIn {
+  from { opacity: 0; transform: translate(120px, 40px) rotate(6deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.dsFloat,
+.dsLearnPhone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: dsFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes dsFloat {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(8px); }
+}
+
+/* ---- Meu papel ---- */
+.dsBlueprint {
+  overflow: hidden;
+}
+
+.dsBlueprint img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dsBlueprintFade {
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+
+.dsStatement {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dsTimelineBar {
+  display: block;
+  background: linear-gradient(180deg, #000, #ff5600 55%, #000);
+}
+
+.dsTimelineDot {
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.dsRoleTitle {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 41px;
+  white-space: nowrap;
+}
+
+.dsRoleText,
+.dsRoleText p {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.dsRoleText p {
+  margin: 0 0 18px;
+}
+
+/* ---- Builder ---- */
+.dsProblem {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.dsBuilder.isHuman .dsProblem b { color: #7a89b0; }
+.dsBuilder.isDigital .dsProblem b { color: #ff6200; }
+
+.dsBuilderLine {
+  display: block;
+  height: 4px;
+}
+
+.dsBuilder.isHuman .dsBuilderLine { background: linear-gradient(90deg, #353b4b, #353b4b 50%, #b1c3f2); }
+.dsBuilder.isDigital .dsBuilderLine { background: linear-gradient(90deg, #993b00, #ff6200); }
+
+.dsBuilderTick {
+  display: block;
+}
+
+.dsBuilder.isHuman .dsBuilderTick { background: #4d556b; }
+.dsBuilder.isDigital .dsBuilderTick { background: #fff; }
+
+.dsBuilderFlag {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.dsBuilderFlagLabel {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.dsBuilderStep {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.dsBuilder.isHuman .dsBuilderStep.isFirst {
+  font-weight: 400;
+  color: #657292;
+}
+
+.dsBuilderGlow {
+  border-radius: 24px;
+}
+
+.dsBuilder.isHuman .dsBuilderGlow { background: radial-gradient(ellipse at 85% 30%, #3f475a, #000 80%); }
+.dsBuilder.isDigital .dsBuilderGlow { background: radial-gradient(ellipse at 95% 45%, #ff6200, #000 85%); }
+
+.dsBuilderAbout h3 {
+  margin: 0 0 21px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.dsBuilderAbout p {
+  margin: 0 0 24px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.dsBuilderAbout h3 + p + h3 {
+  margin-top: 12px;
+}
+
+.dsBuilderCard {
+  box-sizing: border-box;
+  padding: 64px 40px 0 41px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background:
+    linear-gradient(#000, #000) padding-box,
+    linear-gradient(180deg, #fff, #666) border-box;
+}
+
+.dsBuilderCard h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.dsMethod {
+  margin: 34px 0 0;
+  padding: 0 0 0 26px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.dsMethod li {
+  margin-bottom: 18px;
+  padding-left: 4px;
+}
+
+.dsMethod li::marker {
+  color: #717686;
+  font-weight: 700;
+}
+
+.dsMethod li.isBullet {
+  list-style: disc;
+}
+
+.dsBuilder.isHuman .dsMethod b { color: #717686; }
+.dsBuilder.isHuman .dsMethod li.isBullet b,
+.dsBuilder.isDigital .dsMethod b,
+.dsBuilder.isDigital .dsMethod li::marker { color: #ff6201; }
+
+.dsOkrs {
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsOkrs li {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.dsOkrs li span {
+  flex: none;
+  width: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 27px;
+}
+
+.dsTiersTitle {
+  margin-top: 46px !important;
+}
+
+.dsTiers {
+  margin: 24px 0 0;
+  padding: 0 0 0 30px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ---- Slides claros ---- */
+.dsLight {
+  background: #fff;
+  color: #000;
+}
+
+.dsDefinition img,
+.dsDefinition .dsEmoji {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.dsDefinition .dsEmoji {
+  font-size: 44px;
+  line-height: 44px;
+}
+
+.dsDefinition p {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.dsDefinition b {
+  font-weight: 700;
+}
+
+.isActive .dsHand,
+.isLeaving .dsHand {
+  animation-name: dsHandIn;
+  animation-timing-function: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+@keyframes dsHandIn {
+  from { opacity: 0; transform: translateY(260px) rotate(4deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.dsScreens {
+  position: absolute;
+  inset: 0;
+  transform: translate(58px, 64px) scale(0.94);
+  transform-origin: 0 0;
+}
+
+.dsScreens > * {
+  position: absolute;
+}
+
+.dsScreensBand img {
+  display: block;
+  width: 1920px;
+  height: 1080px;
+}
+
+.dsProtoText {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dsProtoChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dsProtoChips span {
+  padding: 8px 16px;
+  border: 1px solid #ffc49c;
+  border-radius: 999px;
+  background: #fff4ec;
+  color: #a33c00;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.dsProtoHint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  color: #4c4c4c;
+}
+
+.dsProtoHint i {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff6200;
+}
+
+.dsProtoHint i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #ff6200;
+  animation: dsPulse 2s ease-out infinite;
+}
+
+.dsProtoPhone figure {
+  margin: 0;
+}
+
+/* ---- Pesquisa ---- */
+.dsBoxDeep {
+  background: #0e0e12;
+}
+
+.dsBoxOutline {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0e0e12, #0e0e12) padding-box,
+    linear-gradient(180deg, #838383, #373737) border-box;
+}
+
+.dsCornerMark {
+  display: block;
+  border-radius: 10px;
+  background: #ff5600;
+}
+
+.dsLiveDot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #00ff80;
+}
+
+.dsLiveDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #00ff80;
+  animation: dsPulse 2s ease-out infinite;
+}
+
+.dsOutOf {
+  font-size: 59px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: rgba(124, 124, 124, 0.3);
+}
+
+.dsBigUnit {
+  font-weight: 700;
+  color: #373737;
+}
+
+.dsQuoteMark {
+  font-family: Georgia, serif;
+  font-size: 95px;
+  line-height: 1;
+  color: #2f2f32;
+}
+
+/* ---- Aprendizados ---- */
+.dsLearnPhone {
+  pointer-events: none;
+}
+
+.dsLearnText h3 {
+  margin: 0 0 18px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dsLearnText h3:not(:first-child) {
+  margin-top: 40px;
+}
+
+.dsLearnText p {
+  margin: 0 0 22px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.dsLearnText b {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsGlow span,
+  .dsDashed text,
+  .dsPill i::after,
+  .dsFloat,
+  .dsLearnPhone img,
+  .dsLiveDot::after,
+  .dsProtoHint i::after {
+    animation: none;
+  }
+}
+
+/* ---- About me: emojis em órbita ---- */
+.dsAbout {
+  overflow: hidden;
+}
+
+/* Brilho roxo embaixo, do Figma (elipse com desfoque grande), respirando devagar */
+.dsAboutGlow {
+  background: radial-gradient(ellipse 55% 42% at 52% 78%, rgba(106, 10, 209, 0.42), rgba(106, 10, 209, 0.12) 55%, transparent 80%);
+}
+
+.isActive .dsAboutGlow {
+  animation: dkFade 2s ease both, dsAboutBreathe 9s ease-in-out 2s infinite alternate;
+}
+
+@keyframes dsAboutBreathe {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.75; transform: scale(1.06); }
+}
+
+.dsAboutStars circle {
+  fill: #fff;
+  opacity: var(--o);
+  animation: dsAboutTwinkle 6s ease-in-out infinite alternate;
+}
+
+/* Cabeça da estrela cadente: sem piscar, o brilho vem do JS */
+.dsAboutStars circle.dsAboutMeteorHead {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes dsAboutTwinkle {
+  from { opacity: var(--o); }
+  to { opacity: calc(var(--o) * 0.4); }
+}
+
+/* Anéis somem aos poucos do centro (a foto, em 957 × 475) para as bordas */
+.dsAboutSystem {
+  -webkit-mask-image: radial-gradient(circle at 957px 475px, #000 150px, rgba(0, 0, 0, 0.55) 420px, rgba(0, 0, 0, 0.15) 760px, transparent 1050px);
+  mask-image: radial-gradient(circle at 957px 475px, #000 150px, rgba(0, 0, 0, 0.55) 420px, rgba(0, 0, 0, 0.15) 760px, transparent 1050px);
+}
+
+/* Anéis das órbitas: linha fina e contínua; o anel do emoji em destaque acende */
+.dsAboutRing {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.2;
+  transition: stroke 0.5s ease;
+}
+
+.dsAboutRing.isLit {
+  stroke: rgba(201, 166, 255, 0.75);
+}
+
+.dsAboutDust circle {
+  fill: #fff;
+}
+
+.dsAbout.hasFocus .dsAboutDust {
+  opacity: 0.4 !important;
+  transition: opacity 0.5s ease;
+}
+
+.dsAboutPhoto {
+  z-index: 2;
+  overflow: hidden;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+}
+
+.dsAboutPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dsAboutEmoji {
+  left: 0;
+  top: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: filter 0.3s ease;
+}
+
+.dsAboutEmoji::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.dsAboutEmoji:hover::before,
+.dsAboutEmoji.isFocus::before {
+  opacity: 1;
+  transform: none;
+}
+
+.dsAboutEmoji:hover,
+.dsAboutEmoji.isFocus {
+  filter: drop-shadow(0 0 14px rgba(201, 166, 255, 0.9));
+}
+
+.dsAboutEmoji:focus-visible {
+  outline: 2px solid #c9a6ff;
+  outline-offset: 2px;
+}
+
+.dsAboutTitle {
+  z-index: 5;
+  font-size: 70.7px;
+  font-weight: 300;
+  line-height: 91px;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.dsAboutLogos {
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isActive .dsAboutGlow,
+  .dsAboutStars circle {
+    animation: none;
+  }
+}
+
+/* Emojis ficam num palco próprio, para a transição poder lançar todos juntos */
+.dsAboutPlanets {
+  z-index: 3;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+.dsAboutPlanets .dsAboutEmoji {
+  position: absolute;
+  pointer-events: auto;
+}
+
+/* Card do emoji em destaque: vidro fosco, como no iPhone */
+.dsAboutNote {
+  z-index: 6;
+  padding: 18px 20px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.96);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.dsAboutNote.isOpen {
+  opacity: 1;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.dsAboutNote h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.dsAboutNote p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsAboutNote {
+    transition: opacity 0.2s ease;
+  }
+}
+
+.dsAboutFlash {
+  z-index: 4;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 150, 80, 0.55) 18%, rgba(255, 86, 0, 0.18) 42%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Passagem do About me para a capa: mergulho no centro do sistema ----
+ * Sai: anéis e estrelas vêm para a câmera, os emojis são lançados para fora, a foto vira um ponto de luz.
+ * Entra: a capa abre a partir desse mesmo ponto. */
+.deck.tx-warp .deckSlide.isLeaving {
+  visibility: visible;
+  opacity: 1;
+  transition: none;
+  animation: dsWarpSlideOut 1.3s linear both;
+}
+
+.deck.tx-warp .isLeaving .dsAboutPhoto,
+.deck.tx-warp .isLeaving .dsAboutFlash {
+  transform-origin: center;
+}
+
+/* Anéis, estrelas e emojis saem pelo JS (slidesAbout.tsx), sem ampliar camadas inteiras */
+
+.deck.tx-warp .isLeaving .dsAboutPhoto {
+  animation: dsWarpPhoto 0.7s cubic-bezier(0.6, 0, 0.9, 0.4) both;
+}
+
+.deck.tx-warp .isLeaving .dsAboutFlash {
+  animation: dsWarpFlash 0.9s ease-out 0.25s both;
+}
+
+.deck.tx-warp .isLeaving .dsAboutTitle,
+.deck.tx-warp .isLeaving .dsAboutLogos {
+  animation: dsWarpText 0.5s cubic-bezier(0.55, 0, 0.85, 0.3) both;
+}
+
+.deck.tx-warp .isLeaving .dsAboutGlow {
+  animation: dkFade 0.8s ease reverse both;
+}
+
+/* A capa nasce do ponto de luz e os elementos dela começam depois da passagem */
+.deck.tx-warp .deckSlide.isActive {
+  --dk-start: 420ms;
+  transform-origin: 957px 475px;
+  transition: none;
+  animation: dsWarpIn 1.3s cubic-bezier(0.16, 0.84, 0.24, 1) 0.3s both;
+}
+
+@keyframes dsWarpSlideOut {
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes dsWarpPhoto {
+  0% { opacity: 1; transform: none; filter: none; }
+  30% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(0.05); filter: brightness(3); }
+}
+
+@keyframes dsWarpFlash {
+  0% { opacity: 0; transform: scale(0.2); }
+  30% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+@keyframes dsWarpText {
+  from { opacity: 1; transform: none; filter: none; }
+  to { opacity: 0; transform: translateY(-24px); filter: blur(6px); }
+}
+
+@keyframes dsWarpIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: none; }
+}

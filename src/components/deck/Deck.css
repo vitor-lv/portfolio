@@ -1,0 +1,465 @@
+/* Apresentação: palco de 1920×1080 escalado para caber, com os controles por cima */
+
+.deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.deckStage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Troca de slide: o que sai some rápido, o que entra aparece logo depois */
+.deckSlide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s linear 0.7s;
+}
+
+.deckSlide.isActive {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease 0.1s, visibility 0s;
+}
+
+/* Canto de cima à esquerda, onde fica o logo nos boards */
+.deckCorner {
+  position: absolute;
+  top: 43px;
+  left: 47px;
+  z-index: 2;
+  cursor: default;
+}
+
+/* Logo em slides claros */
+.deckCorner {
+  transition: filter 0.4s ease;
+}
+
+.deck.isLight .deckCorner {
+  filter: invert(1);
+}
+
+/* Do título para o slide do par: troca seca, os elementos em comum se movem */
+.deck.isMorph .deckSlide,
+.deck.isMorph .deckSlide.isActive {
+  transition: none;
+}
+
+/* Progresso */
+.deckProgress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.deckProgress span {
+  display: block;
+  height: 100%;
+  background: #ff5600;
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+/* Controles: aparecem com o mouse sobre a apresentação ou com foco */
+.deckControls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.deck:hover .deckControls,
+.deckControls:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .deckControls {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.deckBtn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.deckBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.deckBtn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.deckBtn:focus-visible {
+  outline: 2px solid #ff5600;
+  outline-offset: 1px;
+}
+
+.deckBtn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.deckCount {
+  min-width: 52px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.deckCount span {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.countUp {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Animações de entrada. Um elemento com .dk começa invisível e anima quando o
+   slide fica ativo; --d é o atraso em ms e --dur a duração. O slide que está
+   saindo (.isLeaving) mantém o estado final enquanto some.
+   --------------------------------------------------------------------------- */
+
+.dk {
+  opacity: 0;
+}
+
+.isActive .dk,
+.isLeaving .dk {
+  animation-duration: var(--dur, 0.9s);
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+  /* --dk-start: quando o slide começa a animar; uma transição própria pode empurrar para depois */
+  animation-delay: calc(var(--d, 0) * 1ms + var(--dk-start, 150ms));
+  animation-fill-mode: both;
+}
+
+.isActive .dkFade, .isLeaving .dkFade { animation-name: dkFade; }
+.isActive .dkRise, .isLeaving .dkRise { animation-name: dkRise; }
+.isActive .dkPop, .isLeaving .dkPop { animation-name: dkPop; }
+.isActive .dkBlur, .isLeaving .dkBlur { animation-name: dkBlur; }
+.isActive .dkGrowX, .isLeaving .dkGrowX { animation-name: dkGrowX; }
+.isActive .dkDraw, .isLeaving .dkDraw { animation-name: dkDraw; }
+.isActive .dkLine, .isLeaving .dkLine { animation-name: dkLine; }
+.isActive .dkTrack, .isLeaving .dkTrack { animation-name: dkTrack; }
+.isActive .dkWipe, .isLeaving .dkWipe { animation-name: dkWipe; }
+.isActive .dkWipeDown, .isLeaving .dkWipeDown { animation-name: dkWipeDown; }
+.isActive .dkGrowY, .isLeaving .dkGrowY { animation-name: dkGrowY; }
+
+.dkGrowY {
+  transform-origin: 50% 0;
+}
+
+.dkGrowX {
+  transform-origin: 0 50%;
+}
+
+/* Elemento em comum com o slide de título anterior (ver morphFrom em Deck.tsx) */
+.isActive.fromPair .dkMorph {
+  opacity: 1;
+  animation-name: dkMorph;
+  animation-duration: 1.1s;
+  animation-delay: 0s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+.isActive.fromPair .dkMorph .dkDraw {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes dkMorph {
+  from { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(var(--ms, 1)); }
+  to { transform: none; }
+}
+
+/* Desenho de traço SVG: o path precisa de pathLength="1" */
+/* Traço que se desenha a partir de um ponto (--c, fração do comprimento do path) para os dois lados ao mesmo tempo.
+ * O trecho visível tem tamanho L e fica centrado em --c: dasharray "L 1-L" com offset L/2 - c. */
+.dkDraw {
+  stroke-dasharray: 1 0;
+}
+
+/* Linha de texto que sobe de dentro de uma máscara (o pai tem overflow: hidden) */
+.dkMask {
+  display: block;
+  overflow: hidden;
+}
+
+@keyframes dkFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dkRise {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes dkPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes dkBlur {
+  from { opacity: 0; filter: blur(14px); transform: scale(1.06); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes dkGrowX {
+  from { opacity: 1; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes dkDraw {
+  from { opacity: 1; stroke-dasharray: 0 1; stroke-dashoffset: calc(0px - var(--c, 0) * 1px); }
+  to { opacity: 1; stroke-dasharray: 1 0; stroke-dashoffset: calc((0.5 - var(--c, 0)) * 1px); }
+}
+
+@keyframes dkTrack {
+  from { opacity: 0; letter-spacing: 0.25em; filter: blur(10px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes dkWipe {
+  from { opacity: 1; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes dkWipeDown {
+  from { opacity: 1; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes dkGrowY {
+  from { opacity: 1; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes dkLine {
+  from { opacity: 1; transform: translateY(105%); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deckSlide,
+  .deckSlide.isActive {
+    transition-duration: 0.2s;
+    transition-delay: 0s;
+  }
+
+  .isActive .dk,
+  .isLeaving .dk {
+    animation-name: dkFade !important;
+    animation-duration: 0.3s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---- Botão do painel nos controles ---- */
+.deckBtn.isOn {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.deckSep {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- Painel lateral com todos os slides (ícone de grade ou tecla M) ----
+ * Fica à esquerda, como no PowerPoint: o slide encolhe para caber ao lado (PANEL_W em Deck.tsx) */
+.deck.isSliding .deckStage {
+  transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.deckPanel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: min(264px, 50%);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0e0e10;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1), visibility 0s linear 0.35s;
+}
+
+.deckPanel.isOpen {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1), visibility 0s;
+}
+
+.deckPanelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 8px 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.deckPanelHead > span > span {
+  margin-left: 4px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+}
+
+.deckPanelList {
+  flex: 1;
+  margin: 0;
+  padding: 4px 12px 16px;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.deckPanelItem {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.deckPanelHit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.deckPanelNum {
+  width: 16px;
+  padding-top: 2px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.deckPanelItem.isCurrent .deckPanelNum {
+  color: #ff5600;
+}
+
+/* 216 × 121.5: casa com THUMB_W em Deck.tsx */
+.deckThumb {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 216px;
+  height: 121.5px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: 0;
+  transition: outline-color 0.2s ease;
+}
+
+.deckPanelItem:hover .deckThumb {
+  outline-color: rgba(255, 255, 255, 0.35);
+}
+
+.deckPanelItem.isCurrent .deckThumb {
+  outline: 2px solid #ff5600;
+}
+
+.deckPanelHit:focus-visible {
+  outline: none;
+}
+
+.deckPanelItem:has(.deckPanelHit:focus-visible) .deckThumb {
+  outline: 2px solid #fff;
+}
+
+.deckThumbStage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* A miniatura mostra o slide já montado: animações vão direto para o estado final */
+.deckSlide.deckThumbSlide {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.deckThumbSlide,
+.deckThumbSlide * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition: none !important;
+}

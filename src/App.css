@@ -648,11 +648,150 @@ a {
   color: rgba(var(--ink), 0.8);
 }
 
-/* Selected Work: 3 cards por linha, com capa */
-@media (min-width: 820px) {
-  .workGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Selected Work: carrossel com 3 cards na tela (2 no tablet, 1 e um pedaço no celular) */
+.workCarousel {
+  --col: 86cqw;
+  position: relative;
+  margin-top: 20px;
+  container-type: inline-size;
+}
+
+.workTrack {
+  --gap: 14px;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--col);
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.workTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.workTrack > .workCard {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .workCarousel {
+    --col: calc((100cqw - 18px) / 2);
+    margin-top: 26px;
   }
+
+  .workTrack {
+    --gap: 18px;
+  }
+}
+
+@media (min-width: 820px) {
+  .workCarousel {
+    --col: calc((100cqw - 36px) / 3);
+  }
+}
+
+/* Na altura do meio da capa (4:3), não do card */
+.workArrow {
+  position: absolute;
+  top: calc(var(--col) * 0.375);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.9);
+  transition:
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workArrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.workArrow[data-show] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+
+.workArrow:hover,
+.workArrow:focus-visible {
+  border-color: #fff;
+  background: rgba(30, 30, 30, 0.9);
+}
+
+/* Bolinhas: uma por tela do carrossel, a acesa é a que está à vista */
+.workDots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.workDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Bolinha pequena, área de clique maior */
+.workDot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(var(--ink), 0.24);
+  transition:
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workDot:hover::before {
+  background: rgba(var(--ink), 0.5);
+}
+
+.workDot[aria-current]::before {
+  background: rgb(var(--ink));
+}
+
+.workArrow--prev {
+  left: 10px;
+}
+
+.workArrow--next {
+  right: 10px;
+}
+
+:root[data-theme="light"] .workArrow {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="light"] .workArrow:hover,
+:root[data-theme="light"] .workArrow:focus-visible {
+  border-color: rgb(var(--ink));
+  background: #fff;
 }
 
 .card.workCard {
