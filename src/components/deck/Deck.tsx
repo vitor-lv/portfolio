@@ -9,11 +9,6 @@ export type DeckSlide = {
   /** Slide de fundo claro: o logo do canto fica escuro */
   light?: boolean;
   /**
-   * Chave do slide de título que vem antes: chegando dele, a troca é instantânea e os elementos
-   * com .dkMorph saem da posição do título (variáveis --mx, --my, --ms) até o lugar final.
-   */
-  morphFrom?: string;
-  /**
    * Transição própria vindo de um slide específico: enquanto ela vale, o .deck ganha a classe
    * `tx-<name>` (o CSS do slide anima a saída e a entrada) e o slide que sai fica montado por `ms`.
    */
@@ -74,7 +69,6 @@ export default function Deck({ slides, label, corner }: { slides: DeckSlide[]; l
   const root = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(() => slideFromHash(slides.length));
   const [leaving, setLeaving] = useState<number | null>(null);
-  const [morph, setMorph] = useState(false);
   /** Nome da transição própria da última troca (fica até a próxima, para os atrasos não pularem) */
   const [tx, setTx] = useState<string | null>(null);
   const [fit, setFit] = useState({ s: 0, x: 0, y: 0 });
@@ -118,7 +112,6 @@ export default function Deck({ slides, label, corner }: { slides: DeckSlide[]; l
       if (next === index) return;
       setLeaving(index);
       setIndex(next);
-      setMorph(slides[next].morphFrom === slides[index].key);
       const enter = slides[next].enterFrom;
       const custom = enter && enter.key === slides[index].key && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? enter : null;
       setTx(custom?.name ?? null);
@@ -215,7 +208,7 @@ export default function Deck({ slides, label, corner }: { slides: DeckSlide[]; l
   return (
     <div
       ref={root}
-      className={`deck${morph && leaving !== null ? " isMorph" : ""}${slides[index].light ? " isLight" : ""}${tx ? ` tx-${tx}` : ""}${sliding ? " isSliding" : ""}`}
+      className={`deck${slides[index].light ? " isLight" : ""}${tx ? ` tx-${tx}` : ""}${sliding ? " isSliding" : ""}`}
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
@@ -230,7 +223,7 @@ export default function Deck({ slides, label, corner }: { slides: DeckSlide[]; l
         {slides.map(({ key, label: slideLabel, Slide }, i) => (
           <section
             key={key}
-            className={`deckSlide${i === index ? " isActive" : ""}${i === index && morph ? " fromPair" : ""}${i === leaving ? " isLeaving" : ""}`}
+            className={`deckSlide${i === index ? " isActive" : ""}${i === leaving ? " isLeaving" : ""}`}
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${slides.length}: ${slideLabel}`}
             aria-hidden={i !== index}

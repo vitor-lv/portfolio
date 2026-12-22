@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from "react";
 
 type Props = {
-  /** Valor final como aparece no slide: "18", "5,3", "04", "150" */
+  /** Valor final como aparece no slide: "18", "5.3", "04", "150" */
   value: string;
   /** Começa a contar quando o slide fica ativo */
   active: boolean;
@@ -14,7 +14,7 @@ type Props = {
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Número que conta até o valor quando o slide entra. Aceita vírgula decimal e zero à esquerda. */
+/** Número que conta até o valor quando o slide entra. Aceita vírgula ou ponto decimal e zero à esquerda. */
 export default function CountUp({ value, active, delay = 0, duration = 1400, mode = "count" }: Props) {
   const [shown, setShown] = useState(value);
 
@@ -23,12 +23,13 @@ export default function CountUp({ value, active, delay = 0, duration = 1400, mod
       setShown(value);
       return;
     }
-    const [int, dec = ""] = value.split(",");
+    const sep = value.includes(".") ? "." : ",";
+    const [int, dec = ""] = value.split(sep);
     const pad = int.length > 1 && int.startsWith("0") ? int.length : 0;
     const target = parseFloat(value.replace(",", "."));
     const format = (n: number) => {
       const [i, d] = n.toFixed(dec.length).split(".");
-      return (pad ? i.padStart(pad, "0") : i) + (d ? `,${d}` : "");
+      return (pad ? i.padStart(pad, "0") : i) + (d ? `${sep}${d}` : "");
     };
     const scramble = () =>
       value.replace(/\d/g, () => String(Math.floor(Math.random() * 10)));

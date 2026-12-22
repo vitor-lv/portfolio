@@ -463,7 +463,7 @@ export function AboutMe({ active }: SlideProps) {
         className="dsAboutPhoto dk dkPop"
         style={at(885, 403, { w: 144, h: 144, d: 100, dur: 1000 })}
       >
-        <img src={`${IMG}/about-photo.png`} alt="" />
+        <img src={`${IMG}/about-photo.webp`} alt="" />
       </div>
 
       {/* Luz no centro: só aparece na passagem para a capa */}
@@ -523,7 +523,7 @@ export function AboutMe({ active }: SlideProps) {
       </h2>
       <img
         className="dsAboutLogos dk dkRise"
-        src={`${IMG}/about-logos.png`}
+        src={`${IMG}/about-logos.webp`}
         alt={t.companies}
         style={at(860, 724, { w: 202, h: 51, d: 1150 })}
       />

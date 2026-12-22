@@ -63,8 +63,7 @@
 
 .dsGradSilver,
 .dsGradGrey,
-.dsGradOrange,
-.dsHeroValue {
+.dsGradOrange {
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -135,13 +134,6 @@
   line-height: 1.3;
   text-align: center;
   color: rgba(255, 255, 255, 0.85);
-}
-
-.dsCoverBrand {
-  font-size: 25px;
-  font-weight: 300;
-  line-height: 1.3;
-  text-align: center;
 }
 
 .isActive .dsCoverPhone,
@@ -306,19 +298,12 @@
 }
 
 .dsBig {
+  /* Compensa o espaçamento negativo, que cortava o último número */
+  padding-right: 0.08em;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.07em;
   white-space: nowrap;
-}
-
-.dsPlus {
-  position: relative;
-  top: -0.55em;
-  margin-left: 0.04em;
-  letter-spacing: 0;
-  background: none;
-  -webkit-text-fill-color: currentColor;
 }
 
 .dsCaption {
@@ -342,14 +327,6 @@
   background: #2c2c2c;
 }
 
-.dsFaces {
-  font-size: 80px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #373737;
-  opacity: 0.35;
-}
-
 /* "25" tracejado: as linhas andam devagar, como um contorno que ainda falta preencher */
 .dsDashed {
   overflow: visible;
@@ -371,170 +348,9 @@
   to { stroke-dashoffset: -11.2; }
 }
 
-/* ---- Números em destaque (slides 8, 10 e 12) ---- */
-.dsKicker {
-  font-size: 19.9px;
-  font-weight: 700;
-  line-height: 24px;
-  letter-spacing: 0;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.dsSerif {
-  font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
-  font-size: 16.8px;
-  font-weight: 300;
-  line-height: 20px;
-  letter-spacing: 0;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.dsHero {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  white-space: nowrap;
-}
-
-.dsHeroValue {
-  font-size: 224px;
-  font-weight: 600;
-  line-height: 271px;
-  letter-spacing: -0.04em;
-}
-
-.dsHeroUnit {
-  margin-left: 4px;
-  font-size: 24px;
-  font-weight: 600;
-  transform: translateY(-48px);
-}
-
-.dsHeroUnit.isBig {
-  margin-left: -6px;
-  font-size: 69px;
-  transform: translateY(-38px);
-}
-
-.dsHeroText {
-  font-size: 24.6px;
-  font-weight: 700;
-  line-height: 30px;
-  text-align: center;
-}
-
-.dsPill {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  background:
-    linear-gradient(#131316, #131316) padding-box,
-    linear-gradient(160deg, rgba(208, 208, 208, 0.5), rgba(61, 61, 61, 0.5)) border-box;
-  font-size: 18.1px;
-  white-space: nowrap;
-}
-
-.dsPill b {
-  font-weight: 700;
-  color: #00ff7b;
-}
-
-.dsPill i {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #00ff7b;
-}
-
-/* Bolinha verde "ao vivo" */
-.dsPill i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #00ff7b;
-  animation: dsPulse 2s ease-out infinite;
-}
-
 @keyframes dsPulse {
   from { opacity: 0.7; transform: scale(1); }
   to { opacity: 0; transform: scale(3.2); }
-}
-
-.dsLink {
-  display: block;
-  height: 1px;
-  background: #565656;
-}
-
-.dsFocusStat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.dsFocusStat > * {
-  position: static !important;
-}
-
-.dsFocusValue {
-  display: flex;
-  align-items: flex-start;
-  font-size: 99.3px;
-  font-weight: 600;
-  line-height: 120px;
-  letter-spacing: -0.13em;
-  white-space: nowrap;
-}
-
-.dsFocusPct {
-  margin: 29px 0 0 0.06em;
-  font-size: 68.8px;
-  font-weight: 500;
-  line-height: 83px;
-  letter-spacing: 0;
-}
-
-.dsFocusStat p {
-  font-size: 15.8px;
-  line-height: 19px;
-  letter-spacing: 0;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.dsFocusNote {
-  font-size: 26px;
-  font-weight: 300;
-  line-height: 1.5;
-  letter-spacing: 0;
-  text-align: center;
-}
-
-/* ---- Títulos de capítulo ---- */
-.dsChapterLabel {
-  font-size: 27px;
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: 0;
-  text-align: center;
-  color: #6d6d6d;
-}
-
-.dsChapterTitle {
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .dsThanks {
@@ -545,88 +361,8 @@
   text-align: center;
 }
 
-/* ---- Problema ---- */
-.dsIntroSmall {
-  font-size: 20px;
-}
-
-.dsHot {
-  color: #ff5600;
-}
-
-.dsOutline {
-  box-sizing: border-box;
-  border: 1.3px solid transparent;
-  border-radius: 20px;
-  background:
-    linear-gradient(#000, #000) padding-box,
-    linear-gradient(180deg, #d9d9d9, #737373 60%, #7d7d7d) border-box;
-}
-
-.dsOutline > * {
-  position: absolute;
-  margin: 0;
-}
-
 /* O título fica em cima da borda, com fundo preto cortando a linha */
-.dsOutlineTitle {
-  top: -20px;
-  left: 32px;
-  padding: 0 6px;
-  background: #000;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 36px;
-  white-space: nowrap;
-}
 
-.dsOutlineBody {
-  top: 35px;
-  left: 37px;
-  width: 470px;
-  font-size: 19px;
-  line-height: 1.3;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.dsOutlineBody.isData {
-  top: 29px;
-  left: 40px;
-  color: #b2b2b2;
-}
-
-.dsOutlineBody b {
-  font-weight: 700;
-}
-
-.dsChips {
-  bottom: 28px;
-  left: 37px;
-  display: flex;
-  gap: 8px;
-}
-
-.dsChipSmall {
-  padding: 4px 10px;
-  border: 1.3px solid #494949;
-  border-radius: 999px;
-  font-size: 15px;
-  line-height: 20px;
-  white-space: nowrap;
-}
-
-.isActive .dsFloatIn,
-.isLeaving .dsFloatIn {
-  animation-name: dsFloatIn;
-  animation-timing-function: cubic-bezier(0.16, 0.84, 0.24, 1);
-}
-
-@keyframes dsFloatIn {
-  from { opacity: 0; transform: translate(120px, 40px) rotate(6deg); }
-  to { opacity: 1; transform: none; }
-}
-
-.dsFloat,
 .dsLearnPhone img {
   display: block;
   width: 100%;
@@ -640,20 +376,6 @@
 }
 
 /* ---- Meu papel ---- */
-.dsBlueprint {
-  overflow: hidden;
-}
-
-.dsBlueprint img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.dsBlueprintFade {
-  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 100%);
-  pointer-events: none;
-}
 
 .dsStatement {
   font-size: 32px;
@@ -663,7 +385,7 @@
 
 .dsTimelineBar {
   display: block;
-  background: linear-gradient(180deg, #000, #ff5600 55%, #000);
+  background: linear-gradient(90deg, #000, #ff5600 55%, #000);
 }
 
 .dsTimelineDot {
@@ -686,7 +408,7 @@
 }
 
 .dsRoleText p {
-  margin: 0 0 18px;
+  margin: 0 0 23px;
 }
 
 /* ---- Builder ---- */
@@ -736,11 +458,13 @@
 }
 
 .dsBuilderGlow {
+  box-sizing: border-box;
+  border: 1px solid transparent;
   border-radius: 24px;
 }
 
-.dsBuilder.isHuman .dsBuilderGlow { background: radial-gradient(ellipse at 85% 30%, #3f475a, #000 80%); }
-.dsBuilder.isDigital .dsBuilderGlow { background: radial-gradient(ellipse at 95% 45%, #ff6200, #000 85%); }
+.dsBuilder.isHuman .dsBuilderGlow { background: linear-gradient(#000, #000) padding-box, radial-gradient(ellipse 100% 130% at 100% 45%, #3f475a, #000 93%) border-box; }
+.dsBuilder.isDigital .dsBuilderGlow { background: linear-gradient(#000, #000) padding-box, radial-gradient(ellipse 100% 130% at 100% 45%, #ff6200, #000 93%) border-box; }
 
 .dsBuilderAbout h3 {
   margin: 0 0 21px;
@@ -1000,32 +724,9 @@
   pointer-events: none;
 }
 
-.dsLearnText h3 {
-  margin: 0 0 18px;
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.dsLearnText h3:not(:first-child) {
-  margin-top: 40px;
-}
-
-.dsLearnText p {
-  margin: 0 0 22px;
-  font-size: 22px;
-  line-height: 1.3;
-}
-
-.dsLearnText b {
-  font-weight: 700;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dsGlow span,
   .dsDashed text,
-  .dsPill i::after,
-  .dsFloat,
   .dsLearnPhone img,
   .dsLiveDot::after,
   .dsProtoHint i::after {
@@ -1302,3 +1003,159 @@
   from { opacity: 0; transform: scale(0.5); }
   to { opacity: 1; transform: none; }
 }
+
+/* ---- Título de seção pequeno ---- */
+.dsSectionTitle.isSmall {
+  font-weight: 300;
+  line-height: 35px;
+}
+
+/* ---- Paradoxo ---- */
+.dsLegend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 20px 0 22px;
+  border-radius: 24px;
+  background: #212124;
+  font-size: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dsLegend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #bfbfbf;
+}
+
+.dsLegend i.isDigital { background: #ec7000; }
+
+.dsBar {
+  display: block;
+  border-radius: 19px;
+  background: linear-gradient(180deg, rgba(115, 115, 115, 0), rgba(115, 115, 115, 0.9) 28%, #bfbfbf 70%, #ededed);
+}
+
+.dsBar.isDigital { background: linear-gradient(180deg, #000, #ff5600); }
+
+.dsBarLabel,
+.dsBarGroup {
+  font-size: 26.6px;
+  line-height: 32px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.dsBarValue {
+  font-size: 106.4px;
+  font-weight: 700;
+  line-height: 129px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.dsBarValue.isDigital { color: #ff5600; }
+
+.dsBarGroup {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.dsBarGroup.isKey { color: #fff; }
+
+/* ---- Onde a jornada quebra: unidade ao lado do número grande ---- */
+.dsUnit {
+  margin-left: 0.12em;
+  letter-spacing: 0;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* ---- Roadmap do Digital Builder ---- */
+.dsRoadmap {
+  margin: 20px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.dsRoadmap > div { margin-bottom: 24px; }
+
+.dsRoadmap dt {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dsRoadmap dd { margin: 0; }
+
+/* ---- Do design à entrega ---- */
+.dsDeliveryTitle {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 60px;
+  letter-spacing: -0.01em;
+}
+
+.dsDeliveryText { color: rgba(255, 255, 255, 0.7); }
+
+.dsPhaseLine,
+.dsPhaseMark { display: block; background: #fff; }
+
+.dsPhaseLine { background: rgba(255, 255, 255, 0.12); }
+
+.dsPhaseNum {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 31px;
+}
+
+.dsPhaseName {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 36px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dsTask {
+  box-sizing: border-box;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 23px;
+  background: #000;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 43px;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dsTask.isMine { border-color: rgba(236, 112, 0, 0.75); color: #ec7000; }
+.dsTask.isLive { border-color: #ec7000; background: #ec7000; color: #0d0d0d; }
+.dsTask.isLater { border: 1.5px dashed rgba(158, 158, 158, 0.6); color: #9e9e9e; }
+
+/* ---- O que eu faria diferente ---- */
+.dsLearnHeading {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 44px;
+  white-space: nowrap;
+}
+
+.dsLearnText {
+  font-size: 22px;
+  line-height: 27px;
+}
+
+.dsLearnText > div { margin-bottom: 27px; }
+
+.dsLearnText h4 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
+  color: #ec7000;
+}
+
+.dsLearnText p { color: #ebebeb; }

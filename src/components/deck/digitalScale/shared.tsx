@@ -20,12 +20,12 @@ export const delay = (d: number, dur?: number) => ({ "--d": d, "--dur": dur ? `$
 /** Atraso do CSS (150ms + --d) somado à troca de slide: o número conta quando aparece */
 export const countDelay = (d: number) => d + 350;
 
-/** Quadradinho laranja + título da seção, no canto de cima */
-export function SectionTitle({ children, size = 46, top = 82 }: { children: ReactNode; size?: number; top?: number }) {
+/** Quadradinho laranja + título da seção, no canto de cima. small: a versão fina de 24px da maioria dos slides */
+export function SectionTitle({ children, size = 46, top = 82, small }: { children: ReactNode; size?: number; top?: number; small?: boolean }) {
   return (
     <>
-      <span className="dsDot dk dkPop" style={at(99, 100, { w: 19, h: 19 })} />
-      <h2 className="dsSectionTitle dk dkRise" style={{ ...at(136, top, { d: 60 }), fontSize: size }}>
+      <span className="dsDot dk dkPop" style={at(99, small ? 90 : 100, { w: 19, h: 19 })} />
+      <h2 className={`dsSectionTitle${small ? " isSmall" : ""} dk dkRise`} style={{ ...at(136, top, { d: 60 }), fontSize: small ? 24 : size }}>
         {children}
       </h2>
     </>
@@ -51,20 +51,18 @@ type SquircleProps = {
   /** Atraso do desenho */
   d?: number;
   big?: boolean;
-  /** Vindo do slide de título: sai desse deslocamento vertical até o lugar (dkMorph) */
-  morphY?: number;
 };
 
 /** Contorno que se desenha do meio de cima para os dois lados, com o degradê da cor até sumir embaixo */
-export function Squircle({ id, color, x, y, d = 0, big, morphY }: SquircleProps) {
+export function Squircle({ id, color, x, y, d = 0, big }: SquircleProps) {
   const [w, h] = big ? [907, 920] : [729, 740];
   return (
     <svg
-      className={`dsSquircle${morphY ? " dkMorph" : ""}`}
+      className="dsSquircle"
       width={w}
       height={h}
       viewBox={`0 0 ${w} ${h}`}
-      style={{ left: x, top: y, "--my": morphY ? `${morphY}px` : undefined } as CSSProperties}
+      style={{ left: x, top: y }}
       aria-hidden
     >
       <defs>
@@ -78,15 +76,6 @@ export function Squircle({ id, color, x, y, d = 0, big, morphY }: SquircleProps)
   );
 }
 
-/** Etiqueta pequena em maiúsculas com o tracinho laranja embaixo */
-export function Label({ children, style }: { children: ReactNode; style?: CSSProperties }) {
-  return (
-    <span className="dsLabel" style={style}>
-      {children}
-    </span>
-  );
-}
-
 /* ---- Texto: vem da API depois da senha (ver content.ts) ---- */
 
 export const TextContext = createContext<DeckText | null>(null);
@@ -97,22 +86,12 @@ export function useText(): DeckText {
   return text;
 }
 
-/** **negrito**, ==destaque laranja== e \n como quebra de linha */
+/** **negrito** e \n como quebra de linha */
 export function rich(s: string): ReactNode {
   return s.split("\n").map((line, i) => (
     <Fragment key={i}>
       {i > 0 && <br />}
-      {line.split(/(\*\*[^*]+\*\*|==[^=]+==)/).map((part, j) =>
-        part.startsWith("**") ? (
-          <b key={j}>{part.slice(2, -2)}</b>
-        ) : part.startsWith("==") ? (
-          <b key={j} className="dsHot">
-            {part.slice(2, -2)}
-          </b>
-        ) : (
-          part
-        ),
-      )}
+      {line.split(/(\*\*[^*]+\*\*)/).map((part, j) => (part.startsWith("**") ? <b key={j}>{part.slice(2, -2)}</b> : part))}
     </Fragment>
   ));
 }

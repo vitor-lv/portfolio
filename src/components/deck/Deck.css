@@ -59,12 +59,6 @@
   filter: invert(1);
 }
 
-/* Do título para o slide do par: troca seca, os elementos em comum se movem */
-.deck.isMorph .deckSlide,
-.deck.isMorph .deckSlide.isActive {
-  transition: none;
-}
-
 /* Progresso */
 .deckProgress {
   position: absolute;
@@ -208,26 +202,6 @@
 
 .dkGrowX {
   transform-origin: 0 50%;
-}
-
-/* Elemento em comum com o slide de título anterior (ver morphFrom em Deck.tsx) */
-.isActive.fromPair .dkMorph {
-  opacity: 1;
-  animation-name: dkMorph;
-  animation-duration: 1.1s;
-  animation-delay: 0s;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
-  animation-fill-mode: both;
-}
-
-.isActive.fromPair .dkMorph .dkDraw {
-  opacity: 1;
-  animation: none;
-}
-
-@keyframes dkMorph {
-  from { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(var(--ms, 1)); }
-  to { transform: none; }
 }
 
 /* Desenho de traço SVG: o path precisa de pathLength="1" */

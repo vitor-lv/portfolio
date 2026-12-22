@@ -3,59 +3,53 @@
  * O texto em si fica em private/cases.json ("digital-scale") e só chega pela API depois da senha.
  * Aqui no código ficam só as posições, cores e animações.
  *
- * Texto rico: **negrito**, ==destaque laranja== e \n para quebrar a linha.
+ * Texto rico: **negrito** e \n para quebrar a linha.
  */
 
 type Stat = { value: string; unit?: string; text: string };
+type LabeledStat = Stat & { label: string };
 type JourneyRow = { label: string; chips: string[] };
-type Chapter = { label: string; title: string; sub: string };
-type FocusStat = { value: string; text: string };
+type TextBlock = { title: string; text: string[] };
 type Builder = {
   title: string;
-  problem: string;
+  lead: string;
   ambition: string;
   role: string[];
   method: { text: string; bullet?: boolean }[];
-  okrs: string[];
-  tiers: string[];
+  /** Card da direita: OKRs e tiers (gerente) ou roadmap (digital) */
+  okrs?: string[];
+  tiers?: string[];
+  roadmap?: { label: string; text: string }[];
 };
 
 export type DeckText = {
   /** Primeiro slide: emojis que orbitam a foto, na ordem das posições do Figma */
   /** stories: título e texto curto de cada emoji (mesma ordem), no card que abre ao clicar */
   about: { title: string; emojis: string[]; companies: string; stories?: { title: string; text: string }[] };
-  cover: { title: string; subtitle: string; lead: string; brand: string };
-  problem: { title: string; intro: string; cards: { title: string; body: string; chips: string[] }[] };
-  role: { title: string; statement: string; method: { title: string; text: string[] }; framework: { title: string; text: string } };
-  journey: {
+  cover: { title: string; subtitle: string; lead: string };
+  /** Gráfico de barras: em cada grupo, presencial e depois digital; value em % */
+  paradox: { title: string; headline: string; legend: string[]; groups: { label: string; bars: { label: string; value: string }[] }[] };
+  role: { title: string; statement: string; led: TextBlock; designed: TextBlock; team: TextBlock };
+  investigation: {
     title: string;
-    before: {
-      headline: string[];
-      principles: { label: string; text: string }[];
-      overview: string;
-      rows: JourneyRow[];
-      stats: Stat[];
-    };
-    after: { headline: string[]; overview: string; rows: JourneyRow[]; statsLabel: string; stats: Stat[] };
+    headline: string[];
+    sub: string;
+    cards: { label: string; text: string }[];
+    overview: string;
+    rows: JourneyRow[];
+    stats: Stat[];
   };
-  process: {
+  breaks: {
     title: string;
     intro: string;
-    insight: { label: string; text: string };
-    data: { label: string; value: string; text: string };
-    gaps: { label: string; value: string; text: string };
-    column: { value: string; plus?: boolean; text: string }[];
-    people: { value: string; text: string; label: string };
-    workshops: { value: string; text: string; label: string };
-  };
-  chapters: { obstacle: Chapter; access: Chapter; pix: Chapter; builder: Chapter };
-  focus: {
-    obstacle: { value: string; unit: string; text: string; pill: string; stats: FocusStat[] };
-    access: { value: string; unit: string; text: string; stats: FocusStat[] };
-    pix: { value: string; text: string; notes: string[] };
+    story: { label: string; text: string };
+    time: LabeledStat;
+    gaps: LabeledStat;
+    column: Stat[];
+    access: LabeledStat;
+    rework: LabeledStat;
   };
   builder: {
-    problemLabel: string;
     steps: string[];
     flag: string;
     ambition: string;
@@ -63,6 +57,7 @@ export type DeckText = {
     method: string;
     okrs: string;
     tiers: string;
+    roadmap: string;
     human: Builder;
     digital: Builder;
   };
@@ -76,12 +71,20 @@ export type DeckText = {
     cards: { label?: string; value: string; unit?: string; text: string }[];
     quote: string;
   };
-  learning: { title: string; blocks: { h?: string; p?: string }[] };
+  /** items: na ordem das posições em slidesSolution.tsx */
+  delivery: { title: string; headline: string; text: string; phases: string[]; items: string[] };
+  result: { title: string; headline: string[]; overview: string; rows: JourneyRow[]; statsLabel: string; stats: Stat[] };
+  learning: { title: string; heading: string; blocks: { h: string; p: string }[] };
   thanks: string;
 };
+
+const SECTIONS: (keyof DeckText)[] = [
+  "about", "cover", "paradox", "role", "investigation", "breaks", "builder", "design",
+  "screens", "prototype", "research", "delivery", "result", "learning", "thanks",
+];
 
 /** Confere o formato antes de montar: um JSON incompleto não derruba a página inteira */
 export function isDeckText(value: unknown): value is DeckText {
   const v = value as Partial<DeckText> | null;
-  return !!v && typeof v === "object" && !!v.about && !!v.cover && !!v.problem && !!v.journey && !!v.focus && !!v.builder && !!v.research;
+  return !!v && typeof v === "object" && SECTIONS.every((k) => !!v[k]);
 }
