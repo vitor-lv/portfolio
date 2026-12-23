@@ -1,0 +1,1912 @@
+/* Jornada PJ: aparelho, troca de telas e peças comuns. Tela de 320 × 710 */
+.jyDemo {
+  --j-ink: #0c1727;
+  --j-navy: #000d3c;
+  --j-orange: #ff6200;
+  --j-green: #0a332f;
+  --j-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --j-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --j-smart: cubic-bezier(0.33, 0, 0, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+/* iPhone: aro de titânio, borda preta, botões laterais e Dynamic Island */
+.jyPhone {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 346px;
+  height: 736px;
+  padding: 13px;
+  border-radius: 56px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px #77777c, inset 0 0 0 3.5px #46464a, inset 0 0 0 4.5px #1b1b1d;
+}
+
+.jySide {
+  position: absolute;
+  left: -2.5px;
+  width: 3px;
+  border-radius: 2px 0 0 2px;
+  background: #5c5c61;
+}
+
+.jySide--action {
+  top: 118px;
+  height: 25px;
+}
+
+.jySide--up {
+  top: 168px;
+  height: 48px;
+}
+
+.jySide--down {
+  top: 229px;
+  height: 48px;
+}
+
+.jySide--power {
+  top: 190px;
+  right: -2.5px;
+  left: auto;
+  height: 78px;
+  border-radius: 0 2px 2px 0;
+}
+
+.jyIsland {
+  position: absolute;
+  top: 21px;
+  left: 50%;
+  width: 94px;
+  height: 27px;
+  margin-left: -47px;
+  border-radius: 14px;
+  background: #000;
+  pointer-events: none;
+}
+
+/* Lente da câmera */
+.jyIsland::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0b1020;
+  box-shadow: inset 0 0 0 1.5px #15192b;
+}
+
+.jyScreen {
+  position: relative;
+  width: 320px;
+  height: 710px;
+  overflow: hidden;
+  border-radius: 43px;
+  clip-path: inset(0 round 43px); /* só o overflow deixa escapar dos cantos o que está animando */
+  background: #000;
+  color: var(--j-ink);
+  font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-align: left;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jyScreen :where(:not(.skScreen, .skScreen *)),
+.jyScreen :where(:not(.skScreen, .skScreen *))::before,
+.jyScreen :where(:not(.skScreen, .skScreen *))::after {
+  box-sizing: border-box;
+}
+
+/* Peso mínimo de propósito: qualquer classe vence, inclusive as do Kit Segurança */
+:where(.jyScreen) img {
+  display: block;
+  max-width: none;
+}
+
+:where(.jyScreen) h3,
+:where(.jyScreen) h4,
+:where(.jyScreen) p {
+  margin: 0;
+  color: inherit;
+  letter-spacing: 0;
+}
+
+:where(.jyScreen) button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.jyScreen) button:disabled {
+  cursor: default;
+}
+
+:where(.jyScreen) button:focus-visible {
+  outline: 2px solid #4d9bff;
+  outline-offset: 2px;
+}
+
+.jyCaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.jyCaption label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jyCaption select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #141414;
+  color: var(--text);
+  font: inherit;
+}
+
+/* ---------- Cursor (bolinha do portfólio) ---------- */
+/* Sobre a tela do celular, o cinza que o site usa em cima de fotos: aparece no claro e no escuro.
+   Quase sem desfoque, para não borrar os textos pequenos */
+body:has(.jyScreen:hover) .customCursorShape {
+  background: rgba(128, 128, 128, 0.28);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: blur(0.5px);
+  backdrop-filter: blur(0.5px);
+}
+
+/* Cresce no que é tocável e afunda no clique */
+body:has(.jyScreen button:not(:disabled, .isInert):hover) .customCursorShape {
+  transform: scale(1.4);
+}
+
+body:has(.jyScreen:active) .customCursorShape {
+  transform: scale(0.8);
+  transition-duration: 120ms;
+}
+
+/* ---------- Troca de telas ---------- */
+.jyLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: transform 540ms var(--j-smart), filter 540ms var(--j-smart);
+}
+
+.jyLayer > * {
+  width: 320px;
+  height: 710px;
+}
+
+.jyLayer.isHidden {
+  visibility: hidden;
+}
+
+.jyLayer.isUnder {
+  filter: brightness(0.82);
+}
+
+.jyLayer.isUnder--slide {
+  transform: translateX(-26%);
+}
+
+.jyLayer.isUnder--sheet {
+  transform: scale(0.94);
+}
+
+.jyLayer.isUnder--fade {
+  transform: scale(1.04);
+  filter: none;
+}
+
+.jyLayer:is(.isUnder--own, .isUnder--morph) {
+  filter: none;
+}
+
+.jyLayer--slide.is-enter {
+  animation: jySlide 540ms var(--j-smart) both;
+}
+
+.jyLayer--slide.is-leave {
+  animation: jySlide 480ms var(--j-smart) reverse both;
+}
+
+@keyframes jySlide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.jyLayer--sheet.is-enter {
+  animation: jySheet 640ms var(--j-ease) both;
+}
+
+.jyLayer--sheet.is-leave {
+  animation: jySheetOut 460ms var(--j-smart) both;
+}
+
+@keyframes jySheet {
+  from {
+    transform: translateY(100%);
+    border-radius: 28px;
+  }
+}
+
+@keyframes jySheetOut {
+  to {
+    transform: translateY(100%);
+    border-radius: 28px;
+  }
+}
+
+.jyLayer--fade.is-enter {
+  animation: jyFade 480ms ease both;
+}
+
+.jyLayer--fade.is-leave {
+  animation: jyFade 380ms ease reverse both;
+}
+
+@keyframes jyFade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* O card tocado cresce até virar a tela */
+.jyLayer--reveal.is-enter {
+  animation: jyReveal 700ms var(--j-smart) both;
+}
+
+.jyLayer--reveal.is-leave {
+  animation: jyRevealOut 560ms var(--j-smart) both;
+}
+
+/* A cor do card fica opaca o tempo todo; só o conteúdo troca */
+.jyLayer--reveal {
+  background: #fff;
+}
+
+.jyLayer--reveal[data-id="success"] {
+  background: var(--j-green);
+}
+
+.jyLayer--reveal[data-id="home"] {
+  background: var(--j-orange);
+}
+
+.jyLayer--reveal[data-id="machine"] {
+  background: linear-gradient(#12243f, #010410);
+}
+
+.jyLayer--reveal.is-enter > * {
+  animation: jyFade 320ms ease 60ms both;
+}
+
+.jyLayer--reveal.is-leave > * {
+  animation: jyFadeOut 240ms ease 320ms both;
+}
+
+@keyframes jyReveal {
+  from {
+    clip-path: inset(var(--t, 40%) var(--r, 10%) var(--b, 40%) var(--l, 10%) round var(--rad, 18px));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0px);
+  }
+}
+
+@keyframes jyRevealOut {
+  from {
+    clip-path: inset(0 0 0 0 round 0px);
+  }
+  to {
+    clip-path: inset(var(--t, 40%) var(--r, 10%) var(--b, 40%) var(--l, 10%) round var(--rad, 18px));
+  }
+}
+
+@keyframes jyFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Peças ---------- */
+
+/* Telas desenhadas em 360 e 375 no Figma, reduzidas para 320 */
+.jyZ360 {
+  zoom: 0.88889;
+}
+
+.jyZ375 {
+  zoom: 0.85333;
+}
+
+.jyStatus {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 320px;
+  height: 43px;
+  padding: 0 24px 0 36px;
+  color: #000;
+  font: 600 13.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  pointer-events: none;
+  transition: color 500ms;
+}
+
+.jyStatus--light {
+  color: #fff;
+}
+
+.jyStatus b {
+  font-weight: 600;
+}
+
+.jyStatus > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jyStatus svg {
+  fill: currentColor;
+}
+
+.jyStatus .isLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.jyStatus .isShell {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.4;
+}
+
+/* No fluxo, a barra de status do Kit Segurança dá lugar à do iPhone */
+.jyScreen .skStatus {
+  visibility: hidden;
+}
+
+/* A notificação desce abaixo da Dynamic Island */
+.jyScreen .skBanner {
+  top: 42px;
+}
+
+.jyTap {
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+  transition: transform 260ms var(--j-spring), background-color 260ms, box-shadow 260ms;
+}
+
+.jyTap:not(:disabled):active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+.jyRipple {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.16;
+  pointer-events: none;
+  animation: jyRipple 650ms ease-out forwards;
+}
+
+@keyframes jyRipple {
+  to {
+    transform: scale(60);
+    opacity: 0;
+  }
+}
+
+.jyGlyph {
+  display: block;
+  flex: none;
+}
+
+.jyGlyph--check path {
+  stroke-width: 2.6;
+  stroke-dasharray: 1;
+}
+
+.jyScreen .jyBack,
+.jyScreen .jyClose {
+  position: absolute;
+  top: 37px;
+  left: 10px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  transition: transform 260ms var(--j-spring), background-color 200ms, color 500ms;
+}
+
+.jyScreen .jyClose {
+  right: 12px;
+  left: auto;
+}
+
+.jyBack:active,
+.jyClose:active {
+  background: rgba(127, 127, 127, 0.18);
+  transform: scale(0.88);
+}
+
+.jyScreen .jyPrimary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 42.6px;
+  padding: 0 20px 0 21.3px;
+  border-radius: 10.6px;
+  background: var(--j-orange);
+  color: #fff;
+  font-size: 14.2px;
+  font-weight: 700;
+}
+
+.jyScreen .jyPrimary:disabled {
+  background: #dfe2e6;
+  color: #8b919b;
+}
+
+.jyScreen .jyPrimary--big {
+  height: 47.2px;
+  border-radius: 11.6px;
+}
+
+.jyPrimaryLabel,
+.jyPrimaryIcon {
+  transition: opacity 180ms, transform 320ms var(--j-ease);
+}
+
+.jyPrimary:not(:disabled).is-idle .jyPrimaryIcon {
+  animation: jyNudge 3.2s ease-in-out 900ms infinite;
+}
+
+@keyframes jyNudge {
+  0%,
+  72%,
+  100% {
+    transform: none;
+  }
+  84% {
+    transform: translateX(5px);
+  }
+}
+
+.jyPrimary.is-loading .jyPrimaryLabel,
+.jyPrimary.is-ok .jyPrimaryLabel {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.jyPrimary.is-loading .jyPrimaryIcon,
+.jyPrimary.is-ok .jyPrimaryIcon {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.jySpinner,
+.jyPrimaryOk {
+  position: absolute;
+  inset: 0;
+  width: 21px;
+  height: 21px;
+  margin: auto;
+}
+
+.jySpinner {
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: jySpin 700ms linear infinite;
+}
+
+@keyframes jySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jyPrimaryOk {
+  width: 26px;
+  height: 26px;
+  animation: jyPop 420ms var(--j-spring) both;
+}
+
+.jyPrimaryOk path {
+  animation: jyDraw 380ms var(--j-ease) 80ms both;
+}
+
+@keyframes jyDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes jyPop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes jyUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+.jyRise {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.jyRise.isSeen {
+  opacity: 1;
+  transform: none;
+  transition: opacity 520ms ease var(--d), transform 720ms var(--j-ease) var(--d);
+}
+
+.jySegments {
+  display: flex;
+  gap: 2.4px;
+  width: 100%;
+}
+
+.jySegments i {
+  flex: 1;
+  height: 4.6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e4e6ea;
+}
+
+.jySegments i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--j-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms var(--j-ease);
+}
+
+.jySegments i.isDone::after {
+  transform: none;
+}
+
+/* Teclado */
+.jyKeypad {
+  position: absolute;
+  inset: 528px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 41px;
+  padding: 5px 0;
+  border-radius: 21px 21px 0 0;
+  background: #eceff0;
+}
+
+.jyScreen .jyKey {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: #0d2430;
+  font-family: Roboto, "Itau Text", system-ui, sans-serif;
+  font-size: 22px;
+  touch-action: manipulation;
+}
+
+.jyKey::before {
+  content: "";
+  position: absolute;
+  inset: 3px 12px;
+  border-radius: 12px;
+  background: #fff;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 260ms, transform 260ms var(--j-spring);
+}
+
+.jyKey > img {
+  position: relative;
+}
+
+.jyKey:not(.isInert):active::before {
+  opacity: 0.9;
+  transform: none;
+  transition-duration: 40ms;
+}
+
+.jyKey.isHit::before {
+  animation: jyHit 340ms ease-out;
+}
+
+@keyframes jyHit {
+  0%,
+  35% {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+.jyKey {
+  isolation: isolate;
+}
+
+.jyKey::before {
+  z-index: -1;
+}
+
+.jyScreen .jyKey.isInert {
+  color: #4a5b64;
+  cursor: default;
+}
+
+/* ---------- 1 · Boas-vindas ---------- */
+.jyWelcome {
+  background: var(--j-navy);
+  color: #fff;
+}
+
+.jyWelcomeArt {
+  position: absolute;
+  inset: 0 0 98px;
+  overflow: hidden;
+  border-radius: 0 0 21.3px 21.3px;
+  background: #000;
+}
+
+.jyWelcomeBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  animation: jyBreath 14s ease-in-out infinite alternate, jyFade 1200ms ease both;
+}
+
+@keyframes jyBreath {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1.14) translateY(-1.5%);
+  }
+}
+
+.jyWelcomeShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#000 0, transparent 26%, transparent 52%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.jyScreen .jyToken {
+  position: absolute;
+  top: 48px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 42px;
+  padding: 0 14px 0 10px;
+  border-radius: 21px;
+  font-size: 14.2px;
+  font-weight: 700;
+}
+
+.jyToken[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.jyTokenCode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  animation: jyToken 480ms var(--j-ease) both;
+}
+
+@keyframes jyToken {
+  from {
+    max-width: 0;
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    max-width: 110px;
+  }
+}
+
+.jyTokenCode circle {
+  fill: none;
+  stroke: var(--j-orange);
+  stroke-width: 7;
+  stroke-dasharray: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: jyTimer 30s linear both;
+}
+
+@keyframes jyTimer {
+  to {
+    stroke-dashoffset: 1;
+  }
+}
+
+.jyWelcomeHelp {
+  position: absolute;
+  top: 58px;
+  right: 32px;
+}
+
+.jyScreen .jyWelcomeTitle {
+  position: absolute;
+  top: 441px;
+  right: 35.5px;
+  font-size: 21.3px;
+  font-weight: 700;
+  line-height: 28.4px;
+  text-align: right;
+}
+
+.jyWelcomeTitle span {
+  display: block;
+  animation: jyUp 800ms var(--j-ease) 250ms both;
+}
+
+.jyWelcomeTitle span + span {
+  animation-delay: 340ms;
+}
+
+.jyScreen .jyNotClient {
+  position: absolute;
+  top: 520px;
+  left: 21.3px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 277px;
+  height: 56.8px;
+  padding: 0 14.2px;
+  border-radius: 14.2px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(21px);
+  font-size: 12.4px;
+  font-weight: 700;
+  animation: jyUp 800ms var(--j-ease) 440ms backwards;
+}
+
+.jyAdd svg {
+  display: block;
+}
+
+/* Só o anel tracejado gira */
+.jyAdd path:first-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jySpin 24s linear infinite;
+}
+
+.jyScreen .jyAccess {
+  position: absolute;
+  inset: 612px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 320px;
+  padding: 0 38px 12px 35.5px;
+  font-size: 14.2px;
+  font-weight: 700;
+}
+
+.jyScreen .jyAccess:active {
+  transform: none;
+}
+
+.jyAccess > span:nth-last-of-type(1) {
+  flex: 1;
+}
+
+.jyAccess .jyGlyph {
+  animation: jyNudge 3.2s ease-in-out 1400ms infinite;
+}
+
+.jyHomeBar {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  z-index: 5;
+  width: 108px;
+  height: 4px;
+  margin-left: -54px;
+  border-radius: 2px;
+  background: #000;
+  pointer-events: none;
+  transition: background-color 500ms;
+}
+
+.jyHomeBar--light {
+  background: #fff;
+}
+
+/* ---------- 2 e 3 · CPF e senha ---------- */
+.jyLogin {
+  background: #fff;
+}
+
+.jyScreen .jyLoginTitle {
+  position: absolute;
+  top: 90.5px;
+  left: 21.3px;
+  color: #000;
+  font-size: 21.3px;
+  font-weight: 700;
+  line-height: 28.4px;
+}
+
+.jyTabs {
+  position: absolute;
+  top: 146px;
+  left: 21.3px;
+  display: flex;
+  width: 214px;
+  height: 32px;
+  padding: 1.8px;
+  border-radius: 21px;
+  background: rgba(59, 59, 59, 0.1);
+  font-size: 12.4px;
+}
+
+.jyTabs > i {
+  position: absolute;
+  top: 1.8px;
+  left: 1.8px;
+  width: 126px;
+  height: 28.4px;
+  border-radius: 21px;
+  background: var(--j-navy);
+  transition: transform 460ms var(--j-ease), width 460ms var(--j-ease);
+}
+
+.jyTabs[data-mode="conta"] > i {
+  width: 106px;
+  transform: translateX(104.4px);
+}
+
+.jyScreen .jyTabs button {
+  position: relative;
+  flex: 1 1 126px;
+  color: #3b3b3b;
+  text-align: center;
+  transition: color 260ms, flex-basis 460ms var(--j-ease);
+}
+
+.jyScreen .jyTabs button:last-child {
+  flex: 0 0 84px;
+}
+
+.jyScreen .jyTabs[data-mode="conta"] button:last-child {
+  flex-basis: 106px;
+}
+
+.jyScreen .jyTabs button[aria-pressed="true"] {
+  color: #fff;
+  font-weight: 700;
+}
+
+.jyField {
+  position: absolute;
+  top: 214px;
+  left: 21.3px;
+  display: flex;
+  align-items: center;
+  width: 277px;
+  height: 34px;
+  padding: 0 7px;
+  border-bottom: 1px solid #a9aeb6;
+  color: #3b3b3b;
+  font-size: 12.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.jyField::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1.6px;
+  background: var(--j-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--j-ease);
+}
+
+.jyField:not(.isReady)::after {
+  transform: none;
+}
+
+.jyFieldHint {
+  order: 2;
+  color: #8b919b;
+}
+
+.jyCaret {
+  width: 1.5px;
+  height: 15px;
+  margin: 0 1px;
+  background: var(--j-orange);
+  animation: jyBlink 1s steps(2) infinite;
+}
+
+@keyframes jyBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.jyScreen .jySave {
+  position: absolute;
+  top: 277.7px;
+  left: 21.3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 277px;
+  height: 62px;
+  padding: 0 20px 0 14.2px;
+  border-radius: 10.6px;
+  background: #f1f2f4;
+  color: #000;
+  font-size: 10.6px;
+  line-height: 17px;
+}
+
+.jySave strong {
+  display: block;
+  font-size: 12.4px;
+}
+
+.jySwitch {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 17.7px;
+  border-radius: 9px;
+  background: #b4b9c1;
+  transition: background-color 280ms;
+}
+
+.jySwitch::after {
+  content: "";
+  position: absolute;
+  top: 2.6px;
+  left: 2.6px;
+  width: 12.4px;
+  height: 12.4px;
+  border-radius: 7px;
+  background: #fff;
+  transition: transform 380ms var(--j-spring), width 160ms;
+}
+
+.jySwitch.isOn {
+  background: var(--j-orange);
+}
+
+.jySwitch.isOn::after {
+  transform: translateX(14.3px);
+}
+
+.jyAboveKeys {
+  position: absolute;
+  top: 464px;
+  left: 21.3px;
+  width: 277px;
+}
+
+.jyLogin--pw {
+  text-align: center;
+}
+
+.jyPwSpot {
+  position: absolute;
+  top: 90.5px;
+  left: 135px;
+  animation: jyPop 620ms var(--j-spring) 260ms backwards;
+}
+
+.jyPwSpot svg {
+  display: block;
+  overflow: visible;
+}
+
+.jyPwSpot ellipse {
+  opacity: 0.35;
+  transform: scale(0.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 200ms, transform 320ms var(--j-spring);
+}
+
+.jyPwSpot:not([data-n="0"]) ellipse:nth-of-type(1),
+.jyPwSpot:is([data-n="2"], [data-n="3"], [data-n="4"], [data-n="5"], [data-n="6"]) ellipse:nth-of-type(2),
+.jyPwSpot:is([data-n="3"], [data-n="4"], [data-n="5"], [data-n="6"]) ellipse:nth-of-type(3),
+.jyPwSpot:is([data-n="4"], [data-n="5"], [data-n="6"]) ellipse:nth-of-type(4),
+.jyPwSpot:is([data-n="5"], [data-n="6"]) ellipse:nth-of-type(5),
+.jyPwSpot[data-n="6"] ellipse:nth-of-type(6) {
+  opacity: 1;
+  transform: none;
+}
+
+.jyPwSpot.isOk svg {
+  animation: jyBump 520ms var(--j-spring);
+}
+
+@keyframes jyBump {
+  40% {
+    transform: scale(1.16);
+  }
+}
+
+.jyScreen .jyPwTitle {
+  position: absolute;
+  inset: 147px 0 auto;
+  color: #000;
+  font-size: 21.3px;
+  font-weight: 700;
+  line-height: 28.4px;
+}
+
+.jyPwRow {
+  position: absolute;
+  top: 190px;
+  left: 72px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 42px;
+}
+
+.jyDots {
+  display: flex;
+  gap: 7px;
+}
+
+.jyDot {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 20px;
+  color: #3b3b3b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.jyDot:not(.isShown.isOn)::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid #a9aeb6;
+  border-radius: 50%;
+}
+
+.jyDot.isOn:not(.isShown)::before {
+  border-color: #3b3b3b;
+  background: #3b3b3b;
+  animation: jyDot 380ms var(--j-spring);
+}
+
+@keyframes jyDot {
+  from {
+    transform: translateY(-7px) scale(1.7);
+  }
+}
+
+.jyScreen .jyEye {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #3b3b3b;
+}
+
+.jyEyeSlash {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 320ms var(--j-ease);
+}
+
+.jyEye.isOpen .jyEyeSlash {
+  stroke-dashoffset: 1;
+}
+
+.jyScreen .jyForgot {
+  position: absolute;
+  top: 408px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  color: #3b3b3b;
+  font-size: 14.2px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ---------- 8 · Etapa 4 ---------- */
+.jyProducts {
+  background: #fff;
+}
+
+.jyProgress {
+  position: absolute;
+  top: 43.6px;
+  left: 21.3px;
+  width: 277px;
+  height: 7.1px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: rgba(12, 23, 39, 0.1);
+}
+
+.jyProgress span {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: var(--j-navy);
+  transition: width 700ms var(--j-ease);
+  animation: jyFill 900ms var(--j-ease) 250ms backwards;
+}
+
+@keyframes jyFill {
+  from {
+    width: 60%;
+  }
+}
+
+.jyScreen .jyProgressLabel {
+  position: absolute;
+  top: 65px;
+  left: 21.3px;
+  color: #000;
+  font-size: 12.4px;
+  font-weight: 700;
+  line-height: 17.7px;
+}
+
+.jyScreen .jyProductsTitle {
+  position: absolute;
+  top: 111px;
+  left: 21.3px;
+  width: 260px;
+  color: #000;
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 26px;
+  animation: jyUp 620ms var(--j-ease) 160ms backwards;
+}
+
+.jyProductList {
+  position: absolute;
+  top: 210px;
+  left: 21.3px;
+  width: 277px;
+}
+
+.jyScreen .jyProduct {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 74.6px;
+  padding: 11px 0;
+  border-bottom: 1px solid #d9dce1;
+  color: #3b3b3b;
+  font-size: 12.4px;
+  line-height: 17.7px;
+  animation: jyUp 620ms var(--j-ease) calc(220ms + var(--i) * 70ms) backwards;
+}
+
+.jyProduct > span:not(.jyRipple):not(.jyCheck) {
+  flex: 1;
+  padding: 0 30px 0 14px;
+}
+
+.jyProduct strong {
+  display: block;
+  color: #000;
+}
+
+.jyProduct > img {
+  transition: filter 300ms, transform 360ms var(--j-spring);
+}
+
+.jyProduct:not(.isOn) > img {
+  filter: grayscale(1) opacity(0.5);
+  transform: scale(0.88);
+}
+
+.jyCheck {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 13px;
+  border: 1.4px solid #8b919b;
+  border-radius: 3px;
+  color: #fff;
+  transition: background-color 200ms, border-color 200ms, transform 360ms var(--j-spring);
+}
+
+.jyCheck path {
+  stroke-width: 3.4;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 300ms var(--j-ease), opacity 100ms;
+}
+
+.isOn > .jyCheck {
+  border-color: var(--j-orange);
+  background: var(--j-orange);
+  animation: jyBump 380ms var(--j-spring);
+}
+
+.isOn > .jyCheck path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.jyScreen .jyMore {
+  position: absolute;
+  top: 544px;
+  left: 21.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--j-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.jyScreen .jyLegal {
+  position: absolute;
+  top: 573px;
+  left: 21.3px;
+  width: 277px;
+  color: #000;
+  font-size: 9.7px;
+  line-height: 14.6px;
+}
+
+.jyProductsFooter {
+  position: absolute;
+  inset: 624px 0 0;
+  padding: 21.3px;
+  border-top: 1px solid #d9dce1;
+}
+
+/* ---------- Bem-vindo, logo depois da senha ---------- */
+.jyStart {
+  background: #fff;
+  color: #000d23;
+}
+
+.jyScreen .jyStart h3 {
+  position: absolute;
+  top: 102px;
+  left: 21.3px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 28.4px;
+  white-space: nowrap;
+  animation: jyUp 620ms var(--j-ease) 260ms backwards;
+}
+
+.jyScreen .stArt {
+  position: absolute;
+  top: 200px;
+  left: 81px;
+  width: 150.5px;
+  height: 158.5px;
+  cursor: default;
+  animation: stArt 760ms var(--j-spring) 340ms backwards;
+}
+
+.stArt span,
+.stArt svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* O check: branco embaixo, verde vazado em cima */
+.stArt :is([id="Vector_9"], [id="Vector_10"]) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stCheck 620ms var(--j-spring) 900ms backwards;
+}
+
+.stArt .isPop :is([id="Vector_9"], [id="Vector_10"]) {
+  animation-delay: 0ms;
+}
+
+.stCard {
+  position: absolute;
+  top: 390px;
+  left: 19px;
+  width: 281px;
+  height: 215px;
+  padding: 20px 13.2px;
+  border-radius: 13.2px;
+  background: #eaeef1;
+  font-size: 13.2px;
+  line-height: 19.85px;
+  animation: jyUp 680ms var(--j-ease) 480ms backwards;
+}
+
+.stCard ol {
+  display: grid;
+  gap: 6.6px;
+  padding: 0;
+  margin: 19.85px 0 0;
+  list-style: none;
+}
+
+.stCard li {
+  position: relative;
+  padding-left: 33px;
+  animation: jyUp 560ms var(--j-ease) 760ms backwards;
+}
+
+.stCard li + li {
+  animation-delay: 1240ms;
+}
+
+.stCard strong,
+.stCard li > span:last-child {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stCard li > span:last-child {
+  margin-top: 3.3px;
+  font-weight: 400;
+}
+
+.stCard li + li > span:last-child {
+  opacity: 0.8;
+}
+
+.stIcon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 19.85px;
+  height: 19.85px;
+  opacity: 0.5;
+}
+
+.stIcon img {
+  height: 16.6px;
+}
+
+/* A linha desce do primeiro passo até acender o segundo */
+.stCard li:first-child::after {
+  content: "";
+  position: absolute;
+  top: 29.8px;
+  bottom: 0;
+  left: 9.1px;
+  width: 1.65px;
+  border-radius: 1px;
+  background: #000d23;
+  opacity: 0.5;
+  transform-origin: top;
+  animation: stLine 420ms var(--j-smart) 1000ms backwards;
+}
+
+.stFooter {
+  position: absolute;
+  top: 639.5px;
+  left: 21.3px;
+  width: 277.4px;
+  animation: jyUp 620ms var(--j-ease) 620ms backwards;
+}
+
+@keyframes stArt {
+  from {
+    transform: translateY(24px) scale(0.86);
+    opacity: 0;
+  }
+}
+
+@keyframes stCheck {
+  from {
+    transform: scale(0) rotate(-40deg);
+  }
+}
+
+@keyframes stLine {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* ---------- 10 · Prepare sua conta ---------- */
+.jyIntro {
+  background: #fff;
+}
+
+.jyScreen .jyIntro h3 {
+  position: absolute;
+  top: 90.5px;
+  left: 21.3px;
+  color: #000;
+  font-size: 21.3px;
+  font-weight: 700;
+  line-height: 28.4px;
+  animation: jyUp 620ms var(--j-ease) 240ms backwards;
+}
+
+.jyScreen .jyIntro p {
+  position: absolute;
+  top: 149px;
+  left: 21.3px;
+  width: 277px;
+  color: #737373;
+  font-family: "Itau Display", "Itau Display Pro", "Itau Text", system-ui, sans-serif;
+  font-size: 13.2px;
+  line-height: 21.3px;
+  animation: jyUp 620ms var(--j-ease) 310ms backwards;
+}
+
+/* Jogo da memória (Memory.tsx) */
+.mmGrid {
+  position: absolute;
+  inset: 215px 0 auto;
+}
+
+.jyScreen .mmCard {
+  position: absolute;
+  top: calc(79px + var(--r) * 84.1px);
+  left: calc(43.3px + var(--c) * 81.35px);
+  width: 70px;
+  height: 70px;
+  border-radius: 14px;
+  animation: jyTile 640ms var(--j-spring) calc(360ms + (var(--c) + var(--r)) * 75ms) backwards;
+}
+
+.jyScreen .mmCard--safe {
+  z-index: 1;
+  cursor: default;
+}
+
+.mmMove,
+.mmFlip,
+.mmFace,
+.mmBack {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 70px;
+  height: 70px;
+}
+
+.mmMove {
+  perspective: 420px;
+  transition: transform 420ms var(--j-smart);
+}
+
+/* Embaralhar: as peças se juntam atrás do cofre e voltam em outro lugar */
+.is-mix .mmMove {
+  transform: translate(calc((1 - var(--c)) * 81.35px), calc((1 - var(--r)) * 84.1px)) rotate(calc((var(--c) - var(--r)) * 40deg)) scale(0.86);
+}
+
+.mmFlip {
+  transform-style: preserve-3d;
+  transform: rotateY(180deg);
+  transition: transform 460ms var(--j-smart);
+}
+
+.isUp .mmFlip {
+  transform: none;
+}
+
+/* A grade toda vira em onda, na diagonal; na partida, cada carta responde na hora */
+:is(.is-down, .is-peek) .mmFlip {
+  transition-delay: calc((var(--c) + var(--r)) * 45ms);
+}
+
+.mmFace,
+.mmBack {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.mmFace {
+  --x: calc(43.3px + var(--fc) * 81.35px);
+  --y: calc(79px + var(--fr) * 84.1px);
+  background: url("./assets/grade.png") calc(var(--x) * -1) calc(var(--y) * -1) / 319.67px 431.33px no-repeat;
+}
+
+.mmBack {
+  transform: rotateY(180deg);
+}
+
+svg.mmBack {
+  fill: var(--j-orange);
+}
+
+.mmSpark {
+  fill: #fff;
+}
+
+.is-play .mmCard:not(.isUp):hover .mmSpark {
+  transform: rotate(90deg) scale(1.15);
+}
+
+.mmSpark {
+  transform-origin: 35px 35px;
+  transition: transform 420ms var(--j-spring);
+}
+
+.isFound .mmMove {
+  animation: jyJelly 560ms var(--j-ease);
+}
+
+.isWrong .mmMove {
+  animation: mmShake 380ms ease-in-out;
+}
+
+.isOpening .mmCard--safe .mmMove {
+  animation: mmShake 240ms ease-in-out 3;
+}
+
+.is-won .mmCard--safe .mmMove {
+  animation: mmPrize 900ms var(--j-ease);
+}
+
+.is-won .mmCard--safe .mmFlip {
+  transform: rotateY(180deg);
+  transition-duration: 620ms;
+}
+
+@keyframes mmShake {
+  20%,
+  60% {
+    transform: translateX(-4px) rotate(-3deg);
+  }
+  40%,
+  80% {
+    transform: translateX(4px) rotate(3deg);
+  }
+}
+
+@keyframes mmPrize {
+  35% {
+    transform: translateY(-16px) scale(1.4);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes jyTile {
+  from {
+    transform: translateY(26px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes jyJelly {
+  20% {
+    transform: scale(0.82) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.14) rotate(5deg);
+  }
+  75% {
+    transform: scale(0.97) rotate(-2deg);
+  }
+}
+
+.mmStatus {
+  position: absolute;
+  inset: 556px 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #000;
+  font-size: 13.2px;
+  line-height: 18px;
+  opacity: 0;
+  transition: opacity 320ms;
+}
+
+.mmStatus.isOn {
+  opacity: 1;
+}
+
+.mmHint {
+  animation: jyUp 420ms var(--j-ease);
+}
+
+.mmPoints {
+  padding: 5px 14px;
+  margin: -14px 0 -2px;
+  border-radius: 999px;
+  background: var(--j-orange);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: jyPop 560ms var(--j-spring) 260ms backwards;
+}
+
+/* Tempo para memorizar: a barra esvazia até as cartas virarem */
+.mmTimer {
+  width: 92px;
+  height: 4px;
+  margin: 2px 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #dfe2e6;
+}
+
+.mmTimer i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--j-orange);
+  transform-origin: left;
+  animation: mmDrain var(--ms) linear forwards;
+}
+
+@keyframes mmDrain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.mmDots {
+  display: flex;
+  gap: 6px;
+}
+
+.mmDots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #dfe2e6;
+  transition: background-color 260ms, transform 420ms var(--j-spring);
+}
+
+.mmDots i.isOn {
+  background: var(--j-orange);
+  transform: scale(1.25);
+}
+
+.jyScreen .mmAgain {
+  padding: 4px 10px;
+  margin-top: -6px;
+  color: #000066;
+  font-weight: 700;
+  animation: jyUp 420ms var(--j-ease) 300ms backwards;
+}
+
+.mmConfetti {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 320px;
+  height: 710px;
+  pointer-events: none;
+}
+
+.jyIntroFooter {
+  position: absolute;
+  top: 639.5px;
+  left: 23.2px;
+  width: 273px;
+}
+
+.jyIntro .jyIntroFooter {
+  animation: jyUp 620ms var(--j-ease) 620ms backwards;
+}
+
+/* ---------- 14 · Missão realizada ---------- */
+.jySuccess {
+  background: var(--j-green);
+  color: #fff;
+}
+
+.jyScreen .jySuccess h3 {
+  position: absolute;
+  top: 44px;
+  left: 21.7px;
+  font-family: "Itau Display Pro", "Itau Text", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.jyScreen .suSteps {
+  position: absolute;
+  top: 211px;
+  left: 70px;
+  font-size: 21.3px;
+  font-weight: 700;
+  line-height: 28.4px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(14px) scale(0.8);
+  transform-origin: left bottom;
+  transition: opacity 240ms, transform 560ms var(--j-spring);
+}
+
+.suSteps.isOn {
+  opacity: 1;
+  transform: none;
+}
+
+.suClip {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 398px;
+  overflow: hidden;
+}
+
+.suWoman {
+  position: absolute;
+  top: 258px;
+  left: 110px;
+  animation: suWoman 760ms var(--j-ease) 260ms backwards;
+}
+
+.suWoman svg {
+  display: block;
+  width: 154px;
+  height: 164px;
+}
+
+@keyframes suWoman {
+  from {
+    transform: translateY(150px);
+  }
+}
+
+.suCheck {
+  position: absolute;
+  top: 252px;
+  left: 69px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #1a8200;
+  animation: suCheck 560ms var(--j-spring) 560ms backwards;
+}
+
+.suCheck path {
+  stroke-width: 3.4;
+  animation: jyDraw 360ms var(--j-ease) 760ms backwards;
+}
+
+@keyframes suCheck {
+  from {
+    transform: scale(0) rotate(-40deg);
+  }
+}
+
+.suBar {
+  position: absolute;
+  top: 393.7px;
+  left: 41.9px;
+  width: 235.5px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #c1c7cf;
+}
+
+.suBar i {
+  display: block;
+  height: 100%;
+  background: #ff5a00;
+}
+
+.jyScreen .suCoin {
+  position: absolute;
+  top: 374.8px;
+  width: 62.4px;
+  height: 62.4px;
+  border-radius: 50%;
+}
+
+.suCoin img {
+  width: 62.4px;
+  height: 62.4px;
+}
+
+.suCoin.isLanded {
+  animation: jyBump 460ms var(--j-spring);
+}
+
+.suCoin img.isSpin {
+  animation: suSpin 700ms var(--j-ease);
+}
+
+@keyframes suSpin {
+  40% {
+    transform: translateY(-34px) rotateY(180deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.jySuccess canvas {
+  position: absolute;
+  inset: 0;
+  width: 320px;
+  height: 710px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jyScreen *,
+  .jyScreen *::before,
+  .jyScreen *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

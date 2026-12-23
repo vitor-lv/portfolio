@@ -191,7 +191,17 @@ function FaceHud({ state }: { state: "scan" | "ok" }) {
 
 type Alert = null | "location" | "notifications";
 
-export default function SecurityKit({ caption = "Tap the buttons to turn on each item" }: { caption?: string }) {
+/**
+ * `flow`: as mesmas telas dentro de outro protótipo (Jornada PJ): sem o aparelho em volta,
+ * contando "Etapa 1 de 4" e com o Continuar do fim levando para a tela seguinte.
+ */
+export default function SecurityKit({
+  caption = "Tap the buttons to turn on each item",
+  flow,
+}: {
+  caption?: string;
+  flow?: { total: number; onDone: () => void };
+}) {
   const [index, setIndex] = useState(0); // 0–2: itens; 3: fechamento
   const [leaving, setLeaving] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -207,7 +217,7 @@ export default function SecurityKit({ caption = "Tap the buttons to turn on each
 
   // A tela só monta (e faz a entrada) quando o celular aparece no scroll
   const phone = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
+  const [seen, setSeen] = useState(!!flow);
   useEffect(() => {
     const el = phone.current;
     if (!el) return;
@@ -298,26 +308,27 @@ export default function SecurityKit({ caption = "Tap the buttons to turn on each
   };
 
   const doneItems = ["Dispositivo autorizado (iToken)", ...(["face", "location", "notifications"] as Key[]).filter((k) => enabled.includes(k)).map((k) => DONE_LABELS[k])];
-  const progress = 40 + Math.min(index, 2) * 10;
+  const progress = flow ? (Math.min(index, STEPS.length - 1) + 1) * (90 / flow.total) : 40 + Math.min(index, 2) * 10;
 
-  return (
-    <figure className="skDemo">
-      <div className="skPhone" ref={phone} style={{ zoom: scale }}>
+  const stepNumber = flow ? Math.min(index, STEPS.length - 1) + 1 : step.number;
+  const stepTotal = flow ? flow.total : 7;
+
+  const screen = (
         <div className={`skScreen${done ? " isDone" : ""}`}>
           <StatusBar />
 
           {!seen ? null : !done ? (
             <>
               <div className="skProgress">
-                <div className="skBar" role="progressbar" aria-valuemin={0} aria-valuemax={7} aria-valuenow={step.number}>
+                <div className="skBar" role="progressbar" aria-valuemin={0} aria-valuemax={stepTotal} aria-valuenow={stepNumber}>
                   <span style={{ width: `${progress}%` }} />
                 </div>
                 <p className="skStepLabel">
                   Etapa{" "}
                   <span className="skStepNumber">
-                    <span key={step.number}>{step.number}</span>
+                    <span key={stepNumber}>{stepNumber}</span>
                   </span>{" "}
-                  de 7
+                  de {stepTotal}
                 </p>
               </div>
 
@@ -405,7 +416,7 @@ export default function SecurityKit({ caption = "Tap the buttons to turn on each
                 </ul>
               </div>
               <div className="skDoneFooter">
-                <TapButton className="skPrimary skPrimary--next" onClick={restart}>
+                <TapButton className="skPrimary skPrimary--next" onClick={flow ? flow.onDone : restart}>
                   <span>Continuar</span>
                   <span className="skIcon skIcon--md skArrow">
                     <img src={arrowRight} alt="" />
@@ -477,6 +488,14 @@ export default function SecurityKit({ caption = "Tap the buttons to turn on each
             </div>
           )}
         </div>
+  );
+
+  if (flow) return <div className="skDemo skDemo--flow">{screen}</div>;
+
+  return (
+    <figure className="skDemo">
+      <div className="skPhone" ref={phone} style={{ zoom: scale }}>
+        {screen}
       </div>
       <figcaption className="skCaption">{caption}</figcaption>
     </figure>

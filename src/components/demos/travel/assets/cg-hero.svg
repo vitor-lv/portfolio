@@ -1,0 +1,34 @@
+<svg width="204" height="258" viewBox="0 0 204 258" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 6577">
+<g>
+<g id="Bottom Right Large 1:1">
+<g id="1:1">
+<g id="Lines">
+<rect id="Rectangle 1915" x="128.561" y="256.061" width="180.312" height="180.312" transform="rotate(-135 128.561 256.061)" stroke="url(#paint0_linear_cg-hero)" stroke-width="1.5" stroke-miterlimit="10"/>
+<path id="Rectangle 1917" d="M1.06079 128.561L128.561 43.0379L256.061 128.561" stroke-width="1.5" stroke-miterlimit="10" stroke="url(#paint1_linear_cg-hero)"/>
+<path id="Rectangle 1918" d="M1.06079 128.561L128.561 85.8985L256.061 128.561" stroke-width="1.5" stroke-miterlimit="10" stroke="url(#paint2_linear_cg-hero)"/>
+<path id="Vector 186" d="M255.48 128.361L2.23926 128.361" stroke-width="1.5" stroke-miterlimit="10" stroke="url(#paint3_linear_cg-hero)"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_cg-hero" x1="218.717" y1="256.061" x2="218.717" y2="436.373" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2CF8C"/>
+<stop offset="1" stop-color="#9C6D2D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_cg-hero" x1="64.8108" y1="192.311" x2="192.311" y2="64.8107" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2CF8C"/>
+<stop offset="1" stop-color="#9C6D2D"/>
+</linearGradient>
+<linearGradient id="paint2_linear_cg-hero" x1="64.8108" y1="192.311" x2="192.311" y2="64.8107" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2CF8C"/>
+<stop offset="1" stop-color="#9C6D2D"/>
+</linearGradient>
+<linearGradient id="paint3_linear_cg-hero" x1="2.23926" y1="127.861" x2="255.48" y2="127.862" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2CF8C"/>
+<stop offset="1" stop-color="#9C6D2D"/>
+</linearGradient>
+</defs>
+</svg>

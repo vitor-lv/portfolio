@@ -1,0 +1,368 @@
+/* Travel Experience: conversa com o concierge. Medidas em 375, como no Figma */
+.ch {
+  background: #fff;
+  color: #000;
+}
+
+.chHead {
+  position: absolute;
+  inset: 48px 0 auto;
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.chHead button {
+  margin: -10px;
+  padding: 10px;
+}
+
+.jyScreen .chFace {
+  width: 32px;
+  height: 32px;
+  margin: 0 17px 0 27px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.chHead > span {
+  flex: 1;
+  color: #676b75;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+}
+
+.chHead strong {
+  display: block;
+  color: #000;
+  font: 400 15px/1.2 "Itau Display", "Itau Text", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.chList {
+  position: absolute;
+  inset: 121px 0 101px;
+  padding: 20px 20px 24px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.chList::-webkit-scrollbar {
+  display: none;
+}
+
+.chDay {
+  display: block;
+  width: 43px;
+  height: 26px;
+  margin: 0 auto -10px;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  color: #676b75;
+  font-size: 12px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.chBeat + .chBeat {
+  margin-top: 28px;
+}
+
+/* A última mensagem sempre consegue subir até o alto */
+.chBeat:last-child:not(:nth-child(2)) {
+  min-height: 560px;
+}
+
+.jyScreen .chAvatar {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.jyScreen .chMine {
+  width: fit-content;
+  margin: 0 0 20px auto;
+  padding: 18px 20px;
+  border-radius: 8px 0 8px 8px;
+  background: #805e22;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  transform-origin: 100% 0;
+  animation: chPop 420ms var(--j-ease) backwards;
+}
+
+.jyScreen .chText {
+  width: 334px;
+  padding: 20px 18px 20px 20px;
+  border-radius: 0 8px 8px;
+  background: #eff1f4;
+  font: 400 15px/1.4 "Itau Display", "Itau Text", system-ui, sans-serif;
+  transform-origin: 0 0;
+  animation: chPop 420ms var(--j-ease) backwards;
+}
+
+@keyframes chPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+}
+
+.chTyping {
+  display: inline-flex;
+  gap: 5px;
+  padding: 18px 20px;
+  border-radius: 0 8px 8px;
+  background: #eff1f4;
+  transform-origin: 0 0;
+  animation: chPop 320ms var(--j-ease) 260ms backwards;
+}
+
+.chTyping i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9094a3;
+  animation: chDot 1000ms ease-in-out infinite;
+}
+
+.chTyping i:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.chTyping i:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+@keyframes chDot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.45;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.chExtra {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 334px;
+  margin-top: 10px;
+}
+
+.chExtra > * {
+  animation: chPop 460ms var(--j-ease) backwards;
+}
+
+.chExtra > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.chExtra > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.chExtra > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.chExtra > :nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.chExtra > :nth-child(6) {
+  animation-delay: 300ms;
+}
+
+.jyScreen .chOption {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 61px;
+  padding: 0 23px 0 20px;
+  border-radius: 8px;
+  background: #0d1733;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  transition: transform 260ms var(--j-spring), background-color 500ms;
+}
+
+.jyScreen .chOption:first-child {
+  border-top-left-radius: 0;
+}
+
+.jyScreen .chOption.isDone {
+  background: #3d455c;
+}
+
+.chOption.isHint img {
+  animation: jyNudge 2.4s ease-in-out 900ms infinite;
+}
+
+.jyScreen .chInsurance {
+  height: 200px;
+  padding: 24px;
+  border: 0.5px solid #d5dadf;
+  border-radius: 12px;
+  background: #fff;
+  color: #717686;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.chInsurance > img {
+  margin-bottom: 40px;
+}
+
+.chInsurance > span:not(.jyRipple),
+.cgPerk > span:not(.tvLines, .jyRipple) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #000;
+}
+
+.chInsurance > span img,
+.cgPerk > span img {
+  rotate: 180deg;
+}
+
+.jyScreen .chCar {
+  height: 320px;
+  border-radius: 12px;
+  background: #0e0e0e;
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.chCar > img {
+  position: absolute;
+  top: -81px;
+  left: -147px;
+  width: 736px;
+  max-width: none;
+  height: 414px;
+  transform-origin: 37% 36%; /* o farol */
+  animation: chZoom 1600ms var(--j-ease) backwards;
+}
+
+@keyframes chZoom {
+  from {
+    transform: scale(1.18);
+  }
+}
+
+.chCarTop {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.chCarText {
+  position: absolute;
+  bottom: 28px;
+  left: 24px;
+}
+
+.chCarText em {
+  display: block;
+  color: #ffe6d5;
+  font-style: normal;
+}
+
+.jyScreen .chReady {
+  padding: 8px 20px;
+  border: 1px solid #e0e3e8;
+  border-radius: 8px;
+  background: #fff;
+  color: #3d4757;
+  font-size: 14.2px;
+}
+
+.chReady strong,
+.chReady > span:not(.jyRipple) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-left: 33px;
+}
+
+.chReady > span:not(.jyRipple) {
+  animation: chLine 420ms var(--j-ease) backwards;
+}
+
+.chReady strong {
+  color: #000d3d;
+}
+
+.chReady > span:not(:last-child, .jyRipple) {
+  border-bottom: 1px solid #cfd1d3;
+}
+
+.chReady img {
+  position: absolute;
+  left: 5px;
+}
+
+.chReady strong img {
+  left: 2.7px;
+}
+
+.chReady > span img {
+  animation: jyPop 420ms var(--j-spring) backwards;
+}
+
+@keyframes chLine {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+.chWrite {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  height: 101px;
+  padding: 0 20px 18px 23px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  background: #fff;
+  color: #676b75;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.chWrite img:first-child {
+  margin-right: 27px;
+}
+
+.chWrite img:last-child {
+  margin-left: auto;
+}
+
+/* O Figma guarda o "feito" de cabeça para baixo */
+.chOption.isDone img {
+  scale: 1 -1;
+}

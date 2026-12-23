@@ -1,0 +1,449 @@
+/* Personnalité Experience — medidas e cores do Figma (tela 375 × 812, borda de 12) */
+.orlandoDemo {
+  --o-move: cubic-bezier(0.32, 0.72, 0, 1);
+  --o-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Fade em dois tempos: abre até a metade, respira, e só então some */
+  --o-reveal: linear(0, 0.05 7%, 0.18 16%, 0.33 26%, 0.42 35%, 0.46 43%, 0.49 51%, 0.56 60%, 0.7 71%, 0.86 83%, 0.96 93%, 1);
+  --o-reveal-ms: 2400ms;
+  --o-cover-ms: 700ms;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+.orlandoPhone {
+  position: relative;
+  flex: none;
+  width: 375px;
+  height: 812px;
+  box-sizing: content-box;
+  border: 12px solid #000;
+  border-radius: 20px;
+  outline: 1px solid var(--border);
+  background: #fff;
+  overflow: hidden;
+  color: #000;
+  font-family: "Itau Display", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-align: left;
+}
+
+@media (max-width: 440px) {
+  .orlandoPhone {
+    /* transform, e não zoom: escala SVG, vídeo e scroll juntos */
+    transform: scale(0.8);
+    transform-origin: top center;
+    margin: 0 -40px -167px;
+  }
+}
+
+.orlandoScroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.orlandoScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.orlandoStatus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  background: #fff;
+}
+
+.orlandoHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  margin-top: 44px;
+  padding: 0 21px 0 20px;
+  box-sizing: border-box;
+}
+
+.orlandoHeader img {
+  display: block;
+}
+
+.orlandoHeaderRight {
+  display: flex;
+  gap: 20px;
+}
+
+.orlandoTitle {
+  margin: 30px 20px 32px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.orlandoTitle span {
+  display: block;
+  color: #717686;
+  white-space: nowrap;
+}
+
+.orlandoGrid {
+  display: grid;
+  grid-template-columns: 162px 162px;
+  gap: 12px;
+  padding: 0 20px 34px;
+}
+
+/* ---------- Cards ---------- */
+.orlandoTile {
+  position: relative;
+  display: block;
+  width: 162px;
+  height: 220px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+}
+
+.orlandoTile > img {
+  position: absolute;
+  display: block;
+}
+
+.orlandoTileText {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 115px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.orlandoTileText--new {
+  bottom: auto;
+  top: 159.8px;
+  width: 134px;
+  font-size: 14px;
+}
+
+.orlandoNew {
+  position: absolute;
+  top: 138px;
+  left: 20px;
+  font-family: "Itau Text", ui-sans-serif, system-ui, sans-serif;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.orlandoTile--orlando {
+  background: linear-gradient(#0d1733, #2e468a);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orlandoTile--orlando:focus-visible {
+  outline: 2px solid #f2cf8c;
+  outline-offset: -4px;
+}
+
+.orlandoTile--paris {
+  background: linear-gradient(#4b2f1f, #8e6045);
+}
+
+.orlandoTile--paris > img {
+  top: 15.03px;
+  left: 22.57px;
+  rotate: -90deg;
+}
+
+.orlandoTile--maldivas {
+  background: linear-gradient(#08393c, #0c5c61);
+}
+
+.orlandoTile--maldivas > img {
+  top: 22.64px;
+  left: 19.61px;
+}
+
+.orlandoTile--grecia {
+  background: linear-gradient(#1b2238, #4c619e);
+}
+
+.orlandoTile--grecia > img {
+  top: 19.59px;
+  left: 19.59px;
+}
+
+.orlandoTile--dubai {
+  background: linear-gradient(#563a29, #8e6045);
+  box-shadow: inset 0 0 0 0.5px #e1e4e8;
+}
+
+.orlandoCross i {
+  position: absolute;
+  background: #df9166;
+}
+
+.orlandoCross i:nth-child(1) {
+  top: 20px;
+  left: 31.52px;
+  width: 8.96px;
+  height: 11.52px;
+}
+
+.orlandoCross i:nth-child(2) {
+  top: 40.48px;
+  left: 31.52px;
+  width: 8.96px;
+  height: 11.52px;
+  background: #b77855;
+}
+
+.orlandoCross i:nth-child(3) {
+  top: 31.52px;
+  left: 20px;
+  width: 16.64px;
+  height: 8.96px;
+}
+
+.orlandoCross i:nth-child(4) {
+  top: 31.52px;
+  left: 31.52px;
+  width: 20.48px;
+  height: 8.96px;
+  background: #b77855;
+}
+
+.orlandoTile--italia {
+  background: linear-gradient(#40201d, #773d38);
+}
+
+.orlandoTile--italia > img {
+  top: 20px;
+  left: 20px;
+}
+
+/* ---------- Bolinha (estado do card: 27px, escala 27 / 156.434) ---------- */
+.orlandoMark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  overflow: visible;
+  fill: none;
+}
+
+.orlandoMarkPos {
+  transform: translate(33.5px, 31.5px) scale(0.1726);
+}
+
+/* Raio e traço compensam a escala: na tela dá o traço de 0,63px do ícone */
+.orlandoHead {
+  r: 76.38px;
+  fill: #16244a;
+  fill-opacity: 0;
+  stroke-width: 3.667px;
+}
+
+.orlandoCenter {
+  r: 37.28px;
+  fill: #16244a;
+  fill-opacity: 0;
+  stroke-width: 3.667px;
+}
+
+.orlandoEar {
+  stroke-width: 1.5px;
+  opacity: 0;
+  transform: translate(0, 0) scale(0.5);
+}
+
+/* ---------- Transição: card → tela, bolinha → Mickey ----------
+   As regras base valem para a volta; as de .isOpen, para a ida. */
+.orlandoStage {
+  position: absolute;
+  top: var(--from-y);
+  left: var(--from-x);
+  transition-property: top, left, width, height, border-radius;
+  transition-duration: 520ms;
+  transition-delay: 200ms;
+  transition-timing-function: var(--o-move);
+}
+
+.orlandoStage.isOpen {
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 812px;
+  border-radius: 0;
+  transition-duration: 640ms;
+  transition-delay: 0ms;
+}
+
+/* Gradiente da tela cheia entra por cima do gradiente do card */
+.orlandoStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0d1733, #1d2d5b);
+  opacity: 0;
+  transition: opacity 520ms 200ms;
+}
+
+.orlandoStage.isOpen::before {
+  opacity: 1;
+  transition: opacity 480ms;
+}
+
+.orlandoStageLabel {
+  transition: opacity 240ms 480ms;
+}
+
+.isOpen .orlandoStageLabel {
+  opacity: 0;
+  transition: opacity 140ms;
+}
+
+.orlandoStage .orlandoMarkPos {
+  transition: transform 520ms 200ms var(--o-move);
+}
+
+.orlandoStage.isOpen .orlandoMarkPos {
+  transform: translate(188.09px, 433.06px) scale(1);
+  transition: transform 640ms var(--o-move);
+}
+
+.orlandoStage .orlandoHead,
+.orlandoStage .orlandoCenter {
+  transition:
+    r 520ms 200ms var(--o-move),
+    stroke-width 520ms 200ms var(--o-move),
+    fill-opacity 200ms 200ms;
+}
+
+.orlandoStage.isOpen .orlandoHead,
+.orlandoStage.isOpen .orlandoCenter {
+  fill-opacity: 1;
+  transition:
+    r 640ms var(--o-move),
+    stroke-width 640ms var(--o-move),
+    fill-opacity 200ms 120ms;
+}
+
+.orlandoStage.isOpen .orlandoHead {
+  r: 77.467px;
+  stroke-width: 1.5px;
+}
+
+.orlandoStage.isOpen .orlandoCenter {
+  r: 38.609px;
+  stroke-width: 1px;
+}
+
+/* Orelhas: somem atrás da cabeça na volta, saltam com mola na ida */
+.orlandoStage .orlandoEar {
+  transition:
+    transform 220ms cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 1ms 220ms;
+}
+
+.orlandoStage.isOpen .orlandoEar {
+  opacity: 1;
+  transition:
+    transform 560ms 400ms var(--o-spring),
+    opacity 1ms 400ms;
+}
+
+.orlandoStage.isOpen .orlandoEar--left {
+  transform: translate(-78.3px, -78.27px) scale(1);
+}
+
+.orlandoStage.isOpen .orlandoEar--right {
+  transform: translate(78.19px, -78.27px) scale(1);
+  transition-delay: 470ms, 470ms;
+}
+
+/* Mickey → vídeo: o azul se dissolve por cima do vídeo e o Mickey some com o resto dele */
+.orlandoStage {
+  z-index: 3;
+}
+
+.orlandoStage.isZoomed,
+.orlandoStage.isBack {
+  background: none;
+}
+
+.orlandoStage.isZoomed {
+  pointer-events: none;
+}
+
+.orlandoStage.isZoomed::before {
+  opacity: 0;
+  transition: opacity var(--o-reveal-ms) var(--o-reveal);
+}
+
+.orlandoStage.isZoomed .orlandoMark {
+  opacity: 0;
+  transition: opacity 1100ms 1150ms ease-in-out;
+}
+
+.orlandoStage.isZoomed .orlandoMarkPos {
+  transform: translate(188.09px, 433.06px) scale(1.08);
+  transition: transform var(--o-reveal-ms) ease-in-out;
+}
+
+/* O miolo fica transparente para o vídeo aparecer também dentro dos anéis */
+.orlandoStage.isZoomed .orlandoHead,
+.orlandoStage.isZoomed .orlandoCenter {
+  fill-opacity: 0;
+  transition: fill-opacity 500ms;
+}
+
+.orlandoStage.isBack::before,
+.orlandoStage.isBack .orlandoMark {
+  transition: opacity var(--o-cover-ms) ease-in-out;
+}
+
+/* O miolo só volta quando o azul já cobriu tudo; antes disso apareceria como um disco escuro */
+.orlandoStage.isBack .orlandoHead,
+.orlandoStage.isBack .orlandoCenter {
+  transition: fill-opacity 60ms var(--o-cover-ms);
+}
+
+.orlandoStage.isBack .orlandoMarkPos {
+  transition: transform var(--o-cover-ms) ease-in-out;
+}
+
+/* A cabeça "empurra" as orelhas: abaixa um pouco e volta */
+.orlandoStage.isOpen .orlandoFace {
+  animation: orlandoNudge 520ms 390ms ease-out;
+}
+
+@keyframes orlandoNudge {
+  30% {
+    transform: translateY(5px) scale(1.03, 0.96);
+  }
+  65% {
+    transform: translateY(-2px) scale(0.99, 1.01);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orlandoStage.orlandoStage,
+  .orlandoStage.orlandoStage::before,
+  .orlandoStage.orlandoStage * {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}

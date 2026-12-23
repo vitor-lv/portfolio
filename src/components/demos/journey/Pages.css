@@ -1,0 +1,1616 @@
+/* Jornada PJ: telas que rolam (home, missões, maquininha). Medidas em 360 ou 375, como no Figma */
+.hmScroll,
+.msScroll,
+.mqScroll {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  isolation: isolate; /* nada do conteúdo passa por cima das barras fixas */
+  scrollbar-width: none;
+}
+
+.hmScroll::-webkit-scrollbar,
+.msScroll::-webkit-scrollbar,
+.mqScroll::-webkit-scrollbar,
+.mxFriends::-webkit-scrollbar {
+  display: none;
+}
+
+.hmScroll,
+.mqScroll {
+  width: 360px;
+  height: 798.75px;
+}
+
+/* ---------- 9 · Home ---------- */
+.jyHome {
+  background: #f1f2f3;
+  color: #28282a;
+}
+
+.hmScroll {
+  padding: 144px 16px 104px;
+  font-family: "Itau Display", "Itau Display Pro", "Itau Text", system-ui, sans-serif;
+}
+
+.hmBlobs {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 380px;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+
+.hmBlobs i {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 46%;
+  background: #cdd6de;
+  filter: blur(34px);
+  animation: hmDrift 16s ease-in-out infinite alternate;
+}
+
+.hmBlobs i:nth-child(2) {
+  top: 110px;
+  right: -110px;
+  background: #d9e0e6;
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+.hmBlobs i:nth-child(3) {
+  top: 40px;
+  right: 120px;
+  background: #e2e7eb;
+  animation-duration: 26s;
+}
+
+@keyframes hmDrift {
+  to {
+    transform: translate(-60px, 40px) rotate(70deg) scale(1.15);
+  }
+}
+
+.hmPromo {
+  position: relative;
+  height: 212px;
+}
+
+.hmPromoIcons {
+  display: flex;
+}
+
+.hmPromoIcons > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #f1f2f3;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.hmPromoIcons > span + span {
+  margin-left: -8px;
+}
+
+.jyScreen .hmPromo p {
+  margin: 12px 0 20px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.jyScreen .hmPill {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--j-navy);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.jyScreen .hmCard {
+  display: block;
+  width: 328px;
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff;
+  color: #3f465a;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.jyScreen .hmCard:active {
+  transform: scale(0.985);
+}
+
+.hmHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  color: #28282a;
+  font-size: 16px;
+}
+
+.hmHead strong {
+  flex: 1;
+}
+
+.hmHeadIcon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f1f2f3;
+}
+
+.hmValue {
+  display: block;
+  margin-top: 24px;
+  color: #28282a;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.hmValue small {
+  color: #3f465a;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.hmSub {
+  display: block;
+  margin-top: 3px;
+}
+
+.hmMoney {
+  display: inline-block;
+  transition: filter 420ms var(--j-ease), opacity 420ms;
+}
+
+[data-hidden] .hmMoney {
+  filter: blur(7px);
+  opacity: 0.55;
+}
+
+.hmRule {
+  display: block;
+  height: 1px;
+  margin: 18px 0;
+  background: #e4e6ea;
+}
+
+.hmHintRow,
+.hmRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hmRow {
+  justify-content: space-between;
+}
+
+.hmText,
+.hmSteps {
+  display: block;
+}
+
+.hmCard--prepare .hmText {
+  width: 220px;
+  margin: 16px 0 20px;
+  line-height: 18px;
+}
+
+.hmSteps {
+  margin-top: 7px;
+  color: #3f475a;
+  font-size: 12px;
+}
+
+.hmShortcuts {
+  display: flex;
+  justify-content: space-between;
+  height: 154px;
+  padding: 12px 25px 0 0;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.hmShortcuts > div {
+  width: 64px;
+}
+
+.jyScreen .hmShortcut {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 9px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.hmShortcut img {
+  transition: transform 420ms var(--j-spring);
+}
+
+.hmShortcut:active img {
+  transform: scale(1.2) rotate(-6deg);
+}
+
+.jyScreen .hmCard--loan {
+  padding-bottom: 4px;
+}
+
+.hmOffer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px -20px 0;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #f1f2f3;
+}
+
+.hmOfferGo,
+.hmCarGo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.hmCarGo {
+  background: var(--j-orange);
+}
+
+.jyScreen .hmCar {
+  display: block;
+  width: 328px;
+  margin-top: 40px;
+  border-radius: 24px;
+  background: #fff;
+  color: #3f465a;
+  font-size: 16px;
+}
+
+.hmCarPhoto {
+  position: relative;
+  display: block;
+  height: 184px;
+  overflow: hidden;
+}
+
+.hmCarPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+  transition: transform 1600ms var(--j-ease) 200ms;
+}
+
+.isSeen .hmCarPhoto img {
+  transform: none;
+}
+
+.hmCarPhoto > span {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #3f465a;
+  font-size: 14px;
+}
+
+.hmCarBody {
+  display: block;
+  padding: 18px 24px 22px;
+}
+
+.hmCarBody strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+.hmCarBody .hmRule {
+  margin: 16px 0;
+}
+
+.hmTop {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  align-items: center;
+  width: 360px;
+  height: 124px;
+  padding: 52px 16px 0;
+  background: linear-gradient(#f1f2f3 76%, rgba(241, 242, 243, 0));
+  pointer-events: none;
+}
+
+.hmAvatar {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hmLevel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-left: 2px;
+  padding: 0 13px 0 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #3f465a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hmActions {
+  display: flex;
+  height: 40px;
+  margin-left: auto;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.jyScreen .hmActions button {
+  position: relative;
+  pointer-events: auto;
+}
+
+.hmActions button::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 10px;
+  width: 20px;
+  height: 1.7px;
+  background: #3f465a;
+  box-shadow: 0 1.7px #fff;
+  transform: rotate(-42deg) scaleX(0);
+  transition: transform 340ms var(--j-ease);
+}
+
+.hmActions button.isOff::after {
+  transform: rotate(-42deg);
+}
+
+.hmBell img {
+  transform-origin: 50% 30%;
+  animation: hmBell 5s ease-in-out 1.6s infinite;
+}
+
+@keyframes hmBell {
+  0%,
+  14%,
+  100% {
+    transform: none;
+  }
+  3% {
+    transform: rotate(14deg);
+  }
+  6% {
+    transform: rotate(-11deg);
+  }
+  9% {
+    transform: rotate(6deg);
+  }
+}
+
+.hmTabs {
+  position: absolute;
+  bottom: 38px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  transition: transform 900ms var(--j-spring) 260ms, opacity 300ms 260ms;
+}
+
+.jyHome:not([data-phase="ready"]) .hmTabs {
+  opacity: 0;
+  transform: translateY(110px);
+}
+
+.hmTabBar,
+.hmTabIa {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(12, 23, 39, 0.1);
+}
+
+.hmTabBar {
+  display: flex;
+  width: 264px;
+  height: 62px;
+  padding: 4px;
+  border-radius: 31px;
+}
+
+.hmTabBar > span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border-radius: 27px;
+}
+
+.hmTabBar > .isOn {
+  background: #efefef;
+}
+
+.hmTabIa {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+/* Entrada da home */
+.jyHome:not([data-phase="ready"]) {
+  pointer-events: none;
+}
+
+.hmSplash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding-bottom: 20px;
+  background: var(--j-orange);
+  color: #fff;
+  font-size: 16px;
+  clip-path: circle(720px at 32px 78px);
+}
+
+/* O laranja se fecha em cima do avatar */
+.jyHome:not([data-phase="splash"]) .hmSplash {
+  visibility: hidden;
+  clip-path: circle(0 at 32px 78px);
+  transition: clip-path 760ms cubic-bezier(0.6, 0, 0.15, 1), visibility 0s 760ms;
+}
+
+.hmSplash > * {
+  transition: opacity 200ms, transform 420ms var(--j-smart);
+}
+
+.jyHome:not([data-phase="splash"]) .hmSplash > * {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.hmSplash strong {
+  animation: jyUp 560ms var(--j-ease) 420ms backwards;
+}
+
+.hmSplashRing {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  animation: jyPop 560ms var(--j-spring) 280ms backwards;
+}
+
+.hmSplashRing circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 3;
+}
+
+.hmSplashRing circle + circle {
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: jyDraw 1200ms cubic-bezier(0.5, 0, 0.2, 1) 400ms backwards;
+}
+
+/* Os produtos escolhidos passam pelo centro, um por vez */
+.hmSplashRing img {
+  position: absolute;
+  inset: 0;
+  width: 42px;
+  height: 42px;
+  margin: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0;
+  animation: hmProduct 380ms ease-in-out calc(400ms + var(--i) * 290ms) backwards;
+}
+
+.hmSplashRing img:last-of-type {
+  opacity: 1;
+  animation-name: hmProductLast;
+}
+
+@keyframes hmProduct {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.6);
+  }
+  35%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.6);
+  }
+}
+
+@keyframes hmProductLast {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.6);
+  }
+}
+
+.jyHome[data-phase="splash"] .jyRise {
+  opacity: 0;
+  transform: translateY(90px) scale(0.94);
+  transition: none;
+}
+
+.hmAvatar {
+  transition: transform 620ms var(--j-spring) 560ms;
+}
+
+.jyHome[data-phase="splash"] .hmAvatar {
+  transform: scale(0);
+}
+
+.hmLevel {
+  max-width: 130px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 700ms var(--j-ease) 120ms, opacity 260ms 120ms;
+}
+
+.hmLevel img {
+  flex: none;
+  transition: transform 1100ms var(--j-ease) 160ms;
+}
+
+.jyHome:not([data-phase="ready"]) .hmLevel {
+  max-width: 40px;
+  opacity: 0;
+}
+
+.jyHome:not([data-phase="ready"]) .hmLevel img {
+  transform: rotate(-300deg);
+}
+
+.hmActions {
+  transition: transform 620ms var(--j-ease) 200ms, opacity 300ms 200ms;
+}
+
+.jyHome:not([data-phase="ready"]) .hmActions {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+/* Skeleton: ocupa o card e sai quando o conteúdo chega */
+.hmSk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 26px 24px;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease var(--d);
+}
+
+.jyHome:not([data-phase="ready"]) .hmSk {
+  opacity: 1;
+}
+
+.hmSk i {
+  display: block;
+  width: 46%;
+  height: 16px;
+  margin-bottom: 26px;
+  border-radius: 8px;
+  background: #e9ebee;
+}
+
+.hmSk i:nth-child(2) {
+  width: 68%;
+  height: 24px;
+  margin-bottom: 16px;
+}
+
+.hmSk i:nth-child(3) {
+  width: 56%;
+}
+
+.hmSk::after,
+.jyHome:not([data-phase="ready"]) .hmShortcut::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+  transform: translateX(-100%);
+}
+
+.jyHome[data-phase="skeleton"] :is(.hmSk, .hmShortcut)::after {
+  animation: hmShimmer 900ms ease-in-out infinite;
+}
+
+@keyframes hmShimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* O conteúdo sobe um passo e entra em foco, um card depois do outro */
+.jyHome :is(.hmCard, .hmCar) > *:not(.hmSk, .jyRipple),
+.hmPromo > *,
+.hmShortcuts img,
+.hmShortcuts .jyRise > span {
+  transition: opacity 460ms ease var(--d), translate 700ms var(--j-ease) var(--d), filter 460ms ease var(--d);
+}
+
+.jyHome:not([data-phase="ready"]) :is(.hmCard, .hmCar) > *:not(.hmSk, .jyRipple),
+.jyHome:not([data-phase="ready"]) .hmPromo > *,
+.jyHome:not([data-phase="ready"]) .hmShortcuts img,
+.jyHome:not([data-phase="ready"]) .hmShortcuts .jyRise > span {
+  opacity: 0;
+  translate: 0 14px;
+  filter: blur(6px);
+}
+
+/* ---------- 11 · Missões ---------- */
+.jyMissions {
+  background: #fff;
+  color: #000;
+}
+
+.msScroll {
+  width: 375px;
+  height: 832px;
+  padding: 118px 24px 64px;
+  background: linear-gradient(#f1f2f4, #f1f2f4) 0 2371px / 100% 400px no-repeat local, #fff;
+  font-family: "Itau Display", "Itau Display Pro", "Itau Text", system-ui, sans-serif;
+}
+
+.jyBarTop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 84px !important;
+  background: linear-gradient(#fff 82%, rgba(255, 255, 255, 0));
+}
+
+.jyScreen .mxTitle {
+  width: 300px;
+  margin-bottom: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.jyScreen .mxCount {
+  margin: 8px 0 26px;
+  color: #3f475a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.jyScreen .msScroll h4 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.jyScreen .mxHero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 327px;
+  height: 382px;
+  padding: 23px 24px;
+  border-radius: 20px;
+  background: var(--j-green);
+  color: #fff;
+}
+
+.mxHero > *:not(.mxWoman):not(.jyRipple) {
+  position: relative;
+  z-index: 1;
+}
+
+.mxHero strong,
+.mxMachine strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.mxBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 13.5px;
+}
+
+.mxBadge em {
+  color: var(--j-orange);
+  font-style: normal;
+}
+
+.mxBadge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: mxShine 4.5s ease-in-out 1.4s infinite;
+}
+
+@keyframes mxShine {
+  25%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.mxText {
+  display: block;
+  width: 262px;
+  margin-top: 5px;
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: 0.4px;
+}
+
+.mxCta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.jyScreen .mxHero .mxCta,
+.jyScreen .mxMachine .mxCta {
+  position: absolute;
+  bottom: 34px;
+  left: 24px;
+}
+
+.mxWoman {
+  position: absolute;
+  top: 212px;
+  left: 164px;
+  animation: mxSway 5s ease-in-out infinite alternate;
+  transform-origin: 60% 100%;
+}
+
+@keyframes mxSway {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.4deg) translateY(2px);
+  }
+}
+
+.mxHero.isDone .mxBadge {
+  border-color: transparent;
+  background: #1a8200;
+}
+
+.mxHero.isDone .mxBadge::after {
+  display: none;
+}
+
+.mxHero.isDone .mxBadge path {
+  animation: jyDraw 500ms var(--j-ease) 200ms backwards;
+}
+
+.mxHero.isDone .mxCta {
+  opacity: 0.75;
+}
+
+.mxSmall,
+.mxSolutions {
+  display: grid;
+  grid-template-columns: 161px 161px;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.mxSolutions {
+  gap: 7px;
+  margin-top: 28px;
+  grid-template-columns: 160px 160px;
+}
+
+.jyScreen .mxTile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  height: 161px;
+  padding: 20px 16px 18px 20px;
+  border-radius: 20px;
+  background: #070f20;
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.3px;
+}
+
+.mxTile b {
+  display: block;
+}
+
+.mxTile > img {
+  transition: transform 460ms var(--j-spring);
+}
+
+.mxTile:active > img {
+  transform: translateY(-4px) scale(1.14) rotate(-5deg);
+}
+
+.jyScreen .mxTile--dinheiro {
+  background: #f1541d;
+}
+
+.jyScreen .mxTile--dda {
+  background: #ffa750;
+  color: #693f24;
+}
+
+.jyScreen .mxTile--cofrinho {
+  background: #2f4b3c;
+}
+
+/* Depois do Pix, a próxima missão chama */
+.mxTile.isNext > img {
+  animation: mxNext 1.8s var(--j-ease) 1.6s 3;
+}
+
+@keyframes mxNext {
+  25% {
+    transform: translateY(-9px) rotate(-8deg);
+  }
+  50% {
+    transform: none;
+  }
+  65% {
+    transform: translateY(-4px);
+  }
+  80% {
+    transform: none;
+  }
+}
+
+.mxTip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 326px;
+  margin-top: 30px;
+  padding: 9px 40px 9px 24px;
+  border: 1px solid #eceef1;
+  border-radius: 16px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mxTip img {
+  animation: mxTwinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes mxTwinkle {
+  50% {
+    transform: scale(0.7) rotate(90deg);
+  }
+}
+
+.mxTip u {
+  display: block;
+  color: var(--j-orange);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.jyScreen .mxLead {
+  margin: 6px 0 28px;
+  color: #999;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.mxFriends {
+  display: flex;
+  gap: 5px;
+  margin: 0 -24px;
+  padding: 0 24px;
+  overflow: auto hidden;
+  scroll-padding: 24px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.jyScreen .mxFriend {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 161px;
+  height: 161px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #f0f1f3;
+  scroll-snap-align: start;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mxFriend.isOn {
+  background: #ffe9db;
+}
+
+.mxFriend > img {
+  width: 46px;
+  height: 46px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mxFriend > span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.mxPlus {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: var(--j-orange);
+}
+
+.mxPlus::before,
+.mxPlus::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 1.2px;
+  background: currentColor;
+  transition: transform 360ms var(--j-ease);
+}
+
+.mxPlus::after {
+  transform: rotate(90deg);
+}
+
+.mxPlus path {
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 360ms var(--j-ease) 120ms, opacity 80ms 120ms;
+}
+
+.isOn .mxPlus::before {
+  transform: rotate(90deg) scaleX(0);
+}
+
+.isOn .mxPlus::after {
+  transform: rotate(180deg) scaleX(0);
+}
+
+.isOn .mxPlus path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.mxMachineWrap {
+  margin-top: 32px;
+}
+
+.jyScreen .mxMachine {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 327px;
+  height: 382px;
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(#12243f, #010410);
+  color: #fff;
+}
+
+.mxMachine > img {
+  position: absolute;
+  top: 163px;
+  left: 194px;
+  width: 97px;
+  height: 194px;
+  transform: translateX(80px) rotate(14deg);
+  transition: transform 1100ms var(--j-ease) 260ms;
+}
+
+.isSeen .mxMachine > img {
+  transform: none;
+}
+
+.mxMachine small {
+  font-size: 12px;
+}
+
+.mxMachine s,
+.mqBuy s {
+  display: block;
+  margin-top: 28px;
+  color: #8f96a3;
+  font-size: 13px;
+}
+
+.mxPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.mxPrice b {
+  color: var(--j-orange);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 58px;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 12 e 13 · Maquininha e Link ---------- */
+.jyMachine {
+  background: #000410;
+  color: #fff;
+  transition: background-color 600ms, color 500ms;
+}
+
+.jyMachine[data-mode="online"] {
+  background: #fff;
+  color: #000;
+}
+
+.mqScroll {
+  font-family: "Itau Display", "Itau Display Pro", "Itau Text", system-ui, sans-serif;
+}
+
+.jyScreen .jyMachine > .jyBack,
+.jyScreen .jyMachine > .jyClose {
+  top: 24px;
+}
+
+.jyLayer > .jyMachine .mqTop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 70px;
+  background: rgba(0, 4, 16, 0.92);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms, background-color 500ms;
+}
+
+.jyLayer > .jyMachine .mqTop.isOn {
+  opacity: 1;
+}
+
+.jyLayer > .jyMachine[data-mode="online"] .mqTop {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.mqHero {
+  position: relative;
+  height: 535px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.mqLight,
+.mqLight::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(230px 250px at 50% 285px, #17345c, transparent);
+  transition: opacity 600ms;
+}
+
+.mqLight::after {
+  content: "";
+  background: radial-gradient(230px 290px at 50% 230px, #a9a9a9, #fff);
+  opacity: 0;
+}
+
+[data-mode="online"] .mqLight::after {
+  opacity: 1;
+}
+
+.jyScreen .mqTitle {
+  position: absolute;
+  top: 78px;
+  left: 24px;
+  width: 312px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  transition: opacity 320ms, transform 560ms var(--j-ease);
+}
+
+.jyScreen .mqTitle[aria-hidden="true"] {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.jyScreen .mqTitle--online[aria-hidden="true"] {
+  transform: translateX(30px);
+}
+
+.mqHero > img {
+  position: absolute;
+  transition: transform 760ms var(--j-ease), opacity 420ms;
+}
+
+/* A montagem traz uma seta e um selo que não estão nesta tela no Figma */
+.mqCombo,
+.isCombo {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 65% 70%, 65% 100%, 22% 100%, 22% 84%, 25.5% 82%, 25.5% 70%, 0 70%);
+}
+
+.mqCombo {
+  top: 160px;
+  left: 48px;
+  width: 264px;
+  height: 264px;
+  object-fit: contain;
+}
+
+[data-mode="online"] .mqCombo {
+  opacity: 0;
+  transform: translateX(-240px) rotate(-18deg) scale(0.8);
+}
+
+.mqSide {
+  top: 196px;
+  left: -43px;
+  width: 94px;
+  height: 189px;
+}
+
+.mqLink {
+  top: 168px;
+  left: 120px;
+  width: 120px;
+  height: 245px;
+  border-radius: 17px;
+}
+
+[data-mode="fisicas"] .mqSide {
+  opacity: 0;
+  transform: translateX(130px) rotate(16deg);
+}
+
+[data-mode="fisicas"] .mqLink {
+  opacity: 0;
+  transform: translateX(240px) rotate(14deg);
+}
+
+.mqSwitch {
+  position: absolute;
+  top: 448px;
+  left: 67px;
+  display: flex;
+  width: 226px;
+  height: 42px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: background-color 500ms, border-color 500ms;
+}
+
+[data-mode="online"] .mqSwitch {
+  border-color: transparent;
+  background: rgba(120, 120, 120, 0.4);
+}
+
+.mqSwitch > i {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 107px;
+  height: 34px;
+  border-radius: 6px;
+  background: #fff;
+  transition: transform 520ms var(--j-spring);
+}
+
+[data-mode="online"] .mqSwitch > i {
+  transform: translateX(109px);
+}
+
+.jyScreen .mqSwitch button {
+  position: relative;
+  flex: 1;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 300ms;
+}
+
+.jyScreen .mqSwitch button[aria-pressed="true"] {
+  color: #000d3c;
+}
+
+.mqPanel {
+  animation: jyUp 620ms var(--j-ease) both;
+}
+
+.jyScreen .mqPanel h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+}
+
+.mqRent,
+.mqRates {
+  padding: 18px 24px 48px;
+}
+
+.jyScreen .mqRent p,
+.jyScreen .mqRates p {
+  margin-top: 26px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mqStage {
+  display: flex;
+  gap: 39px;
+  margin-top: 40px;
+}
+
+.mqStack {
+  position: relative;
+  flex: none;
+  width: 114px;
+  height: 228px;
+}
+
+.mqStack img {
+  position: absolute;
+  inset: 0;
+  width: 114px;
+  height: 228px;
+  opacity: 0;
+  transform: translate(40px, 0) rotate(12deg) scale(0.86);
+  transition: transform 560ms var(--j-spring), opacity 260ms;
+}
+
+.mqStack img.isOn {
+  opacity: 1;
+  filter: brightness(calc(1 - var(--i) * 0.22));
+  transform: translate(calc(var(--i) * 15px), calc(var(--i) * -7px)) scale(calc(1 - var(--i) * 0.06));
+}
+
+.mqBuy {
+  flex: 1;
+}
+
+.jyScreen .mqBuy s {
+  margin-top: 4px;
+}
+
+.mqAsk {
+  display: block;
+  margin: 22px 0 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.mqStepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 134px;
+}
+
+.jyScreen .mqStepper button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #cfd1d3;
+  border-radius: 5px;
+  font-size: 17px;
+  line-height: 26px;
+  text-align: center;
+}
+
+.jyScreen .mqStepper button.isPlus {
+  border-color: var(--j-orange);
+  background: var(--j-orange);
+}
+
+.jyScreen .mqStepper button:disabled {
+  opacity: 0.45;
+}
+
+.mqAmount {
+  height: 44px;
+  overflow: hidden;
+  font-size: 38px;
+  line-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mqAmount > span {
+  display: block;
+  animation: mqRoll 380ms var(--j-ease);
+}
+
+@keyframes mqRoll {
+  from {
+    transform: translateY(calc(var(--dir) * 80%));
+    opacity: 0;
+  }
+}
+
+.mqBenefits,
+.mqOther {
+  padding: 33px 24px 24px;
+}
+
+.mqBenefits {
+  border-radius: 16px 16px 0 0;
+  background: #081123;
+}
+
+[data-mode="online"] .mqBenefits {
+  border-radius: 0;
+  background: #e7e7e7;
+}
+
+[data-mode="online"] .mqOther {
+  background: #f0f1f4;
+}
+
+.mqBenefits h4 {
+  margin-bottom: 30px !important;
+}
+
+.mqBenefit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 17px 20px 17px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mqBenefit strong {
+  display: block;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.mqBenefit img {
+  flex: none;
+}
+
+[data-mode="online"] .mqBenefit {
+  border-color: transparent;
+  background: #fff;
+  color: #3b3b3b;
+}
+
+[data-mode="online"] .mqBenefit strong {
+  color: #3b3b3b;
+}
+
+.mqBenefit.isSeen img {
+  animation: jyPop 620ms var(--j-spring) 200ms backwards;
+}
+
+.mqOther {
+  padding-bottom: 124px;
+}
+
+.jyScreen .mqOption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 312px;
+  height: 120px;
+  margin-top: 22px;
+  padding: 0 14px 0 20px;
+  border-radius: 20px;
+  background: #fff;
+  color: #3b3b3b;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mqOption > span:not(.jyRipple) {
+  flex: 1;
+}
+
+.mqOption strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #000;
+  font-size: 16px;
+}
+
+.mqOption > img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+}
+
+.mqOption > img.isPhone {
+  width: 35px;
+  height: 72px;
+  border-radius: 5px;
+}
+
+.mqFooter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 360px;
+  padding: 28px 24px 24px;
+  background: linear-gradient(transparent, #000410 45%);
+}
+
+[data-mode="online"] .mqFooter {
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff 45%);
+}
+
+.jyScreen .mqFooter .jyPrimary {
+  height: 48px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.mqDays {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.jyScreen .mqDays button {
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid #000066;
+  border-radius: 8px;
+  color: #000066;
+  font-size: 14px;
+  line-height: 20px;
+  transition: background-color 280ms, color 280ms;
+}
+
+.jyScreen .mqDays button[aria-pressed="true"] {
+  background: #000066;
+  color: #fff;
+}
+
+.jyScreen .mqRates p {
+  color: #3b3b3b;
+}
+
+.mqRates > small {
+  display: block;
+  color: #3b3b3b;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mqRevenue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 34px 0 12px;
+}
+
+.mqRevenue strong {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.mqRevenue span,
+.mqLinkText {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #000066;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.jyScreen .mqRates ul {
+  display: flex;
+  justify-content: space-between;
+  margin: 32px 0 34px;
+  padding: 0 8px;
+  list-style: none;
+}
+
+.mqRates li {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mqRates li strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}

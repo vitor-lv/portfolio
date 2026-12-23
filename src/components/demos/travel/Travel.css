@@ -1,0 +1,1664 @@
+/* Itaú Travel Experience. Medidas em 375, como no Figma (a home é em 360). O aparelho vem da Jornada PJ */
+.tvPage {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Fora da pilha de telas (DisneyPhone), quem dá a altura é a própria página */
+.tvShowcase {
+  height: 100%;
+}
+
+.tvFit {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 375px;
+  height: 832px;
+  overflow: hidden;
+}
+
+/* Cor do card tocado enquanto ele cresce */
+.jyLayer--reveal:is([data-id="decolar"], [data-id="enjoy"]) {
+  background: #0d1733;
+}
+
+.jyLayer--reveal[data-id="vip"] {
+  background: #000d3c;
+}
+
+.tvHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 64px;
+  padding: 0 20px;
+}
+
+.tvHeader button,
+.tvTop button {
+  margin: -10px;
+  padding: 10px;
+}
+
+.tvHeader button:first-child {
+  margin-right: auto;
+}
+
+/* Barra branca com a volta, quando a capa sai da tela */
+.tvTop {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  height: 92px;
+  padding: 0 20px 12px;
+  border-radius: 50px 50px 0 0; /* os cantos do aparelho */
+  background: #fff;
+  translate: 0 -100%;
+  visibility: hidden;
+  transition: translate 420ms var(--j-smart), visibility 0s 420ms;
+}
+
+.tvTop.isOn {
+  translate: 0 0;
+  visibility: visible;
+  transition: translate 420ms var(--j-smart);
+}
+
+.jyScreen .tvHeroTitle {
+  position: absolute;
+  top: 122px;
+  left: 20px;
+  font: 400 24px/32px "Itau Display", "Itau Text", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.tvHeroTitle span {
+  display: block;
+  color: #ddbf93;
+}
+
+/* Linhas douradas que se traçam ao aparecer */
+.tvLines {
+  display: block;
+}
+
+.tvLines svg {
+  display: block;
+  overflow: visible;
+}
+
+.tvLines [stroke^="url"] {
+  stroke-dasharray: 760;
+}
+
+.isSeen .tvLines:not(.cgMark) [stroke^="url"] {
+  animation: tvDraw 2600ms cubic-bezier(0.3, 0, 0.2, 1) var(--d) backwards;
+}
+
+@keyframes tvDraw {
+  from {
+    stroke-dashoffset: 760;
+  }
+}
+
+/* ---------- 1 · Home ---------- */
+.thPromoIcons {
+  display: flex;
+}
+
+.thPromoIcons > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.thLevel {
+  background: rgba(214, 214, 215, 0.75);
+}
+
+.thRight {
+  margin-left: auto;
+}
+
+.thBlack .hmHeadIcon {
+  background: #000;
+}
+
+.thBill {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+
+.thBill > span:last-child {
+  text-align: right;
+}
+
+.thBill strong,
+.thBill b {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.thBill strong {
+  color: #28282a;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.thBar {
+  display: block;
+  height: 4px;
+  margin: 20px 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e4e5e7;
+}
+
+.thBar::after {
+  content: "";
+  display: block;
+  width: 20.14%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--j-orange);
+  transform-origin: left;
+  transition: transform 1200ms var(--j-ease) 300ms;
+}
+
+.jyRise:not(.isSeen) .thBar::after {
+  transform: scaleX(0);
+}
+
+.thGain {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #007a47;
+}
+
+/* Viagem marcada: os cards se afastam, o da viagem se encaixa e as cinco etapas se completam */
+.thSlot {
+  --d: 0ms;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 720ms var(--j-smart);
+}
+
+.thSlot.isIn {
+  grid-template-rows: 1fr;
+}
+
+.thSlotIn {
+  position: relative;
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(-30px) scale(0.86);
+  transition: opacity 320ms ease-out 260ms, transform 820ms var(--j-spring) 260ms;
+}
+
+.thSlot.isIn .thSlotIn {
+  opacity: 1;
+  transform: none;
+}
+
+.jyScreen .thTrip .hmHeadIcon img {
+  width: 24px;
+  transition: transform 700ms var(--j-spring) 620ms;
+}
+
+.jyScreen .thSlot:not(.isIn) .hmHeadIcon img {
+  transform: scale(0) rotate(-30deg);
+}
+
+.thDays {
+  margin-top: 20px;
+}
+
+.thSteps {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0 10px;
+}
+
+.thSteps i {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e4e5e7;
+}
+
+.thSteps i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--j-orange);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.thSteps i.isOn::after {
+  transform: none;
+  transition: transform 420ms var(--j-ease) calc(var(--wait) + var(--i) * 200ms);
+}
+
+.thDone {
+  display: block;
+  animation: jyUp 500ms var(--j-ease) 500ms backwards;
+}
+
+/* Fim da viagem planejada: fogos dourados surgem e somem aos poucos por trás do texto */
+.jyHome .thTrip > .thSky.thSky {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  translate: none;
+  filter: none;
+  transition: opacity 1200ms ease-in-out;
+}
+
+.jyHome .thTrip.isShow > .thSky.thSky {
+  opacity: 1;
+}
+
+.thSky canvas {
+  display: block;
+  width: 328px;
+  height: 174px;
+}
+
+.thTrip > :is(.hmHead, .thDays, .thSteps, .thDone) {
+  position: relative;
+}
+
+.thRing {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 328px;
+  height: calc(100% - 24px); /* a margem do card */
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+
+.thRing rect {
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  stroke-width: 2px;
+  stroke-dasharray: 1;
+  opacity: 0;
+  animation: thRing 2000ms cubic-bezier(0.4, 0, 0.2, 1) 760ms;
+}
+
+@keyframes thRing {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  60%,
+  75% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- 2 · Destinos ---------- */
+.dsScroll {
+  position: absolute;
+  inset: 0;
+  padding: 48px 0 40px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.dsScroll::-webkit-scrollbar,
+.dyScroll::-webkit-scrollbar,
+.cgScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.jyScreen .dsTitle {
+  margin: 30px 20px 32px;
+  color: #717686;
+  font: 400 20px/28px "Itau Display", "Itau Text", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.dsTitle strong {
+  display: block;
+  color: #000;
+}
+
+.dsGrid {
+  display: grid;
+  grid-template-columns: 162px 162px;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.jyScreen .dsTile,
+.dyStage {
+  width: 162px;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #fff;
+  font-family: "Itau Display", "Itau Text", system-ui, sans-serif;
+}
+
+.dsTile {
+  animation: jyUp 620ms var(--j-ease) calc(160ms + var(--i) * 60ms) backwards;
+}
+
+/* Sem afundar: a camada que cresce precisa nascer do tamanho exato do card */
+.jyScreen .dsTile--disney:active {
+  transform: none;
+}
+
+.dsTile > img {
+  position: absolute;
+}
+
+.dsText {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.dsText strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.jyScreen .dsTile--disney,
+.dyStage {
+  background: linear-gradient(#000b28, #13214b);
+}
+
+.jyScreen .dsTile--paris {
+  background: linear-gradient(#4b2f1f, #8e6045);
+}
+
+.jyScreen .dsTile--maldivas {
+  background: linear-gradient(#08393c, #0c5c61);
+}
+
+.jyScreen .dsTile--italia {
+  background: linear-gradient(#40201d, #773d38);
+}
+
+.jyScreen .dsTile--africa {
+  background: linear-gradient(#563c29, #a48f76);
+}
+
+.jyScreen .dsTile--japao {
+  background: linear-gradient(#1b2238, #4c619e);
+}
+
+/* ---------- 3 · Disney: card → Mickey → vídeo ---------- */
+.dy {
+  --move: cubic-bezier(0.32, 0.72, 0, 1);
+  /* O azul abre até a metade, respira, e só então some */
+  --dissolve: linear(0, 0.05 7%, 0.18 16%, 0.33 26%, 0.42 35%, 0.46 43%, 0.49 51%, 0.56 60%, 0.7 71%, 0.86 83%, 0.96 93%, 1);
+  position: relative;
+}
+
+.dyExp {
+  position: absolute;
+  inset: 0;
+  background: #0d1733;
+}
+
+.dy:is([data-phase="card"], [data-phase="mickey"]) .dyExp {
+  visibility: hidden;
+}
+
+.dyOver {
+  z-index: 6;
+  pointer-events: none;
+}
+
+.dyStage {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  transition: top 520ms var(--move) 200ms, left 520ms var(--move) 200ms, width 520ms var(--move) 200ms, height 520ms var(--move) 200ms, border-radius 520ms 200ms;
+}
+
+.dy:not([data-phase="card"]) .dyStage {
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 832px;
+  border-radius: 0;
+  transition-duration: 640ms;
+  transition-delay: 0ms;
+}
+
+.dy:is([data-phase="video"], [data-phase="mickeyBack"]) .dyStage {
+  background: none;
+}
+
+.dyStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#00030c, #11204a);
+  opacity: 0;
+  transition: opacity 520ms 200ms;
+}
+
+.dy[data-phase="mickey"] .dyStage::before {
+  opacity: 1;
+  transition: opacity 480ms;
+}
+
+.dy[data-phase="video"] .dyStage::before {
+  transition: opacity 2400ms var(--dissolve);
+}
+
+.dy[data-phase="mickeyBack"] .dyStage::before {
+  opacity: 1;
+  transition: opacity 700ms ease-in-out;
+}
+
+.dyStage .dsText {
+  transition: opacity 240ms 480ms;
+}
+
+.dy:not([data-phase="card"]) .dyStage .dsText {
+  opacity: 0;
+  transition: opacity 140ms;
+}
+
+.dyMark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  fill: none;
+}
+
+/* Estado do card: círculos de 12,68 e 6,18, traço de 0,63 (escala 0,16373) */
+.dyMarkPos {
+  transform: translate(33px, 37px) scale(0.16373);
+  transition: transform 520ms var(--move) 200ms;
+}
+
+.dyHead {
+  stroke-width: 3.865px;
+  transition: stroke-width 520ms var(--move) 200ms;
+}
+
+.dyEar {
+  r: 37.77px;
+  stroke-width: 3.865px;
+  transform: translate(3.05px, -76.34px);
+  transition: r 420ms var(--move) 160ms, stroke-width 420ms var(--move) 160ms, transform 420ms var(--move) 160ms;
+}
+
+.dyHole {
+  opacity: 0;
+  transition: opacity 200ms 380ms;
+}
+
+.dy:not([data-phase="card"]) .dyMarkPos {
+  transform: translate(188.09px, 443.06px) scale(1);
+  transition: transform 640ms var(--move);
+}
+
+.dy:not([data-phase="card"]) .dyHead {
+  stroke-width: 1.5px;
+  transition: stroke-width 640ms var(--move);
+}
+
+.dy:not([data-phase="card"]) .dyEar {
+  r: 53.04px;
+  stroke-width: 1.5px;
+  transition: r 640ms var(--move) 120ms, stroke-width 640ms var(--move), transform 760ms cubic-bezier(0.34, 1.4, 0.64, 1) 200ms;
+}
+
+.dy:not([data-phase="card"]) .dyEar--left {
+  transform: translate(-78.3px, -78.27px);
+}
+
+.dy:not([data-phase="card"]) .dyEar--right {
+  transform: translate(78.19px, -78.27px);
+}
+
+.dy:not([data-phase="card"]) .dyHole {
+  opacity: 1;
+  transition: opacity 260ms 120ms;
+}
+
+.dy[data-phase="video"] .dyMark {
+  opacity: 0;
+  transition: opacity 1100ms ease-in-out 1000ms;
+}
+
+.dy[data-phase="video"] .dyMarkPos {
+  transform: translate(188.09px, 443.06px) scale(1.08);
+  transition: transform 2400ms ease-in-out;
+}
+
+.dy[data-phase="mickeyBack"] .dyMark {
+  transition: opacity 500ms ease-in-out;
+}
+
+.dyScroll,
+.cgScroll {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden auto;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+
+.dyScroll {
+  scroll-snap-type: y mandatory;
+}
+
+.dyHero {
+  position: relative;
+  height: 832px;
+  padding-top: 48px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: #0d1733;
+  color: #fff;
+}
+
+.dyHero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  transition: opacity 1300ms ease-in-out 1000ms, scale 3000ms cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+/* Mais claro enquanto há azul por cima */
+.dy:not([data-phase="video"]) .dyHero video {
+  opacity: 0.9;
+  scale: 1.08;
+  transition: opacity 700ms, scale 700ms;
+}
+
+.dyShade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 289px;
+  background: linear-gradient(#000, transparent);
+}
+
+.dyHero > *:not(video) {
+  transition: opacity 700ms ease-out 1600ms, translate 900ms var(--j-ease) 1600ms;
+}
+
+.jyScreen .dyHero > .tvHeroTitle {
+  transition-delay: 1750ms;
+}
+
+.dy:not([data-phase="video"]) .dyHero > *:not(video) {
+  opacity: 0;
+  translate: 0 20px;
+  transition: opacity 180ms;
+}
+
+.jyScreen .dyCta {
+  position: absolute;
+  top: 744px;
+  left: 20px;
+  width: 160px;
+  height: 48px;
+  border-radius: 6px;
+  background: #fff;
+  color: #020204;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.jyScreen .dyHero > .dyCta {
+  transition: opacity 700ms ease-out 1900ms, translate 900ms var(--j-ease) 1900ms, transform 260ms var(--j-spring);
+}
+
+.dyPage {
+  position: relative;
+  padding: 100px 0 172px;
+  scroll-snap-align: start;
+  background: #fff;
+  color: #000;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.jyScreen .dyIntro {
+  margin: 0 20px 80px;
+  color: #717686;
+  font: 400 20px/28px "Itau Display", "Itau Text", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.dyIntro strong {
+  display: block;
+  color: #000d3c;
+  font-size: 22px;
+}
+
+.dyPage h4,
+.cgTitle {
+  font: 400 20px/28px "Itau Display", "Itau Text", system-ui, sans-serif;
+}
+
+.jyScreen .dyBenefits {
+  width: 320px;
+  margin: 0 20px 80px;
+}
+
+.dyBenefits h4,
+.dyBlock h4 {
+  margin-bottom: 24px;
+}
+
+.dyBenefit + .dyBenefit {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 0.5px solid #dde1e5;
+}
+
+.dyBenefit strong {
+  display: block;
+  margin: 8px 0 4px;
+  font-weight: 400;
+}
+
+.dyBenefit p {
+  color: #717686;
+}
+
+.dyGallery {
+  height: 500px;
+  margin-bottom: 80px;
+  padding: 40px 20px;
+  background: #0d1733;
+  color: #fff;
+}
+
+.dyGallery header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.dyCounter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dyCounter i {
+  width: 40px;
+  height: 2px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #fff 14px, rgba(255, 255, 255, 0.2) 14px);
+}
+
+.dyPhoto {
+  width: 336px;
+  height: 262px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.dyPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  transition: transform 1800ms var(--j-ease);
+}
+
+.dyPhoto.isSeen img {
+  transform: none;
+}
+
+.dyGalleryText {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.dyGalleryText p {
+  width: 172px;
+}
+
+.dyBlock {
+  width: 320px;
+  margin: 0 auto 80px;
+}
+
+.dyBlock:last-child {
+  margin-bottom: 0;
+}
+
+.dyFaq {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dyFaq li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  border-top: 0.5px solid #d5dadf;
+}
+
+/* Enquanto o concierge abre ou fecha, quem se move é o azul da tela dele; o card some para não aparecer em dobro */
+.jyLayer:has(+ .jyLayer--morph) .dyHelp {
+  visibility: hidden;
+}
+
+/* Sem afundar nem subir: o azul que cresce precisa nascer na posição exata do card */
+.jyRise:has(> .dyHelp),
+.jyScreen .dyHelp:active {
+  transform: none;
+}
+
+.jyScreen .dyHelp {
+  display: block;
+  width: 320px;
+  height: 200px;
+  border-radius: 12px;
+  background: linear-gradient(116.5deg, #0d1733 7.6%, #274599 125%);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.dyHelp strong,
+.cgStage strong {
+  position: absolute;
+  top: 151px;
+  left: 24px;
+}
+
+.dyMore {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #444;
+  color: #fff;
+}
+
+.dyMore img {
+  position: absolute;
+  top: 0;
+  left: -52px;
+  width: 427px;
+  height: 320px;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+.dyMore span,
+.jyScreen .dyMore p {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.jyScreen .dyMore p {
+  inset: auto 24px 28px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.dyDots {
+  margin: 24px auto 0;
+}
+
+.jyScreen .dyBar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 92px;
+  padding: 0 23px 20px 20px;
+  border-radius: 0 0 50px 50px;
+  background: #0d1733;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  translate: 0 100%;
+  visibility: hidden;
+  transition: translate 420ms var(--j-smart), visibility 0s 420ms;
+}
+
+.jyScreen .dyBar.isOn {
+  translate: 0 0;
+  visibility: visible;
+  transition: translate 560ms var(--j-smart);
+}
+
+.jyScreen .dyBar:active {
+  transform: none;
+}
+
+.dyBar img {
+  scale: -1 1;
+}
+
+/* ---------- 4 · Concierge ---------- */
+.cg {
+  --move: cubic-bezier(0.32, 0.72, 0, 1);
+  clip-path: inset(0);
+  transition: clip-path 660ms var(--move);
+}
+
+/* No tamanho do card, o azul fica entre as barras da página da Disney, como o próprio card */
+.cg.is-card {
+  clip-path: inset(78.5px 0);
+}
+
+.cg:not(.is-page) {
+  background: none;
+}
+
+.cgScroll {
+  color: #000;
+}
+
+.cgBody {
+  padding: 56px 0 60px;
+  background: #fff;
+}
+
+/* Desenho no centro (44,5) do card, com o traço de 0,79 do Figma */
+.cgMark {
+  position: absolute;
+  top: 23.8px;
+  left: 23.8px;
+}
+
+/* Cresce pela medida, e não por transform: assim é redesenhado a cada quadro e o traço não serrilha */
+.cgMark svg {
+  width: 32.8px;
+  height: 41.48px;
+}
+
+.cgMark [stroke] {
+  stroke-width: 4.9px;
+}
+
+.cgStage {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 320px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(116.5deg, #0d1733 7.6%, #274599 125%);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.cgStage,
+.cgStage .cgMark,
+.cgStage .cgMark svg,
+.cgStage .cgMark [stroke] {
+  transition: all 660ms var(--move);
+}
+
+.cgStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#01040e, #101e47 560px);
+  opacity: 0;
+  transition: opacity 560ms;
+}
+
+.cg:not(.is-card) .cgStage {
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 832px;
+  border-radius: 0;
+}
+
+.cg:not(.is-card) .cgStage::before {
+  opacity: 1;
+}
+
+.cg:not(.is-card) .cgStage .cgMark {
+  top: 268px;
+  left: 172px;
+}
+
+.cg:not(.is-card) .cgStage .cgMark svg {
+  width: 204px;
+  height: 258px;
+}
+
+.cg:not(.is-card) .cgStage .cgMark [stroke] {
+  stroke-width: 1.5px;
+}
+
+.cgStage strong {
+  transition: opacity 260ms 400ms;
+}
+
+.cg:not(.is-card) .cgStage strong {
+  opacity: 0;
+  transition: opacity 140ms;
+}
+
+/* Parada, a tela mostra o topo de verdade, que rola com a página */
+.cg.is-page .cgStage,
+.cg:not(.is-page) .cgHeroArt {
+  visibility: hidden;
+}
+
+/* O diamante cresce inteiro do card até aqui; ao chegar, a luz corre duas vezes pelos traços */
+.jyScreen .cg.is-page .cgGlint [stroke] {
+  stroke: #fff6e0;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-dasharray: 46 1400;
+  opacity: 0;
+  animation: cgGlint 1600ms cubic-bezier(0.4, 0, 0.3, 1) 80ms 2;
+}
+
+.jyScreen .cg.is-page .cgGlint path:last-of-type {
+  animation-direction: reverse; /* este traço é desenhado da direita para a esquerda */
+}
+
+@keyframes cgGlint {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 46;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -560;
+  }
+}
+
+.jyScreen .cg:not(.is-page) .cgHero {
+  background: none;
+}
+
+.cgHero > :not(.cgHeroArt),
+.cg .jyStatus {
+  transition: opacity 360ms 260ms;
+}
+
+.cgBody {
+  transition: translate 560ms var(--move) 180ms, opacity 160ms 180ms;
+}
+
+.cg.is-card :is(.cgHero > :not(.cgHeroArt), .jyStatus, .tvTop, .cgBody) {
+  opacity: 0;
+  transition: opacity 160ms;
+}
+
+.cg.is-card .cgBody {
+  translate: 0 272px;
+}
+
+.cgHero {
+  position: relative;
+  height: 560px;
+  padding-top: 48px;
+  overflow: hidden;
+  background: linear-gradient(#01040e, #101e47);
+  color: #fff;
+}
+
+.cg .tvHeroTitle span {
+  color: #ffe6d5;
+}
+
+.cgHeroArt {
+  position: absolute;
+  top: 268px;
+  left: 172px;
+}
+
+.jyScreen .cgIntro {
+  margin: 0 20px 70px;
+  color: #717686;
+  font: 400 19px/28px "Itau Display", "Itau Text", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.cgIntro strong {
+  display: block;
+  color: #000;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.jyScreen .cgTitle {
+  margin: 0 20px 22px;
+  color: #0d1733;
+}
+
+.jyScreen .cgPerk {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 335px;
+  height: 200px;
+  margin: 0 20px 16px;
+  padding: 24px;
+  border: 0.5px solid #dde1e5;
+  border-radius: 12px;
+  background: #fff;
+  color: #717686;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cgPerk .tvLines {
+  height: 64px;
+  margin-bottom: auto;
+}
+
+.jyScreen .cgTeam {
+  display: block;
+  width: 335px;
+  height: 320px;
+  margin: 48px 20px 0;
+  border-radius: 12px;
+  background: #0d1733;
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cgTeam .tvLines {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.cgTeamTop,
+.cgTeamText {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+}
+
+.cgTeamTop img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.cgTeamText {
+  inset: auto auto 28px 24px;
+  display: block;
+  font-size: 16px;
+}
+
+/* ---------- 6 e 7 · Decolar ---------- */
+.dc {
+  background: #0d1733;
+}
+
+.dcLogo,
+.dcBy {
+  position: absolute;
+  top: 393px;
+  left: 96px;
+  animation: jyUp 700ms var(--j-ease) 380ms backwards;
+}
+
+.dcBy {
+  top: 433px;
+  left: 175px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #f2cf8c;
+  font-size: 12px;
+  line-height: 12px;
+  animation-delay: 560ms;
+}
+
+.flList {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 375px;
+  height: 815px;
+  object-fit: cover;
+}
+
+/* Retoques do Figma sobre a captura */
+.flPatch {
+  position: absolute;
+  background: #fff;
+}
+
+.flPatch--status {
+  inset: 0 0 auto;
+  height: 54px;
+}
+
+.flPatch--strip {
+  top: 232px;
+  left: 10px;
+  width: 354px;
+  height: 15px;
+}
+
+.flPatch--bag {
+  top: 305px;
+  left: 299px;
+  width: 60px;
+  height: 38px;
+}
+
+.flPatch--bag2 {
+  top: 376px;
+}
+
+.flPatch--chat {
+  top: 684px;
+  left: 294px;
+  width: 65.5px;
+  height: 24px;
+}
+
+/* Base do segundo card, redesenhada inteira: a captura traz um botão por cima da borda */
+.flPatch--price {
+  top: 706px;
+  left: 15px;
+  width: 345px;
+  height: 87px;
+  border: 1px solid #d9dfe7;
+  border-radius: 0 0 24px 24px;
+}
+
+.flBag {
+  position: absolute;
+  top: 317px;
+  left: 332px;
+}
+
+.flBag--2 {
+  top: 388px;
+}
+
+.jyScreen .flNote {
+  position: absolute;
+  top: 731px;
+  left: 73px;
+  color: #3f3f3f;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.flNote img {
+  position: absolute;
+  top: 2px;
+  left: -43px;
+}
+
+.jyScreen .flBack {
+  position: absolute;
+  top: 64px;
+  left: 8px;
+  width: 44px;
+  height: 48px;
+}
+
+.jyScreen .flCard {
+  position: absolute;
+  left: 15px;
+  width: 345px;
+  border: 2px solid transparent;
+  border-radius: 24px;
+  transition: border-color 260ms, background-color 260ms, transform 320ms var(--j-spring);
+}
+
+.jyScreen .flCard:hover {
+  background: rgba(60, 10, 180, 0.03);
+}
+
+.jyScreen .flCard:active {
+  background: rgba(60, 10, 180, 0.07);
+}
+
+.jyScreen .flCard.isOn {
+  border-color: #3c0ab4;
+}
+
+.jyScreen .flCard.isOff {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.flCard span {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3c0ab4;
+  color: #fff;
+  transform: scale(0);
+  transition: transform 460ms var(--j-spring);
+}
+
+.flCard.isOn span {
+  transform: none;
+}
+
+.flCard.isOn path {
+  animation: jyDraw 420ms var(--j-ease) 160ms backwards;
+}
+
+/* ---------- 8 · Enjoy your trip ---------- */
+.en {
+  background: linear-gradient(#12243f, #010410);
+  color: #fff;
+}
+
+.jyScreen .enClose {
+  position: absolute;
+  top: 64px;
+  right: 8px;
+  padding: 14px;
+}
+
+.enClose img {
+  rotate: 45deg;
+}
+
+.jyScreen .enTitle {
+  position: absolute;
+  inset: 131px 0 auto;
+  font: 300 44px/32px "Itau Display", "Itau Text", system-ui, sans-serif;
+  text-align: center;
+}
+
+.enTitle span {
+  display: block;
+  margin-right: -0.54em; /* o espaço depois da última letra */
+  letter-spacing: 0.54em;
+  animation: enOpen 1200ms var(--j-ease) 260ms backwards;
+}
+
+.enTitle span + span {
+  margin-top: 16px;
+  font-size: 24px;
+  animation-delay: 420ms;
+}
+
+@keyframes enOpen {
+  from {
+    opacity: 0;
+    letter-spacing: 0.1em;
+  }
+}
+
+.enCanvas {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 375px;
+  height: 832px;
+  pointer-events: none;
+}
+
+.enSky {
+  display: none;
+}
+
+.enSky img {
+  position: absolute;
+}
+
+.jyScreen .enMickey {
+  position: absolute;
+  top: 295px;
+  left: 56px;
+  width: 265px;
+  height: 211px;
+  animation: jyPop 800ms var(--j-spring) 480ms backwards;
+}
+
+.enMickey:active {
+  scale: 0.96;
+}
+
+.enMickey img {
+  position: absolute;
+}
+
+.enEar {
+  top: 0;
+  left: 0;
+  animation: enEar 700ms var(--j-spring) 820ms backwards;
+}
+
+.enEar--right {
+  left: 156.5px;
+  animation-delay: 900ms;
+}
+
+@keyframes enEar {
+  from {
+    transform: translate(26px, 40px) scale(0.5);
+  }
+}
+
+.enEar--right {
+  animation-name: enEarRight;
+}
+
+@keyframes enEarRight {
+  from {
+    transform: translate(-26px, 40px) scale(0.5);
+  }
+}
+
+.enHead {
+  top: 53.8px;
+  left: 53.9px;
+}
+
+.enCenter {
+  top: 93px;
+  left: 93px;
+}
+
+.jyScreen .enPoints {
+  position: absolute;
+  inset: 680px 0 auto;
+  font: 300 11px/22px "Itau Display", "Itau Text", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.enPoints > span {
+  display: block;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.jyScreen .enButton {
+  position: absolute;
+  top: 736px;
+  left: 20px;
+  width: 335px;
+  height: 49px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- 10 · Sala VIP ---------- */
+.vpHero {
+  position: relative;
+  height: 832px;
+  padding-top: 48px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.vpPhoto {
+  position: absolute;
+  top: -71px;
+  left: -338px;
+  width: 1134px;
+  max-width: none;
+  height: 903px;
+  object-fit: cover;
+  transform-origin: 46% 60%;
+  animation: vpPhoto 2600ms cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+}
+
+@keyframes vpPhoto {
+  from {
+    transform: scale(1.16);
+  }
+}
+
+.vpShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#000, transparent);
+}
+
+.jyScreen .vpTitle {
+  position: absolute;
+  top: 128px;
+  left: 20px;
+  font: 400 28px/36.4px "Itau Display", "Itau Text", system-ui, sans-serif;
+  white-space: nowrap;
+  animation: jyUp 800ms var(--j-ease) 420ms backwards;
+}
+
+.vpTitle span {
+  display: block;
+  margin-top: 3px;
+  color: #ddbf93;
+  animation: jyUp 800ms var(--j-ease) 620ms backwards;
+}
+
+.vpBoarding {
+  position: absolute;
+  top: 702px;
+  left: 20px;
+  font: 400 14px/18px "Itau Display", "Itau Text", system-ui, sans-serif;
+  animation: jyUp 700ms var(--j-ease) 820ms backwards;
+}
+
+.vpClock {
+  display: flex;
+  font-variant-numeric: tabular-nums;
+}
+
+.vpClock > span {
+  display: flex;
+}
+
+.vpClock :is(i, b, em) {
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.vpClock i {
+  width: 0.62em;
+  text-align: center;
+}
+
+.vpClock b {
+  width: 0.54em;
+  overflow: hidden;
+  text-align: center;
+}
+
+.vpClock em {
+  display: block;
+  animation: vpTick 320ms var(--j-ease);
+}
+
+@keyframes vpTick {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+
+.vpBoarding .vpClock {
+  margin-top: 1px;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.jyScreen .vpHero > .vpRoute {
+  top: 707px;
+  left: 195px;
+  animation: jyUp 700ms var(--j-ease) 940ms backwards;
+}
+
+.vpBody {
+  padding: 46px 0 64px;
+  background: #fff;
+  color: #000;
+}
+
+.jyScreen .vpBody .cgTitle {
+  margin-bottom: 24px;
+  color: #000;
+}
+
+.jyScreen .vpPerk {
+  height: 209.4px;
+  margin-bottom: 16.75px;
+  padding: 25px;
+  font-size: 16.75px;
+  line-height: 25.1px;
+  white-space: nowrap;
+}
+
+.jyScreen .vpStore {
+  display: block;
+  width: 335px;
+  height: 321px;
+  margin: 21px 20px 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.vpStore img {
+  position: absolute;
+  top: -4px;
+  left: 38px;
+  width: 461.4px;
+  max-width: none;
+  height: 257.8px;
+  object-fit: cover;
+  transform-origin: 48% 50%;
+  transition: transform 1600ms var(--j-ease) 120ms, opacity 900ms 120ms;
+}
+
+.jyRise:not(.isSeen) .vpStore img {
+  opacity: 0;
+  transform: translateX(40px) rotate(8deg);
+}
+
+.vpStore small,
+.vpStore span {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.vpStore span {
+  inset: auto auto 28px 24px;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.vpStore em {
+  display: block;
+  color: #ffe6d5;
+  font-style: normal;
+}
+
+.vpTopTime {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+  color: #0d1733;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.vpTopTime .vpClock {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tvPage *,
+  .tvPage *::before,
+  .dy *,
+  .dy *::before,
+  .dy *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .enSky {
+    display: block;
+  }
+
+  .cgGlint {
+    display: none;
+  }
+}

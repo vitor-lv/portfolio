@@ -1,0 +1,496 @@
+/* Vídeo + página da viagem — medidas do Figma (375 de largura) */
+
+/* Fica atrás da camada azul (.orlandoStage), que se dissolve por cima dele */
+.orlandoExp {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: #0d1733;
+  color: #000;
+  visibility: hidden;
+}
+
+.orlandoExp.isOpen,
+.orlandoExp.isLeaving {
+  visibility: visible;
+}
+
+.orlandoExpScroll {
+  position: absolute;
+  inset: 0;
+  /* Prende os z-index da página aqui dentro, para nada passar por cima da barra fixa */
+  isolation: isolate;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.orlandoExpScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Vídeo ---------- */
+.orlandoHero {
+  position: relative;
+  height: 812px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: #0d1733;
+  color: #fff;
+}
+
+.orlandoHeroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  scale: 1.08;
+  transition:
+    opacity var(--o-cover-ms) ease-in-out,
+    scale var(--o-cover-ms) ease-in-out;
+}
+
+/* Mais claro enquanto há azul por cima; chega aos 40% do Figma junto com o fim do fade */
+.orlandoExp.isOpen .orlandoHeroVideo {
+  opacity: 0.4;
+  scale: 1;
+  transition:
+    opacity 1300ms 1000ms ease-in-out,
+    scale 3000ms cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+.orlandoHeroShade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 289px;
+  background: linear-gradient(#000, transparent);
+}
+
+.orlandoHeroShade,
+.orlandoHeroStatus,
+.orlandoHeroHeader,
+.orlandoHeroTitle,
+.orlandoHeroCta {
+  opacity: 0;
+  transition: opacity 180ms;
+}
+
+.orlandoHeroTitle,
+.orlandoHeroCta {
+  translate: 0 20px;
+}
+
+.isOpen .orlandoHeroShade,
+.isOpen .orlandoHeroStatus,
+.isOpen .orlandoHeroHeader,
+.isOpen .orlandoHeroTitle,
+.isOpen .orlandoHeroCta {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 700ms 1700ms ease-out,
+    translate 900ms 1700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.isOpen .orlandoHeroTitle {
+  transition-delay: 1850ms;
+}
+
+.isOpen .orlandoHeroCta {
+  transition-delay: 2020ms;
+}
+
+.orlandoHeroStatus {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 315px;
+  height: 30px;
+  font-family: "Product Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 30px;
+}
+
+.orlandoHeroStatus span {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  display: flex;
+  gap: 2px;
+}
+
+.orlandoHeroStatus img,
+.orlandoHeroHeader img {
+  display: block;
+}
+
+.orlandoHeroHeader {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 375px;
+  height: 64px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.orlandoHeroHeader button {
+  margin: -10px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.orlandoHeroTitle {
+  position: absolute;
+  top: 114px;
+  left: 20px;
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.orlandoHeroTitle span {
+  display: block;
+  color: #ddbf93;
+}
+
+.orlandoHeroCta {
+  position: absolute;
+  top: 734px;
+  left: 20px;
+  width: 160px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  background: #fff;
+  color: #020204;
+  font-family: "Itau Text", ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.orlandoExp button:focus-visible {
+  outline: 2px solid #ddbf93;
+  outline-offset: 2px;
+}
+
+/* ---------- Página ---------- */
+.orlandoPage {
+  position: relative;
+  box-sizing: border-box;
+  height: 2653px;
+  padding-top: 70px;
+  scroll-snap-align: start;
+  background: #fff;
+  font-family: "Itau Text", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.orlandoPage h4,
+.orlandoIntro {
+  margin: 0;
+  font-family: "Itau Display", ui-sans-serif, system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.orlandoPage p {
+  margin: 0;
+}
+
+.orlandoPage .orlandoIntro {
+  height: 84px;
+  margin: 0 20px 93px;
+  color: #717686;
+  white-space: nowrap;
+}
+
+.orlandoIntro span {
+  display: block;
+  color: #000;
+}
+
+.orlandoIntro b {
+  font-weight: 700;
+}
+
+.orlandoBenefits {
+  width: 320px;
+  margin: 0 20px 80px;
+}
+
+.orlandoBenefits h4 {
+  margin-bottom: 24px;
+}
+
+.orlandoBenefit + .orlandoBenefit {
+  margin-top: 24px;
+  padding-top: 20.5px;
+  border-top: 0.5px solid #dde1e5;
+}
+
+/* No Figma o segundo item tem um respiro maior depois da linha */
+.orlandoBenefits .orlandoBenefit:nth-of-type(2) {
+  padding-top: 45.5px;
+}
+
+.orlandoBenefitIcon {
+  display: flex;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 20px;
+}
+
+.orlandoBenefitIcon img {
+  flex: none;
+}
+
+.orlandoBenefit strong {
+  display: block;
+  font-weight: 400;
+}
+
+.orlandoBenefit p {
+  color: #717686;
+}
+
+.orlandoGallery {
+  position: relative;
+  height: 500px;
+  margin-bottom: 80px;
+  background: #0d1733;
+  color: #fff;
+}
+
+.orlandoGallery header {
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.orlandoCounter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orlandoCounter i {
+  width: 40px;
+  height: 2px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #fff 14px, rgba(255, 255, 255, 0.2) 14px);
+}
+
+.orlandoGallery > img {
+  position: absolute;
+  top: 108px;
+  left: 20px;
+  width: 320px;
+  height: 262px;
+  object-fit: cover;
+}
+
+.orlandoGalleryText {
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.orlandoGalleryText span {
+  flex: 1;
+}
+
+.orlandoGalleryText p {
+  width: 172px;
+}
+
+.orlandoFaq,
+.orlandoHelp,
+.orlandoMore {
+  width: 320px;
+  margin: 0 auto 80px;
+}
+
+.orlandoFaq h4,
+.orlandoHelp h4,
+.orlandoMore h4 {
+  margin-bottom: 24px;
+}
+
+.orlandoFaq ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orlandoFaq li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  box-sizing: border-box;
+  border-top: 0.5px solid #d5dadf;
+}
+
+.orlandoHelpCard {
+  position: relative;
+  height: 200px;
+  box-sizing: border-box;
+  border: 0.5px solid #dde1e5;
+  border-radius: 12px;
+  background: #0d1733;
+  color: #fff;
+}
+
+.orlandoHelpCard img {
+  position: absolute;
+  top: 22.4px;
+  left: 22.4px;
+  rotate: -90deg;
+}
+
+.orlandoHelpCard strong {
+  position: absolute;
+  top: 138.5px;
+  left: 23.5px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.orlandoMoreCard {
+  position: relative;
+  height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #444;
+  color: #fff;
+}
+
+.orlandoMoreCard img {
+  position: absolute;
+  top: 0;
+  left: -52px;
+  width: 427px;
+  max-width: none;
+  height: 320px;
+  object-fit: cover;
+}
+
+.orlandoMoreCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.orlandoMoreCard span,
+.orlandoMoreCard p {
+  position: absolute;
+  z-index: 1;
+  left: 24px;
+  right: 24px;
+}
+
+.orlandoMoreCard span {
+  top: 24px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.orlandoMoreCard p {
+  bottom: 28px;
+}
+
+.orlandoDots {
+  display: block;
+  margin: 24px auto 0;
+}
+
+/* ---------- Barra fixa: sobe quando a página assume a tela ---------- */
+.orlandoBar {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d1733;
+  color: #fff;
+  font-family: "Itau Text", ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 71px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  translate: 0 100%;
+  visibility: hidden;
+  transition:
+    translate 420ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0ms 420ms;
+}
+
+.orlandoBar.isVisible {
+  translate: 0 0;
+  visibility: visible;
+  transition: translate 560ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.orlandoBar span {
+  position: absolute;
+  left: 20px;
+}
+
+.orlandoBar img {
+  position: absolute;
+  top: 26.4px;
+  right: 21.76px;
+  scale: -1 1;
+}
+
+.orlandoBar i {
+  position: absolute;
+  bottom: 8px;
+  left: calc(50% + 0.5px);
+  width: 134px;
+  height: 5px;
+  border-radius: 100px;
+  background: #fff;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orlandoExp.orlandoExp,
+  .orlandoExp.orlandoExp * {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -1,0 +1,46 @@
+<svg width="272" height="64" viewBox="0 0 272 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 6577">
+<g id="Vitrine / Categoria / 10">
+<g id="Vitrine Categoria Seguros">
+<g id="Content">
+<g id="Section">
+<g id="List">
+<g id="Product Illustration">
+<g>
+<g id=".Illustration Text / Base">
+<g id="Top content">
+<g id="Card protection insurance">
+<g id="Lines">
+<mask id="stroke0_cg-hospedagem" fill="white">
+<path d="M32 0L59.7128 16V48L32 64L4.28719 48V16L32 0Z"/>
+</mask>
+<path id="Polygon 3" d="M32 0L59.7128 16V48L32 64L4.28719 48V16L32 0Z" stroke-width="3" stroke="url(#paint0_linear_cg-hospedagem)" mask="url(#stroke0_cg-hospedagem)"/>
+<path id="Polygon 8" d="M59.4929 32.745L31.9443 48.6904L4.39575 32.745" stroke-width="1.5" stroke="url(#paint1_linear_cg-hospedagem)"/>
+<path id="Polygon 11" d="M59.4929 16.0878L31.9443 32.0332L4.39575 16.0878" stroke-width="1.5" stroke="url(#paint2_linear_cg-hospedagem)"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_cg-hospedagem" x1="32" y1="3.70261e-07" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2CF8C"/>
+<stop offset="1" stop-color="#9C6D2D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_cg-hospedagem" x1="31.9443" y1="32.745" x2="31.9443" y2="48.6904" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2CF8C"/>
+<stop offset="1" stop-color="#9C6D2D"/>
+</linearGradient>
+<linearGradient id="paint2_linear_cg-hospedagem" x1="31.9443" y1="16.0878" x2="31.9443" y2="32.0332" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2CF8C"/>
+<stop offset="1" stop-color="#9C6D2D"/>
+</linearGradient>
+</defs>
+</svg>
