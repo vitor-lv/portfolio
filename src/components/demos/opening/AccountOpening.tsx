@@ -62,6 +62,14 @@ import "./AccountOpening.css";
  */
 
 const PHONE_HEIGHT = 708;
+const SCREEN_HEIGHT = 696;
+// Scroll da landing (px) em que cada parte da oferta entra. A oferta fica presa no topo de 423 a 843.
+const REVEAL = {
+  fade: [60, 200],
+  machine: [100, 640],
+  perk1: [580, 680],
+  perk2: [650, 750],
+} as const;
 const VIDEO = "/cases/demos/ronaldo.mp4";
 const POSTER = "/cases/demos/ronaldo-poster.jpg";
 
@@ -251,6 +259,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
   const timers = useRef<number[]>([]);
   const phone = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const reveal = useRef<HTMLDivElement>(null);
   const carousel = useRef<HTMLDivElement>(null);
   const planScroll = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -275,6 +284,37 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
     );
     ob.observe(el);
     return () => ob.disconnect();
+  }, []);
+
+  // Entrada da maquininha guiada pelo scroll: a posição da página é a linha do tempo.
+  // Um pequeno atraso suaviza os degraus da roda do mouse.
+  useEffect(() => {
+    const el = scroller.current;
+    const box = reveal.current;
+    if (!el || !box) return;
+    let frame = 0;
+    let shown = -1;
+    const target = () => (el.scrollTop / (el.clientHeight || 1)) * SCREEN_HEIGHT; // em px do desenho, seja qual for o zoom
+    const tick = () => {
+      const goal = target();
+      shown = shown < 0 || Math.abs(goal - shown) < 0.4 ? goal : shown + (goal - shown) * 0.2;
+      const part = ([from, to]: readonly [number, number]) => Math.max(0, Math.min(1, (shown - from) / (to - from)));
+      const m = part(REVEAL.machine);
+      box.style.setProperty("--in", String(m * m * (3 - 2 * m)));
+      box.style.setProperty("--fade", String(part(REVEAL.fade)));
+      box.style.setProperty("--perk1", String(part(REVEAL.perk1)));
+      box.style.setProperty("--perk2", String(part(REVEAL.perk2)));
+      frame = shown === goal ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    tick();
+    el.addEventListener("scroll", wake, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", wake);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   // O vídeo só roda com a página da conta PJ na tela
@@ -304,7 +344,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
     const bottom = el.scrollHeight - el.clientHeight;
     const far = bottom - el.scrollTop > 4;
     if (far) el.scrollTo({ top: bottom, behavior: "smooth" });
-    later(() => setScreen("cnpj"), far ? 560 : 160);
+    later(() => setScreen("cnpj"), far ? 760 : 160);
   };
 
   const go = (s: Screen, ms = 160) => later(() => setScreen(s), ms);
@@ -398,36 +438,38 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
               </div>
               <StatusBar tone="light" />
 
-              <div className="aoOffer">
-                <h3 className="aoOfferTitle">
-                  Crédito do Itaú para o seu
-                  <br />
-                  negócio crescer
-                </h3>
-                <div className="aoMachine">
-                  <img className="aoMachineImg" src={machine} alt="" />
-                  <img className="aoMachineMask" src={arrowCurve} alt="" />
+              <div className="aoReveal" ref={reveal}>
+                <div className="aoOffer">
+                  <h3 className="aoOfferTitle">
+                    Crédito do Itaú para o seu
+                    <br />
+                    negócio crescer
+                  </h3>
+                  <div className="aoMachine">
+                    <img className="aoMachineImg" src={machine} alt="" />
+                    <img className="aoMachineMask" src={arrowCurve} alt="" />
+                  </div>
+                  <ul className="aoPerks">
+                    <li>
+                      <span className="aoPerkIcon aoPerkIcon--credit">
+                        <img src={credit} alt="" />
+                      </span>
+                      <span>
+                        <strong>Crédito certo para seu crescimento</strong>
+                        Limite de R$ 10.000 no Pronampe, com taxa de 0,49% ao mês + Selic.
+                      </span>
+                    </li>
+                    <li>
+                      <span className="aoPerkIcon aoPerkIcon--earth">
+                        <img src={earth} alt="" />
+                      </span>
+                      <span>
+                        <strong>Facilidades para o seu dia a dia</strong>
+                        Pix, cartões, maquininhas, gerente dedicado e muito mais.
+                      </span>
+                    </li>
+                  </ul>
                 </div>
-                <ul className="aoPerks">
-                  <li>
-                    <span className="aoPerkIcon aoPerkIcon--credit">
-                      <img src={credit} alt="" />
-                    </span>
-                    <span>
-                      <strong>Crédito certo para seu crescimento</strong>
-                      Limite de R$ 10.000 no Pronampe, com taxa de 0,49% ao mês + Selic.
-                    </span>
-                  </li>
-                  <li>
-                    <span className="aoPerkIcon aoPerkIcon--earth">
-                      <img src={earth} alt="" />
-                    </span>
-                    <span>
-                      <strong>Facilidades para o seu dia a dia</strong>
-                      Pix, cartões, maquininhas, gerente dedicado e muito mais.
-                    </span>
-                  </li>
-                </ul>
               </div>
 
               <img className="aoRule aoRule--first" src={dividerLine} alt="" />
