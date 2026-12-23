@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { FRAME_HEIGHT, PhoneFrame, StatusBar } from "../PhoneFrame";
 import { usePhoneScale } from "../usePhoneScale";
-import time from "./assets/time.svg";
-import wifi from "./assets/wifi.svg";
-import cell from "./assets/cell.svg";
-import battery from "./assets/battery.svg";
 import divider from "./assets/divider.svg";
 import iconFraud from "./assets/icon-fraud.svg";
 import iconFraud2 from "./assets/icon-fraud-2.svg";
@@ -122,22 +119,7 @@ const DONE_LABELS: Record<Key, string> = {
   notifications: "Notificações do app",
 };
 
-const PHONE_HEIGHT = 720;
 const LEAVE_MS = 300;
-
-/** Status bar do Figma */
-function StatusBar() {
-  return (
-    <div className="skStatus" aria-hidden>
-      <img src={time} alt="" width={23.987} height={7.124} />
-      <span>
-        <img src={wifi} alt="" width={11.379} height={11.379} />
-        <img src={cell} alt="" width={11.379} height={11.379} />
-        <img src={battery} alt="" width={11.379} height={11.379} />
-      </span>
-    </div>
-  );
-}
 
 /** Botão com afundada no toque e onda saindo do ponto tocado */
 function TapButton({
@@ -213,7 +195,7 @@ export default function SecurityKit({
   const [enabled, setEnabled] = useState<Key[]>([]);
   const [run, setRun] = useState(0); // recomeça as animações de entrada
   const timers = useRef<number[]>([]);
-  const scale = usePhoneScale(PHONE_HEIGHT);
+  const scale = usePhoneScale(FRAME_HEIGHT);
 
   // A tela só monta (e faz a entrada) quando o celular aparece no scroll
   const phone = useRef<HTMLDivElement>(null);
@@ -315,8 +297,6 @@ export default function SecurityKit({
 
   const screen = (
         <div className={`skScreen${done ? " isDone" : ""}`}>
-          <StatusBar />
-
           {!seen ? null : !done ? (
             <>
               <div className="skProgress">
@@ -494,9 +474,10 @@ export default function SecurityKit({
 
   return (
     <figure className="skDemo">
-      <div className="skPhone" ref={phone} style={{ zoom: scale }}>
+      <PhoneFrame scale={scale} phone={phone}>
         {screen}
-      </div>
+        <StatusBar />
+      </PhoneFrame>
       <figcaption className="skCaption">{caption}</figcaption>
     </figure>
   );

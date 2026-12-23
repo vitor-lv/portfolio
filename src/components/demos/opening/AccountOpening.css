@@ -13,24 +13,13 @@
   margin: 0;
 }
 
-.aoPhone {
-  width: 332px;
-  height: 708px;
-  box-sizing: border-box;
-  border: 6px solid #313131;
-  border-radius: 26.5px;
-  background: #313131;
-  overflow: hidden;
-}
-
 .aoScreen {
   position: relative;
   width: 320px;
-  height: 696px;
+  height: 710px;
   overflow: hidden;
   overflow: clip; /* nem o foco nem scrollIntoView conseguem rolar a tela de lado */
-  border-radius: 20.5px;
-  background: #313131;
+  background: #fff;
   color: var(--o-ink);
   font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
   text-align: left;
@@ -117,74 +106,6 @@
 .aoScreen.isFading .aoPage,
 .aoScreen.isFading .aoPage::after {
   transition: none;
-}
-
-/* Status bar */
-.aoStatus {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  width: 320px;
-  height: 32.81px;
-  pointer-events: none;
-}
-
-.aoStatusTime {
-  position: absolute;
-  top: 11.13px;
-  left: 40.88px;
-  transform: translateX(-50%);
-  font-family: Roboto, ui-sans-serif, system-ui, -apple-system, sans-serif;
-  font-size: 12.74px;
-  font-weight: 900;
-  line-height: normal;
-  white-space: nowrap;
-}
-
-.aoStatusBars {
-  position: absolute;
-  top: 15.12px;
-  left: 240.42px;
-  display: flex;
-  align-items: flex-end;
-  gap: 1.19px;
-  height: 7.96px;
-}
-
-.aoStatusBars i {
-  width: 2.39px;
-  border-radius: 0.8px;
-  background: currentColor;
-}
-
-.aoStatusBars i:nth-child(1) { height: 3.58px; }
-.aoStatusBars i:nth-child(2) { height: 4.78px; }
-.aoStatusBars i:nth-child(3) { height: 6.37px; }
-.aoStatusBars i:nth-child(4) { height: 7.96px; }
-
-.aoStatusWifi {
-  position: absolute;
-  top: 14.33px;
-  left: 257.94px;
-  width: 13.53px;
-  height: 9.54px;
-}
-
-.aoStatusBattery {
-  position: absolute;
-  top: 14.33px;
-  left: 275.44px;
-  width: 21.09px;
-  height: 9.16px;
-}
-
-.aoStatus--light {
-  color: #fff;
-}
-
-.aoStatus--dark {
-  color: #000;
 }
 
 /* Botões: afundada no toque e onda saindo do ponto tocado */
@@ -427,6 +348,27 @@
 
 /* A oferta prende no topo enquanto o scroll traz a maquininha e, depois, os benefícios.
    --in, --fade, --perk1 e --perk2 vão de 0 a 1 com o scroll (REVEAL, no .tsx). */
+/* Faixa atrás da barra de status quando o vídeo já passou */
+.aoLandingBar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 43px;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.aoLandingBar.isOn {
+  opacity: 1;
+}
+
+/* O topo é escuro (vídeo), mas embaixo a página é branca */
+.aoLanding .jyHomeBar {
+  background: #000;
+}
+
 .aoReveal {
   padding-top: 32.62px;
 }
@@ -439,7 +381,7 @@
 
 .aoOffer {
   position: sticky;
-  top: 32.62px;
+  top: 54px; /* abaixo da barra de status */
   display: flex;
   flex-direction: column;
   gap: 19.9px;
@@ -996,7 +938,7 @@
 /* 6 · Conta aberta */
 .aoCelebrate {
   position: absolute;
-  top: 47.09px;
+  top: 55px;
   left: calc(50% - 0.05px);
   width: 103.65px;
   height: 110.65px;
@@ -1067,7 +1009,7 @@
 
 .aoDoneBody {
   position: absolute;
-  top: 157.59px;
+  top: 165.5px;
   left: 50%;
   display: flex;
   flex-direction: column;
@@ -1341,7 +1283,7 @@
 
 .aoPage.aoDone.isBefore {
   transform: scale(0.93);
-  border-radius: 20.5px;
+  border-radius: 43px;
   transition:
     transform 600ms cubic-bezier(0.32, 0.72, 0, 1),
     border-radius 600ms ease;
@@ -1369,34 +1311,6 @@
   background: #feffff;
 }
 
-.aoStoreStatus {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 318.85px;
-  height: 24.34px;
-  padding: 6.49px 16.23px;
-  box-sizing: border-box;
-}
-
-.aoStoreTime {
-  width: 23.95px;
-  height: 7.11px;
-}
-
-.aoStoreIcons {
-  display: flex;
-  gap: 1.63px;
-}
-
-.aoStoreIcons img {
-  width: 11.36px;
-  height: 11.36px;
-}
-
 .aoStoreOpen,
 .aoStoreBack {
   position: absolute;
@@ -1407,17 +1321,17 @@
 }
 
 .aoStoreOpen {
-  top: 167.08px;
-  left: 123.87px;
-  width: 56.33px;
-  height: 22.97px;
+  top: 170.44px;
+  left: 123.14px;
+  width: 57.46px;
+  height: 23.43px;
   border-radius: 999px;
   color: #fff !important;
 }
 
 .aoStoreBack {
-  top: 51.13px;
-  left: 17.23px;
+  top: 52.16px;
+  left: 14.36px;
   width: 33.91px;
   height: 33.91px;
   border-radius: 50%;
@@ -1439,7 +1353,7 @@
   }
 }
 
-/* 8 · O app abre crescendo a partir do ícone na loja (70px em 28,111), como no iPhone */
+/* 8 · O app abre crescendo a partir do ícone na loja (71px em 25,113), como no iPhone */
 .aoPage.aoStore.isBefore {
   transform: none;
   isolation: isolate; /* a sombra da loja fica nela, sem cobrir o app que abre */
@@ -1447,7 +1361,7 @@
 
 .aoPage.aoApp {
   transform-origin: 0 0;
-  clip-path: inset(0 0 0 0 round 20.5px);
+  clip-path: inset(0 0 0 0 round 43px);
   background: #000;
   transition:
     transform 620ms cubic-bezier(0.32, 0.72, 0, 1),
@@ -1456,8 +1370,8 @@
 }
 
 .aoPage.aoApp.isAfter {
-  transform: translate(28px, 111px) scale(0.219);
-  clip-path: inset(0 0 376px 0 round 72px);
+  transform: translate(25.3px, 113.2px) scale(0.223);
+  clip-path: inset(0 0 390px 0 round 72px);
   opacity: 0;
 }
 
@@ -1505,8 +1419,8 @@
   display: flex;
   flex-direction: column;
   width: 360px;
-  height: 783px; /* 696 / (320/360) */
-  padding-top: 37px; /* status bar do iPhone */
+  height: 798.75px; /* 710 / (320/360) */
+  padding-top: 44px; /* status bar do iPhone */
   box-sizing: border-box;
   zoom: 0.888889;
   background: #fff;

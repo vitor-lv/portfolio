@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FRAME_HEIGHT, PhoneFrame, StatusBar } from "../PhoneFrame";
 import { usePhoneScale } from "../usePhoneScale";
 import checkboxOff from "./assets/checkbox-off.svg";
 import checkboxOn from "./assets/checkbox-on.svg";
@@ -122,7 +123,6 @@ const FUNDS: Fund[] = [
 
 const MAX = 2;
 
-const PHONE_HEIGHT = 740;
 // Folga para o celular e a legenda caberem inteiros na janela, com respiro em cima e embaixo
 const PHONE_MARGIN = 120;
 
@@ -158,7 +158,7 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
   const [comparing, setComparing] = useState(false);
   const [run, setRun] = useState(0);
   const full = selected.length === MAX;
-  const scale = usePhoneScale(PHONE_HEIGHT, PHONE_MARGIN);
+  const scale = usePhoneScale(FRAME_HEIGHT, PHONE_MARGIN);
 
   // Ao aparecer no scroll: a tela entra e um dedo "fantasma" marca um fundo,
   // para mostrar que o protótipo responde ao toque. Qualquer toque da pessoa interrompe.
@@ -232,8 +232,8 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
   return (
     <figure className="cmpDemo">
       <GlassFilter />
-      <div className="cmpPhone" ref={phone} style={{ zoom: scale }} onPointerDownCapture={stopDemo}>
-        <div className={`cmpScreen${seen ? " isIn" : ""}${comparing ? " isComparing" : ""}`}>
+      <PhoneFrame scale={scale} phone={phone}>
+        <div className={`cmpScreen${seen ? " isIn" : ""}${comparing ? " isComparing" : ""}`} onPointerDownCapture={stopDemo}>
           <div className="cmpScroll" aria-hidden={comparing}>
             <div className="cmpSearch" aria-hidden>
               <img src={search} alt="" width={24} height={24} />
@@ -336,7 +336,8 @@ export default function CompareScreen({ caption = "Tap two funds to compare them
             )}
           </div>
         </div>
-      </div>
+        <StatusBar />
+      </PhoneFrame>
       <figcaption className="cmpCaption">{caption}</figcaption>
     </figure>
   );

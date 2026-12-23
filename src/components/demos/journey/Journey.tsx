@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import SecurityKit from "../security/SecurityKit";
 import { Login, Password, Start, Welcome } from "./Access";
 import { Home, Products } from "./Home";
@@ -29,8 +29,16 @@ const SCREENS: { id: ScreenId; name: string; tip: string }[] = [
   { id: "success", name: "Missão realizada", tip: "Toque na moeda para comemorar de novo." },
 ];
 
-/** `bare`: só a tela, dentro do celular de outro protótipo; `onNotClient`: o que faz o "Não sou cliente" */
-export default function Journey({ bare, onNotClient }: { bare?: boolean; onNotClient?: () => void }) {
+type Props = {
+  /** Só a tela, dentro do celular de outro protótipo */
+  bare?: boolean;
+  /** O que faz o "Não sou cliente" */
+  onNotClient?: () => void;
+  /** Avisa a tela aberta (já no começo da troca) */
+  onScreen?: (id: ScreenId) => void;
+};
+
+export default function Journey({ bare, onNotClient, onScreen }: Props) {
   const screen = useRef<HTMLDivElement>(null);
   const { layers, nav, jump } = useScreens<ScreenId>("welcome", PATH, screen);
   const [done, setDone] = useState(0); // missões concluídas
@@ -38,6 +46,9 @@ export default function Journey({ bare, onNotClient }: { bare?: boolean; onNotCl
   const onReward = useCallback(() => setRewarded(true), []);
   const later = useLater();
   const top = layers[layers.length - 1];
+  const current = layers.filter((l) => l.state !== "leave").at(-1)?.id ?? top.id;
+
+  useEffect(() => onScreen?.(current), [current, onScreen]);
 
   const finishPix = () => {
     nav.back();

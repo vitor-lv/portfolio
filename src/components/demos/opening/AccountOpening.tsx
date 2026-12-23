@@ -1,14 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import type { ScreenId } from "../journey/nav";
+import { FRAME_HEIGHT, PhoneFrame, StatusBar } from "../PhoneFrame";
 import { usePhoneScale } from "../usePhoneScale";
 import store from "./assets/store.jpg";
-import storeTime from "./assets/store-time.svg";
-import storeWifi from "./assets/store-wifi.svg";
-import storeCell from "./assets/store-cell.svg";
-import storeBattery from "./assets/store-battery.svg";
-import wifiWhite from "./assets/wifi-white.svg";
-import batteryWhite from "./assets/battery-white.svg";
-import wifiDark from "./assets/wifi-dark.svg";
-import batteryDark from "./assets/battery-dark.svg";
 import play from "./assets/play.svg";
 import machine from "./assets/machine.png";
 import arrowCurve from "./assets/arrow-curve.svg";
@@ -65,8 +59,8 @@ const Journey = lazy(loadJourney);
  * ficam desenhadas nessa medida dentro de .aoNative, que tem zoom 320/360.
  */
 
-const PHONE_HEIGHT = 708;
-const SCREEN_HEIGHT = 696;
+const SCREEN_HEIGHT = 710;
+const HERO_END = 402; // scroll (px) em que o vídeo passa da barra de status
 // Scroll da landing (px) em que cada parte da oferta entra. A oferta fica presa no topo de 423 a 843.
 const REVEAL = {
   fade: [60, 200],
@@ -76,6 +70,10 @@ const REVEAL = {
 } as const;
 const VIDEO = "/cases/demos/ronaldo.mp4";
 const POSTER = "/cases/demos/ronaldo-poster.jpg";
+
+export type Moment = "opening" | "onboarding" | "missions";
+/** Telas do app antes da home */
+const FIRST_ACCESS: ScreenId[] = ["welcome", "cpf", "password", "start", "security", "products"];
 
 type Screen = "landing" | "cnpj" | "plan" | "data" | "done" | "store" | "app";
 const ORDER: Screen[] = ["landing", "cnpj", "data", "plan", "done", "store", "app"];
@@ -144,22 +142,6 @@ const PERSON = [
   { label: "Celular", value: "(11) 98765-6012" },
   { label: "Endereço pessoal", value: <>Rua Diana Costa Santos, 133<br />Perdizes, São Paulo - SP - 05542019</> },
 ];
-
-function StatusBar({ tone }: { tone: "light" | "dark" }) {
-  return (
-    <div className={`aoStatus aoStatus--${tone}`} aria-hidden>
-      <span className="aoStatusTime">14:36</span>
-      <span className="aoStatusBars">
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
-      <img className="aoStatusWifi" src={tone === "light" ? wifiWhite : wifiDark} alt="" />
-      <img className="aoStatusBattery" src={tone === "light" ? batteryWhite : batteryDark} alt="" />
-    </div>
-  );
-}
 
 /** Botão com afundada no toque e onda saindo do ponto tocado */
 function TapButton({
@@ -245,8 +227,16 @@ function NavHeader({ onBack, title, helpButton, tight }: { onBack: () => void; t
   );
 }
 
-/** `scale` fixa o tamanho do celular (dentro de um slide, que já escala sozinho); `caption` vazio some com a legenda */
-export default function AccountOpening({ caption = "Tap through the journey", scale: fixedScale }: { caption?: string; scale?: number }) {
+type Props = {
+  /** Vazia some com a legenda */
+  caption?: string;
+  /** Fixa o tamanho do celular (dentro de um slide, que já escala sozinho) */
+  scale?: number;
+  /** Avisa em que momento da jornada a pessoa está */
+  onMoment?: (moment: Moment) => void;
+};
+
+export default function AccountOpening({ caption = "Tap through the journey", scale: fixedScale, onMoment }: Props) {
   const [screen, setScreen] = useState<Screen>("landing");
   const [sheet, setSheet] = useState<"closed" | "open" | "closing">("closed");
   const [usePersonal, setUsePersonal] = useState(true);
@@ -256,6 +246,8 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
   const [plan, setPlan] = useState(0);
   const [slide, setSlide] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [appScreen, setAppScreen] = useState<ScreenId>("welcome");
   const [fading, setFading] = useState(false);
   const [run, setRun] = useState(0); // recomeça as animações de entrada
   const [seen, setSeen] = useState(false); // já apareceu no scroll: roda as entradas
@@ -267,13 +259,17 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
   const carousel = useRef<HTMLDivElement>(null);
   const planScroll = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const autoScale = usePhoneScale(PHONE_HEIGHT);
+  const autoScale = usePhoneScale(FRAME_HEIGHT);
   const scale = fixedScale ?? autoScale;
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
   };
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // Momento da jornada: abertura, primeiro acesso (até os produtos) e, da home em diante, as missões
+  const moment: Moment = screen !== "app" ? "opening" : FIRST_ACCESS.includes(appScreen) ? "onboarding" : "missions";
+  useEffect(() => onMoment?.(moment), [moment, onMoment]);
 
   // O protótipo só começa (entradas e vídeo) quando o celular aparece no scroll
   useEffect(() => {
@@ -311,6 +307,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
       frame = shown === goal ? 0 : requestAnimationFrame(tick);
     };
     const wake = () => {
+      setPastHero(target() > HERO_END);
       if (!frame) frame = requestAnimationFrame(tick);
     };
     tick();
@@ -427,7 +424,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
 
   return (
     <figure className="aoDemo">
-      <div className="aoPhone" ref={phone} style={{ zoom: scale }}>
+      <PhoneFrame scale={scale} phone={phone}>
         <div className={`aoScreen${fading ? " isFading" : ""}`}>
           {/* 1 · Página da conta PJ, com o vídeo do Ronaldo no topo */}
           <section className={`aoPage aoLanding ${place("landing")}${seen ? " isLit" : ""}`} {...off("landing")}>
@@ -445,7 +442,6 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
                   Assista ao vídeo
                 </span>
               </div>
-              <StatusBar tone="light" />
 
               <div className="aoReveal" ref={reveal}>
                 <div className="aoOffer">
@@ -518,6 +514,9 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
               </div>
             </div>
 
+            <div className={`aoLandingBar${pastHero ? " isOn" : ""}`} aria-hidden />
+            <StatusBar tone={pastHero ? "dark" : "light"} />
+
             <div className="aoFixed">
               <PrimaryButton label="Abrir conta" icon={arrowButton} onClick={openAccount} disabled={!agree} />
             </div>
@@ -526,7 +525,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
 
           {/* 2 · Mais de um CNPJ no CPF: escolher a empresa */}
           <section className={`aoPage aoCnpj ${place("cnpj")}`} {...off("cnpj")}>
-            <StatusBar tone="dark" />
+            <StatusBar />
             <div className="aoNative">
               <NavHeader onBack={() => go("landing", 120)} helpButton title="Encontramos mais de um CNPJ atrelado ao seu CPF" />
               <div className="aoNativeBody">
@@ -566,7 +565,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
 
           {/* 3 · Confirmar dados pessoais */}
           <section className={`aoPage aoData ${place("data")}`} {...off("data")}>
-            <StatusBar tone="dark" />
+            <StatusBar />
             <div className="aoNative">
               <NavHeader onBack={() => go("cnpj", 120)} tight title="Confirme seus dados pessoais" />
               <div className="aoNativeBody aoNativeBody--card">
@@ -593,7 +592,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
 
           {/* 4 · Plano Adapt (e, por cima, o bottom sheet da senha) */}
           <section className={`aoPage aoPlan ${place("plan")}`} {...off("plan")}>
-            <StatusBar tone="dark" />
+            <StatusBar />
             <div className="aoNative">
               <div className="aoNativeScroll" ref={planScroll}>
                 <NavHeader
@@ -720,7 +719,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
 
           {/* 6 · Conta aberta na hora */}
           <section key={`done-${run}`} className={`aoPage aoDone ${place("done")}`} {...off("done")}>
-            <StatusBar tone="dark" />
+            <StatusBar />
             <div className="aoCelebrate" aria-hidden>
               <img className="aoPedra" src={pedra} alt="" />
               <span className="aoSpotWrap">
@@ -790,14 +789,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
           <section className={`aoPage aoStore ${place("store")}`} {...off("store")}>
             <img className="aoStoreShot" src={store} alt="" />
             <span className="aoStoreStatusCover" />
-            <div className="aoStoreStatus" aria-hidden>
-              <img className="aoStoreTime" src={storeTime} alt="" />
-              <span className="aoStoreIcons">
-                <img src={storeWifi} alt="" />
-                <img src={storeCell} alt="" />
-                <img src={storeBattery} alt="" />
-              </span>
-            </div>
+            <StatusBar />
             <TapButton className="aoStoreOpen" onClick={() => go("app", 140)} label="Abrir o app Itaú Empresas" />
             <TapButton className="aoStoreBack" onClick={restart} label="Voltar ao início" />
           </section>
@@ -806,12 +798,12 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
           <section className={`aoPage aoApp ${place("app")}`} {...off("app")}>
             {screen === "app" && (
               <Suspense fallback={null}>
-                <Journey bare onNotClient={restart} />
+                <Journey bare onNotClient={restart} onScreen={setAppScreen} />
               </Suspense>
             )}
           </section>
         </div>
-      </div>
+      </PhoneFrame>
       {caption && <figcaption className="aoCaption">{caption}</figcaption>}
     </figure>
   );

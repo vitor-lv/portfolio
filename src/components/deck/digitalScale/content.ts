@@ -9,6 +9,7 @@
 type Stat = { value: string; unit?: string; text: string };
 type LabeledStat = Stat & { label: string };
 type JourneyRow = { label: string; chips: string[] };
+type ProtoText = { title: string; text: string; chips: string[] };
 type TextBlock = { title: string; text: string[] };
 type Builder = {
   title: string;
@@ -63,7 +64,8 @@ export type DeckText = {
   };
   design: { title: string; items: string[] };
   screens: { label: string };
-  prototype: { title: string; text: string; chips: string[]; hint: string };
+  /** onboarding e missions: o que troca quando o protótipo chega nesses momentos */
+  prototype: ProtoText & { hint: string; onboarding?: ProtoText; missions?: ProtoText };
   research: {
     title: string;
     intro: string;

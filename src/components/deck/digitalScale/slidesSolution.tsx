@@ -1,8 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { DeckInteractive, type SlideProps } from "../Deck";
 import CountUp from "../CountUp";
-import AccountOpening from "../../demos/opening/AccountOpening";
+import AccountOpening, { type Moment } from "../../demos/opening/AccountOpening";
 import { at, countDelay, delay, IMG, rich, SectionTitle, Squircle, useText } from "./shared";
 
 /* Solução e fechamento: decisões de design, telas, protótipo, pesquisa, entrega, aprendizados e obrigado */
@@ -53,28 +53,33 @@ export function Screens() {
   );
 }
 
-/* ---- Protótipo navegável da nova abertura de conta ---- */
+/* ---- Protótipo navegável, da abertura de conta às missões. O texto acompanha a jornada ---- */
 export function Prototype() {
-  const t = useText().prototype;
+  const text = useText().prototype;
+  const [moment, setMoment] = useState<Moment>("opening");
+  const t = (moment !== "opening" && text[moment]) || text;
   return (
     <div className="dsSlide dsLight">
-      <SectionTitle>{t.title}</SectionTitle>
-      <p className="dsProtoText dk dkRise" style={at(98, 170, { w: 860, d: 150 })}>
-        {rich(t.text)}
-      </p>
-      <div className="dsProtoChips" style={at(98, 330, { w: 860 })}>
-        {t.chips.map((c, i) => (
-          <span key={c} className="dk dkPop" style={delay(400 + i * 90)}>
-            {c}
-          </span>
-        ))}
-      </div>
+      {/* A key remonta o texto a cada momento: a animação de entrada roda de novo */}
+      <Fragment key={moment}>
+        <SectionTitle>{t.title}</SectionTitle>
+        <p className="dsProtoText dk dkRise" style={at(98, 170, { w: 860, d: 150 })}>
+          {rich(t.text)}
+        </p>
+        <div className="dsProtoChips" style={at(98, 330, { w: 860 })}>
+          {t.chips.map((c, i) => (
+            <span key={c} className="dk dkPop" style={delay(400 + i * 90)}>
+              {c}
+            </span>
+          ))}
+        </div>
+      </Fragment>
       <p className="dsProtoHint dk dkFade" style={at(98, 430, { d: 1000 })}>
-        <i /> {t.hint}
+        <i /> {text.hint}
       </p>
 
       <DeckInteractive className="dsProtoPhone dk dkRise" style={at(1120, 90, { d: 300, dur: 1400 })}>
-        <AccountOpening caption="" scale={1.27} />
+        <AccountOpening caption="" scale={1.22} onMoment={setMoment} />
       </DeckInteractive>
     </div>
   );

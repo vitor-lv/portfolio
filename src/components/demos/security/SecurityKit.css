@@ -20,26 +20,11 @@
   display: block;
 }
 
-.skDemo--flow .skScreen {
-  border-radius: 0;
-}
-
-.skPhone {
-  width: 330px;
-  height: 720px;
-  box-sizing: border-box;
-  border: 5px solid #ececec;
-  border-radius: 24px;
-  background: #fff;
-  overflow: hidden;
-}
-
 .skScreen {
   position: relative;
   width: 320px;
   height: 710px;
   overflow: hidden;
-  border-radius: 14.2px;
   background: #fff;
   color: var(--k-ink);
   font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -56,25 +41,9 @@
   display: block;
 }
 
-/* Status bar */
-.skStatus {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 24px;
-  padding: 6.5px 16.3px;
-  box-sizing: border-box;
-}
-
-.skStatus span {
-  display: flex;
-  gap: 1.62px;
-}
-
 /* Progresso */
 .skProgress {
-  margin-top: 19.5px;
-  padding: 0 21.3px;
+  padding: 43.5px 21.3px 0; /* embaixo da barra de status */
 }
 
 .skBar {
@@ -761,7 +730,7 @@
 /* Notificação que chega do topo */
 .skBanner {
   position: absolute;
-  top: 8px;
+  top: 42px; /* abaixo da Dynamic Island */
   right: 8px;
   left: 8px;
   z-index: 6;

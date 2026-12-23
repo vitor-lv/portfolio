@@ -5,11 +5,8 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { FRAME_HEIGHT, PhoneFrame, StatusBar } from "../PhoneFrame";
 import { usePhoneScale } from "../usePhoneScale";
-import time from "./assets/time.svg";
-import wifi from "./assets/wifi.svg";
-import cell from "./assets/cell.svg";
-import battery from "./assets/battery.svg";
 import spot from "./assets/spot.svg?raw";
 import barTrack from "./assets/bar-track.svg";
 import barFill from "./assets/bar-fill.svg";
@@ -29,7 +26,6 @@ import "./MissionDone.css";
 
 const W = 543;
 const H = 1205;
-const PHONE_HEIGHT = 720;
 
 // Posições do Figma, na tela de 543
 const ART = { x: 115.05, y: 470.95 };
@@ -56,7 +52,7 @@ export default function MissionDone({
   const timers = useRef<number[]>([]);
   const frames = useRef<number[]>([]);
   const burst = useConfetti(canvas, W, H);
-  const scale = usePhoneScale(PHONE_HEIGHT);
+  const scale = usePhoneScale(FRAME_HEIGHT);
 
   // Canvas nítido: a tela tem zoom, então a resolução segue o tamanho real na janela
   useEffect(() => {
@@ -200,17 +196,8 @@ export default function MissionDone({
 
   return (
     <figure className="msDemo">
-      <div className="msPhone" ref={phone} style={{ zoom: scale }}>
+      <PhoneFrame scale={scale} phone={phone}>
         <div className="msScreen" style={{ zoom: 320 / W }}>
-          <div className="msStatus" aria-hidden>
-            <img src={time} alt="" width={44.517} height={13.222} />
-            <span>
-              <img src={wifi} alt="" width={21.117} height={21.117} />
-              <img src={cell} alt="" width={21.117} height={21.117} />
-              <img src={battery} alt="" width={21.117} height={21.117} />
-            </span>
-          </div>
-
           {/* Tudo o que anima fica aqui dentro: trocar a key recomeça a sequência */}
           {run > 0 && (
             <div className="msStage" key={run}>
@@ -318,7 +305,8 @@ export default function MissionDone({
             </button>
           </div>
         </div>
-      </div>
+        <StatusBar />
+      </PhoneFrame>
       <figcaption className="msCaption">
         {caption}
         <button

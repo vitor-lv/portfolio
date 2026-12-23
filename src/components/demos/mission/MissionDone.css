@@ -13,16 +13,6 @@
   margin: 0;
 }
 
-.msPhone {
-  width: 330px;
-  height: 720px;
-  box-sizing: border-box;
-  border: 5px solid #ececec;
-  border-radius: 24px;
-  background: #fff;
-  overflow: hidden;
-}
-
 .msScreen {
   position: relative;
   width: 543px;
@@ -57,25 +47,6 @@
 .msStage {
   position: absolute;
   inset: 0;
-}
-
-/* Status bar */
-.msStatus {
-  position: absolute;
-  top: 0.35px;
-  left: 30.15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 482.67px;
-  height: 45.25px;
-  padding: 12.07px 30.17px;
-  box-sizing: border-box;
-}
-
-.msStatus span {
-  display: flex;
-  gap: 3px;
 }
 
 /* Título: cada letra salta no lugar */

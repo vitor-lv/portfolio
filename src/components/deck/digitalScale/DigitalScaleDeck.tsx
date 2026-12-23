@@ -5,12 +5,12 @@ import { TextContext } from "./shared";
 import { AboutMe } from "./slidesAbout";
 import { Breaks, Cover, Investigation, Paradox, Result, Role } from "./slidesContext";
 import { BuilderDigital, BuilderHuman } from "./slidesBuilder";
-import { Delivery, DesignDefinitions, Learning, Prototype, Research, Screens, Thanks } from "./slidesSolution";
+import { DesignDefinitions, Learning, Prototype, Research, Screens, Thanks } from "./slidesSolution";
 import "./DigitalScaleDeck.css";
 
 /*
- * Apresentação do case Digital Scale (Figma Slides, boards de 1920×1080): os 15 slides ativos do Figma
- * mais o protótipo navegável, que só existe aqui.
+ * Apresentação do case Digital Scale (Figma Slides, boards de 1920×1080): os slides ativos do Figma
+ * mais o protótipo navegável, que só existe aqui. O "From design to delivery" (Delivery, em slidesSolution.tsx) está fora da ordem.
  * O texto não fica no código: chega pela API depois da senha (private/cases.json → "digital-scale").
  */
 
@@ -29,7 +29,6 @@ function makeSlides(t: DeckText): DeckSlide[] {
     { key: "screens", label: t.screens.label, Slide: Screens, light: true },
     { key: "prototype", label: t.prototype.title, Slide: Prototype, light: true },
     { key: "research", label: t.research.title, Slide: Research },
-    { key: "delivery", label: t.delivery.title, Slide: Delivery },
     { key: "result", label: t.result.title, Slide: Result },
     { key: "learning", label: t.learning.title, Slide: Learning },
     { key: "thanks", label: t.thanks, Slide: Thanks },

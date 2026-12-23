@@ -14,22 +14,16 @@
   margin: 0;
 }
 
-.cmpPhone {
-  width: 333px;
-  height: 740px;
-  box-sizing: border-box;
-  border: 5px solid #ececec;
-  border-radius: 24px;
-  background: #fff;
-  overflow: hidden;
-}
-
 /* A tela é desenhada na largura do Figma (450) e encolhe para caber no aparelho */
 .cmpScreen {
   position: relative;
+  box-sizing: border-box;
   width: 450px;
-  height: 1017px;
-  zoom: 0.7178;
+  height: 998.44px; /* 710 / zoom */
+  padding-top: 60px; /* barra de status: o conteúdo rola por baixo dela sem encostar */
+  zoom: 0.711111;
+  overflow: hidden;
+  background: #fff;
   color: var(--c-ink);
   font-family: "Itau Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
   text-align: left;
@@ -38,7 +32,7 @@
 .cmpScroll {
   height: 100%;
   overflow-y: auto;
-  padding: 40px 30px 200px;
+  padding: 12px 30px 200px;
   box-sizing: border-box;
   scrollbar-width: none;
 }
@@ -523,7 +517,7 @@
 
 .cmpTablePane {
   position: absolute;
-  inset: 0;
+  inset: 60px 0 0;
   overflow: hidden;
   background: #fff;
   translate: 100% 0;
@@ -554,7 +548,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 52px 30px 150px;
+  padding: 4px 30px 150px;
   scrollbar-width: none;
 }
 

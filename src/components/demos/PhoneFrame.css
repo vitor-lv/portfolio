@@ -1,0 +1,148 @@
+/* Aparelho comum a todos os protótipos. Tela de 320 × 710 */
+
+/* iPhone: aro de titânio, borda preta, botões laterais e Dynamic Island */
+.jyPhone {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 346px;
+  height: 736px;
+  padding: 13px;
+  border-radius: 56px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px #77777c, inset 0 0 0 3.5px #46464a, inset 0 0 0 4.5px #1b1b1d;
+}
+
+.jySide {
+  position: absolute;
+  left: -2.5px;
+  width: 3px;
+  border-radius: 2px 0 0 2px;
+  background: #5c5c61;
+}
+
+.jySide--action {
+  top: 118px;
+  height: 25px;
+}
+
+.jySide--up {
+  top: 168px;
+  height: 48px;
+}
+
+.jySide--down {
+  top: 229px;
+  height: 48px;
+}
+
+.jySide--power {
+  top: 190px;
+  right: -2.5px;
+  left: auto;
+  height: 78px;
+  border-radius: 0 2px 2px 0;
+}
+
+.jyIsland {
+  position: absolute;
+  top: 21px;
+  left: 50%;
+  width: 94px;
+  height: 27px;
+  margin-left: -47px;
+  border-radius: 14px;
+  background: #000;
+  pointer-events: none;
+}
+
+/* Lente da câmera */
+.jyIsland::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0b1020;
+  box-shadow: inset 0 0 0 1.5px #15192b;
+}
+
+/* Recorte da tela: vale para qualquer protótipo que entre no aparelho */
+.jyGlass {
+  position: relative;
+  width: 320px;
+  height: 710px;
+  overflow: hidden;
+  border-radius: 43px;
+  clip-path: inset(0 round 43px); /* só o overflow deixa escapar dos cantos o que está animando */
+  background: #000;
+}
+
+/* Barra de status e indicador de início */
+.jyStatus {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 320px;
+  height: 43px;
+  padding: 0 24px 0 36px;
+  color: #000;
+  font: 600 13.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  pointer-events: none;
+  transition: color 500ms;
+}
+
+.jyStatus--light {
+  color: #fff;
+}
+
+.jyStatus b {
+  font-weight: 600;
+}
+
+.jyStatus > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jyStatus svg {
+  fill: currentColor;
+}
+
+.jyStatus .isLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.jyStatus .isShell {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.4;
+}
+
+.jyHomeBar {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  z-index: 5;
+  width: 108px;
+  height: 4px;
+  margin-left: -54px;
+  border-radius: 2px;
+  background: #000;
+  pointer-events: none;
+  transition: background-color 500ms;
+}
+
+.jyHomeBar--light {
+  background: #fff;
+}

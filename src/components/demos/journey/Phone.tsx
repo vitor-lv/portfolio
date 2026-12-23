@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode, RefObject } from "react";
+import { FRAME_HEIGHT, PhoneFrame } from "../PhoneFrame";
 import { usePhoneScale } from "../usePhoneScale";
 import type { Layer } from "./nav";
 
@@ -17,25 +18,9 @@ type Props<Id extends string, Key extends string> = {
   bare?: boolean;
 };
 
-/** O aparelho em si: aro, botões laterais, tela e Dynamic Island */
-export function PhoneFrame({ scale, screen, children }: { scale: number; screen?: RefObject<HTMLDivElement>; children: ReactNode }) {
-  return (
-    <div className="jyPhone" style={{ zoom: scale }}>
-      <i className="jySide jySide--action" aria-hidden />
-      <i className="jySide jySide--up" aria-hidden />
-      <i className="jySide jySide--down" aria-hidden />
-      <i className="jySide jySide--power" aria-hidden />
-      <div className="jyScreen" ref={screen}>
-        {children}
-      </div>
-      <i className="jyIsland" aria-hidden />
-    </div>
-  );
-}
-
 /** iPhone com a pilha de telas dentro e a legenda embaixo */
 export function Phone<Id extends string, Key extends string>({ screen, layers, render, screens, current, onJump, fixedScale, bare }: Props<Id, Key>) {
-  const autoScale = usePhoneScale(736, 150);
+  const autoScale = usePhoneScale(FRAME_HEIGHT, 150);
   const scale = fixedScale ?? autoScale;
   const stack = layers.map((l, i) => {
     const above = layers[i + 1];
@@ -65,8 +50,10 @@ export function Phone<Id extends string, Key extends string>({ screen, layers, r
     );
   return (
     <figure className="jyDemo">
-      <PhoneFrame scale={scale} screen={screen}>
-        {stack}
+      <PhoneFrame scale={scale}>
+        <div className="jyScreen" ref={screen}>
+          {stack}
+        </div>
       </PhoneFrame>
       {!fixedScale && <figcaption className="jyCaption">
         <span>{screens.find((s) => s.id === current)?.tip}</span>

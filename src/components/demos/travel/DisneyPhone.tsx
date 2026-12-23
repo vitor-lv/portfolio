@@ -1,4 +1,4 @@
-import { PhoneFrame } from "../journey/Phone";
+import { PhoneFrame } from "../PhoneFrame";
 import { DisneyHero } from "./Disney";
 import { Page } from "./ui";
 import "../journey/Journey.css";
@@ -11,9 +11,11 @@ export function DisneyPhone({ scale, playing }: { scale: number; playing: boolea
   return (
     <div className="jyDemo" aria-hidden {...{ inert: "" }}>
       <PhoneFrame scale={scale}>
-        <Page className="dyExp tvShowcase" tone="light">
-          <DisneyHero playing={playing} />
-        </Page>
+        <div className="jyScreen">
+          <Page className="dyExp tvShowcase" tone="light">
+            <DisneyHero playing={playing} />
+          </Page>
+        </div>
       </PhoneFrame>
     </div>
   );
