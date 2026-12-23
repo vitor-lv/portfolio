@@ -1,5 +1,9 @@
 /* Tela "boas vindas" — medidas e cores do Figma (frame 333 × 740) */
 .welcomeDemo {
+  --w-ink: #000d23;
+  --w-surface: #eaeef1;
+  --w-primary: #ff6200;
+  --w-ease: cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8,11 +12,6 @@
 }
 
 .welcomePhone {
-  --w-ink: #000d23;
-  --w-surface: #eaeef1;
-  --w-primary: #ff6200;
-  --w-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --w-up: 0px; /* quanto o conteúdo sobe em telas mais baixas */
   position: relative;
   width: 333px;
   height: 740px;
@@ -54,7 +53,7 @@
 
 .welcomeTitle {
   position: absolute;
-  top: calc(106px - var(--w-up));
+  top: 106px;
   left: 22px;
   width: 296px;
   margin: 0;
@@ -67,7 +66,7 @@
 /* Ilustração: mesma caixa e posição do frame no Figma */
 .welcomeArt {
   position: absolute;
-  top: calc(207.2px - var(--w-up));
+  top: 207.2px;
   left: calc(50% - 4.12px);
   width: 258.17px;
   height: 172.11px;
@@ -82,7 +81,7 @@
 
 .welcomeCard {
   position: absolute;
-  top: calc(406.08px - var(--w-up));
+  top: 406.08px;
   left: 50%;
   translate: -50% 0;
   width: 292.3px;
@@ -94,7 +93,7 @@
   line-height: 20.654px;
 }
 
-.welcomeCard .welcomeCardLabel {
+.welcomeCardLabel {
   margin: 0 0 20.654px;
 }
 
@@ -153,17 +152,14 @@
 
 .welcomeFooter {
   position: absolute;
-  top: calc(651.2px - var(--w-up));
+  top: 651.2px;
   left: 0;
   right: 0;
   padding: 22.2px;
 }
 
-.welcomeFooter .welcomeButton {
+.welcomeButton {
   display: flex;
-  width: 100%;
-  box-sizing: border-box;
-  border: 0;
   align-items: center;
   gap: 7.4px;
   height: 44.4px;
@@ -174,15 +170,6 @@
   font-size: 14.8px;
   line-height: 22.2px;
   font-weight: 700;
-}
-
-button.welcomeButton {
-  cursor: pointer;
-  transition: transform 160ms var(--w-ease);
-}
-
-button.welcomeButton:active {
-  transform: scale(0.98);
 }
 
 .welcomeButtonIcon {

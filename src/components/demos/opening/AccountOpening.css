@@ -37,18 +37,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.aoScreen img {
+/* O app que abre no fim (.jyScreen) tem os próprios estilos: estas regras não valem lá dentro */
+.aoScreen img:not(:where(.jyScreen *)) {
   display: block;
 }
 
-.aoScreen button {
+.aoScreen button:not(:where(.jyScreen *)) {
   font: inherit;
   color: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.aoScreen button:focus-visible,
+.aoScreen button:not(:where(.jyScreen *)):focus-visible,
 .aoAgree input:focus-visible + .aoCheck {
   outline: 2px solid #1a40ff;
   outline-offset: 2px;
@@ -1438,46 +1439,31 @@
   }
 }
 
-/* 8 · Boas-vindas: o app abre crescendo a partir do ícone na loja (70px em 28,111), como no iPhone */
+/* 8 · O app abre crescendo a partir do ícone na loja (70px em 28,111), como no iPhone */
 .aoPage.aoStore.isBefore {
   transform: none;
   isolation: isolate; /* a sombra da loja fica nela, sem cobrir o app que abre */
 }
 
-.aoPage.aoWelcome {
+.aoPage.aoApp {
   transform-origin: 0 0;
   clip-path: inset(0 0 0 0 round 20.5px);
+  background: #000;
   transition:
     transform 620ms cubic-bezier(0.32, 0.72, 0, 1),
     clip-path 620ms cubic-bezier(0.32, 0.72, 0, 1),
     opacity 160ms ease;
 }
 
-.aoPage.aoWelcome.isAfter {
+.aoPage.aoApp.isAfter {
   transform: translate(28px, 111px) scale(0.219);
   clip-path: inset(0 0 376px 0 round 72px);
   opacity: 0;
 }
 
 .aoScreen.isFading .aoPage.aoStore,
-.aoScreen.isFading .aoPage.aoWelcome {
+.aoScreen.isFading .aoPage.aoApp {
   transition: none;
-}
-
-/* A tela do Figma tem 323px de largura útil: o zoom leva para 320 e o conteúdo sobe para caber em 696 */
-.aoWelcome .welcomePhone {
-  --w-up: 27.5px;
-  width: 323px;
-  height: 702.6px;
-  border: 0;
-  border-radius: 0;
-  zoom: 0.99071;
-}
-
-/* Status bar no mesmo lugar e tamanho da loja: não se mexe na troca */
-.aoWelcome .welcomeStatus {
-  right: 1.3px;
-  zoom: 0.8854;
 }
 
 .aoCaption {

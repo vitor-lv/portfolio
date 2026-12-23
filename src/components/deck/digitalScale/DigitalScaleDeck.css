@@ -21,9 +21,10 @@
   position: static !important;
 }
 
-.dsSlide p,
+/* Menos dentro do app do protótipo, que tem as próprias margens */
+.dsSlide p:not(:where(.jyScreen *)),
 .dsSlide h2,
-.dsSlide h3 {
+.dsSlide h3:not(:where(.jyScreen *)) {
   margin: 0;
 }
 

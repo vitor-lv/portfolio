@@ -138,6 +138,21 @@
   outline-offset: 2px;
 }
 
+/* Dentro do celular de outro protótipo (320 × 696, sem Dynamic Island): a folga do topo encolhe 14px */
+.jyDemo--bare {
+  display: block;
+}
+
+.jyDemo--bare .jyScreen {
+  margin-top: -14px;
+  border-radius: 0;
+  clip-path: none;
+}
+
+.jyDemo--bare .jyStatus {
+  top: 10px;
+}
+
 .jyCaption {
   display: flex;
   flex-wrap: wrap;

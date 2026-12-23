@@ -13,6 +13,8 @@ type Props<Id extends string, Key extends string> = {
   onJump: (id: Key) => void;
   /** Fixa o tamanho do celular, sem a legenda: para usar dentro de um slide, que já escala sozinho */
   fixedScale?: number;
+  /** Só a tela, sem aparelho nem legenda: para continuar dentro do celular de outro protótipo */
+  bare?: boolean;
 };
 
 /** O aparelho em si: aro, botões laterais, tela e Dynamic Island */
@@ -32,30 +34,39 @@ export function PhoneFrame({ scale, screen, children }: { scale: number; screen?
 }
 
 /** iPhone com a pilha de telas dentro e a legenda embaixo */
-export function Phone<Id extends string, Key extends string>({ screen, layers, render, screens, current, onJump, fixedScale }: Props<Id, Key>) {
+export function Phone<Id extends string, Key extends string>({ screen, layers, render, screens, current, onJump, fixedScale, bare }: Props<Id, Key>) {
   const autoScale = usePhoneScale(736, 150);
   const scale = fixedScale ?? autoScale;
+  const stack = layers.map((l, i) => {
+    const above = layers[i + 1];
+    const isTop = !above;
+    const cls = [
+      "jyLayer",
+      `jyLayer--${l.kind}`,
+      `is-${l.state}`,
+      above && above.state !== "leave" ? `isUnder isUnder--${above.kind}` : "",
+      above?.state === "idle" ? "isHidden" : "",
+    ].join(" ");
+    const o = l.origin;
+    const style = o ? ({ "--t": `${o.top}px`, "--r": `${o.right}px`, "--b": `${o.bottom}px`, "--l": `${o.left}px`, "--rad": `${o.radius}px` } as CSSProperties) : undefined;
+    return (
+      <div key={l.key} data-id={l.id} className={cls} style={style} {...(isTop && l.state !== "leave" ? {} : { inert: "" as unknown as boolean })}>
+        {render(l, isTop && l.state === "idle")}
+      </div>
+    );
+  });
+  if (bare)
+    return (
+      <div className="jyDemo jyDemo--bare">
+        <div className="jyScreen" ref={screen}>
+          {stack}
+        </div>
+      </div>
+    );
   return (
     <figure className="jyDemo">
       <PhoneFrame scale={scale} screen={screen}>
-        {layers.map((l, i) => {
-          const above = layers[i + 1];
-          const isTop = !above;
-          const cls = [
-            "jyLayer",
-            `jyLayer--${l.kind}`,
-            `is-${l.state}`,
-            above && above.state !== "leave" ? `isUnder isUnder--${above.kind}` : "",
-            above?.state === "idle" ? "isHidden" : "",
-          ].join(" ");
-          const o = l.origin;
-          const style = o ? ({ "--t": `${o.top}px`, "--r": `${o.right}px`, "--b": `${o.bottom}px`, "--l": `${o.left}px`, "--rad": `${o.radius}px` } as CSSProperties) : undefined;
-          return (
-            <div key={l.key} data-id={l.id} className={cls} style={style} {...(isTop && l.state !== "leave" ? {} : { inert: "" as unknown as boolean })}>
-              {render(l, isTop && l.state === "idle")}
-            </div>
-          );
-        })}
+        {stack}
       </PhoneFrame>
       {!fixedScale && <figcaption className="jyCaption">
         <span>{screens.find((s) => s.id === current)?.tip}</span>

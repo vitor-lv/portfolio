@@ -29,7 +29,8 @@ const SCREENS: { id: ScreenId; name: string; tip: string }[] = [
   { id: "success", name: "Missão realizada", tip: "Toque na moeda para comemorar de novo." },
 ];
 
-export default function Journey() {
+/** `bare`: só a tela, dentro do celular de outro protótipo; `onNotClient`: o que faz o "Não sou cliente" */
+export default function Journey({ bare, onNotClient }: { bare?: boolean; onNotClient?: () => void }) {
   const screen = useRef<HTMLDivElement>(null);
   const { layers, nav, jump } = useScreens<ScreenId>("welcome", PATH, screen);
   const [done, setDone] = useState(0); // missões concluídas
@@ -46,7 +47,7 @@ export default function Journey() {
   const render = (l: Layer, active: boolean) => {
     switch (l.id) {
       case "welcome":
-        return <Welcome nav={nav} />;
+        return <Welcome nav={nav} onNotClient={onNotClient} />;
       case "cpf":
         return <Login nav={nav} active={active} />;
       case "password":
@@ -81,5 +82,5 @@ export default function Journey() {
     jump(id);
   };
 
-  return <Phone screen={screen} layers={layers} render={render} screens={SCREENS} current={top.id} onJump={goTo} />;
+  return <Phone screen={screen} layers={layers} render={render} screens={SCREENS} current={top.id} onJump={goTo} bare={bare} />;
 }

@@ -1132,6 +1132,12 @@
   top: 24px;
 }
 
+/* Sem a Dynamic Island a barra de status fica mais baixa: os botões descem com ela */
+.jyDemo--bare .jyScreen .jyMachine > .jyBack,
+.jyDemo--bare .jyScreen .jyMachine > .jyClose {
+  margin-top: 8px;
+}
+
 .jyLayer > .jyMachine .mqTop {
   position: absolute;
   inset: 0 0 auto;

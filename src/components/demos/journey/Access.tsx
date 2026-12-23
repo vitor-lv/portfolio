@@ -16,7 +16,7 @@ import { useLater, type Nav } from "./nav";
 const TOKEN_MS = 30000;
 const newToken = () => String(Math.floor(100000 + Math.random() * 900000)).replace(/(\d{3})/, "$1 ");
 
-export function Welcome({ nav }: { nav: Nav }) {
+export function Welcome({ nav, onNotClient }: { nav: Nav; onNotClient?: () => void }) {
   const [token, setToken] = useState("");
 
   // O código do iToken vale 30 segundos e troca sozinho
@@ -48,7 +48,7 @@ export function Welcome({ nav }: { nav: Nav }) {
           <span>Boas-vindas ao</span>
           <span>Itaú Empresas</span>
         </h3>
-        <TapButton className="jyNotClient">
+        <TapButton className="jyNotClient" onClick={onNotClient}>
           <span className="jyAdd" dangerouslySetInnerHTML={{ __html: add }} />
           Não sou cliente
         </TapButton>
