@@ -312,8 +312,9 @@ export function Thanks() {
       <p className="dsThanks dk dkTrack" style={at(0, 451, { w: 1920, d: 500, dur: 1600 })}>
         {t}
       </p>
-      {/* Atalho para a outra apresentação: a senha é a mesma, então abre direto */}
-      <DeckInteractive className="dk dkRise" style={at(725, 700, { w: 470, d: 1300, dur: 900 })}>
+      {/* Atalho para a outra apresentação: a senha é a mesma, então abre direto.
+          No canto de baixo à direita, acima dos controles da apresentação */}
+      <DeckInteractive className="dk dkRise" style={at(1352, 756, { w: 470, d: 1300, dur: 900 })}>
         <Link to="/case/beyond-banking" className="dsNext">
           <img src="/cases/beyond-banking.webp" alt="" width={152} height={114} />
           <span className="dsNextText">
