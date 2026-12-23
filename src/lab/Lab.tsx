@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from "react-router-dom";
 import CustomCursor from "../components/CustomCursor";
-import WelcomeScreen from "./onboarding/WelcomeScreen";
+import WelcomeScreen from "../components/demos/welcome/WelcomeScreen";
 import OrlandoScreen from "./orlando/OrlandoScreen";
 import AccountOpening from "../components/demos/opening/AccountOpening";
 import CompareScreen from "../components/demos/compare/CompareScreen";

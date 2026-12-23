@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type CSSProperties, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { closeCase } from "../data/caseTransition";
+import { closeCase, PRESENTATIONS } from "../data/caseTransition";
 import { loadCaseLang, tr } from "../data/caseLang";
 import { isBeyondText } from "../components/deck/beyondBanking/content";
 import { isDeckText } from "../components/deck/digitalScale/content";
@@ -75,7 +75,8 @@ export default function Presentation({ slug }: { slug: string }) {
     document.documentElement.classList.add("presenting");
     return () => {
       document.documentElement.classList.remove("presenting");
-      exitFullscreen();
+      // De uma apresentação para a outra, a tela cheia continua
+      if (!PRESENTATIONS.some((s) => window.location.pathname === `/case/${s}`)) exitFullscreen();
     };
   }, []);
 

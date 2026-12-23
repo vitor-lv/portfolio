@@ -49,13 +49,14 @@ import planWhatsapp from "./assets/plan-whatsapp.svg";
 import planDivider from "./assets/plan-divider.svg";
 import dotsPrev from "./assets/dots-prev.svg";
 import dotsNext from "./assets/dots-next.svg";
+import { WelcomeContent } from "../welcome/WelcomeScreen";
 import "./AccountOpening.css";
 
 /**
  * Abertura de conta PJ (Figma: Portfolio WEB › nova jornada).
  * Página da conta PJ com o vídeo do Ronaldo →
  * escolha do CNPJ → confirmação dos dados → plano Adapt → senha no bottom sheet →
- * conta aberta na hora → App Store do Itaú Empresas.
+ * conta aberta na hora → App Store do Itaú Empresas → boas-vindas dentro do app novo.
  *
  * As telas do design system (CNPJ, plano, dados) vêm do Figma em 360px de largura:
  * ficam desenhadas nessa medida dentro de .aoNative, que tem zoom 320/360.
@@ -73,8 +74,8 @@ const REVEAL = {
 const VIDEO = "/cases/demos/ronaldo.mp4";
 const POSTER = "/cases/demos/ronaldo-poster.jpg";
 
-type Screen = "landing" | "cnpj" | "plan" | "data" | "done" | "store";
-const ORDER: Screen[] = ["landing", "cnpj", "data", "plan", "done", "store"];
+type Screen = "landing" | "cnpj" | "plan" | "data" | "done" | "store" | "welcome";
+const ORDER: Screen[] = ["landing", "cnpj", "data", "plan", "done", "store", "welcome"];
 
 const COMPANIES = [
   { name: "Panificadora Trigo Dourado", cnpj: "98.765.432/0001-00" },
@@ -252,6 +253,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
   const [plan, setPlan] = useState(0);
   const [slide, setSlide] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [welcomed, setWelcomed] = useState(false); // o app abriu: roda as entradas das boas-vindas
   const [fading, setFading] = useState(false);
   const [run, setRun] = useState(0); // recomeça as animações de entrada
   const [seen, setSeen] = useState(false); // já apareceu no scroll: roda as entradas
@@ -397,6 +399,12 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
     later(() => setCopied(false), 1800);
   };
 
+  // "Abrir" na loja: o app cresce a partir do ícone e, já quase aberto, as boas-vindas entram em cadeia
+  const openApp = () => {
+    go("welcome", 140);
+    later(() => setWelcomed(true), 460);
+  };
+
   const restart = () => {
     setFading(true);
     later(() => {
@@ -410,6 +418,7 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
       carousel.current?.scrollTo({ left: 0 });
       planScroll.current?.scrollTo({ top: 0 });
       setCopied(false);
+      setWelcomed(false);
       scroller.current?.scrollTo({ top: 0 });
       setRun((r) => r + 1);
     }, 320);
@@ -789,8 +798,15 @@ export default function AccountOpening({ caption = "Tap through the journey", sc
                 <img src={storeBattery} alt="" />
               </span>
             </div>
-            <TapButton className="aoStoreOpen" onClick={restart} label="Abrir e recomeçar" />
+            <TapButton className="aoStoreOpen" onClick={openApp} label="Abrir o app Itaú Empresas" />
             <TapButton className="aoStoreBack" onClick={restart} label="Voltar ao início" />
+          </section>
+
+          {/* 8 · Boas-vindas do app Itaú Empresas; "Continuar" recomeça o protótipo */}
+          <section className={`aoPage aoWelcome ${place("welcome")}`} {...off("welcome")}>
+            <div className={`welcomePhone${welcomed ? " isPlaying" : ""}`}>
+              <WelcomeContent onContinue={restart} />
+            </div>
           </section>
         </div>
       </div>

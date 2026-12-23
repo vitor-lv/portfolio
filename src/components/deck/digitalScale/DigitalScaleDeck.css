@@ -361,6 +361,69 @@
   text-align: center;
 }
 
+/* Miniatura no fim que leva para o Beyond Banking */
+.dsNext {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px 12px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: #101010;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background 200ms ease,
+    border-color 200ms ease;
+}
+
+.dsNext:hover {
+  background: #1a1a1a;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.dsNext:focus-visible {
+  outline: 3px solid #ff5600;
+  outline-offset: 4px;
+}
+
+.dsNext img {
+  display: block;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.dsNextText {
+  flex: 1;
+  font-size: 20px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dsNextText > * {
+  display: block;
+}
+
+.dsNextText strong {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.dsNext svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* O título fica em cima da borda, com fundo preto cortando a linha */
 
 .dsLearnPhone img {

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { DeckInteractive, type SlideProps } from "../Deck";
 import CountUp from "../CountUp";
 import AccountOpening from "../../demos/opening/AccountOpening";
@@ -298,6 +299,19 @@ export function Thanks() {
       <p className="dsThanks dk dkTrack" style={at(0, 451, { w: 1920, d: 500, dur: 1600 })}>
         {t}
       </p>
+      {/* Atalho para a outra apresentação: a senha é a mesma, então abre direto */}
+      <DeckInteractive className="dk dkRise" style={at(725, 700, { w: 470, d: 1300, dur: 900 })}>
+        <Link to="/case/beyond-banking" className="dsNext">
+          <img src="/cases/beyond-banking.webp" alt="" width={152} height={114} />
+          <span className="dsNextText">
+            <span>Next</span>
+            <strong>Beyond Banking</strong>
+          </span>
+          <svg viewBox="0 0 16 16" aria-hidden>
+            <path d="m6 3 5 5-5 5" />
+          </svg>
+        </Link>
+      </DeckInteractive>
     </div>
   );
 }
