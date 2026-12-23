@@ -316,7 +316,7 @@ const RESULT: JourneyLayout = {
       chips: [
         { x: 485, w: 212 },
         { x: 705, w: 233 },
-        { x: 1177, w: 156 },
+        { x: 946, w: 156 },
       ],
     },
     {
@@ -340,10 +340,11 @@ const RESULT: JourneyLayout = {
     },
   ],
   rowRules: [580, 658, 741],
-  statsLabelY: 791,
-  statsY: 824,
-  stats: [92, 310, 574, 816, 1038, 1264],
-  statRules: [266, 530, 772, 994, 1220, 1446],
+  statsLabelY: 764,
+  statsY: 797, // a legenda do último número fica acima dos controles no celular deitado
+  /* Seis colunas iguais, de 295px, até a margem direita */
+  stats: [92, 387, 682, 977, 1272, 1567],
+  statRules: [343, 638, 933, 1228, 1523, 1818],
 };
 
 export function Investigation({ active }: SlideProps) {
