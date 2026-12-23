@@ -63,12 +63,12 @@ html.presenting body {
 }
 
 .presentationBack:focus-visible {
-  outline: 2px solid #ff5600;
+  outline: 2px solid var(--deck-accent, #ff5600);
   outline-offset: 6px;
   border-radius: 4px;
 }
 
-/* ---- Tela de senha: o mesmo preto, o contorno laranja se desenhando em volta ---- */
+/* ---- Tela de senha: o mesmo preto, o contorno na cor da apresentação se desenhando em volta ---- */
 .presentationCorner {
   position: absolute;
   top: 24px;
@@ -102,7 +102,7 @@ html.presenting body {
 
 .presentationGateFrame path {
   fill: none;
-  stroke: #ff5600;
+  stroke: var(--deck-accent, #ff5600);
   stroke-width: 2;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -129,7 +129,7 @@ html.presenting body {
   width: 18px;
   height: 18px;
   fill: none;
-  stroke: #ff5600;
+  stroke: var(--deck-accent, #ff5600);
   stroke-width: 1.6;
   stroke-linecap: round;
 }
@@ -174,7 +174,7 @@ html.presenting body {
 }
 
 .presentationGateForm input:focus {
-  border-color: #ff5600;
+  border-color: var(--deck-accent, #ff5600);
 }
 
 .presentationGateForm input[aria-invalid="true"] {
@@ -186,8 +186,8 @@ html.presenting body {
   padding: 0 20px;
   border: 0;
   border-radius: 999px;
-  background: #ff5600;
-  color: #fff;
+  background: var(--deck-accent, #ff5600);
+  color: var(--deck-accent-ink, #fff);
   font: inherit;
   font-size: 15px;
   font-weight: 500;

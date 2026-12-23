@@ -69,7 +69,7 @@ export function openCase(e: MouseEvent<HTMLAnchorElement>, slug: string, navigat
 }
 
 /** Cases que são uma apresentação: abrem direto em tela cheia, sem a página do case */
-export const PRESENTATIONS = ["digital-scale"];
+export const PRESENTATIONS = ["digital-scale", "beyond-banking"];
 
 export function openPresentation(e: MouseEvent<HTMLAnchorElement>, slug: string, navigate: NavigateFunction) {
   if (!plainClick(e)) return;

@@ -61,4 +61,15 @@ export const CASES: CaseItem[] = [
     year: "2025",
     image: "/cases/digital-scale.webp",
   },
+  {
+    title: "Beyond Banking",
+    description: "The bank that travels with you.",
+    tags: ["Product Design", "Travel", "Mobile"],
+    pt: {
+      title: "Beyond Banking",
+      description: "O banco que viaja com você.",
+    },
+    year: "2026",
+    image: "/cases/beyond-banking.webp",
+  },
 ];

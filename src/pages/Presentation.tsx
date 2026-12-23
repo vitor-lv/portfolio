@@ -1,15 +1,37 @@
-import { lazy, Suspense, useEffect, useState, type FormEvent, type MouseEvent } from "react";
+import { lazy, Suspense, useEffect, useState, type CSSProperties, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { closeCase } from "../data/caseTransition";
 import { loadCaseLang, tr } from "../data/caseLang";
-import { isDeckText, type DeckText } from "../components/deck/digitalScale/content";
+import { isBeyondText } from "../components/deck/beyondBanking/content";
+import { isDeckText } from "../components/deck/digitalScale/content";
 import "./Presentation.css";
 
 // Só carrega a apresentação quando alguém abre: não pesa na home
 const DigitalScaleDeck = lazy(() => import("../components/deck/digitalScale/DigitalScaleDeck"));
 
-const SLUG = "digital-scale";
-const ENDPOINT = `/api/case?slug=${SLUG}`;
+const BeyondBankingDeck = lazy(() => import("../components/deck/beyondBanking/BeyondBankingDeck"));
+
+type DeckConfig = {
+  title: string;
+  /** Cor de destaque dos controles e da tela de senha (sem ela, o laranja), e a do texto em cima dela */
+  accent?: string;
+  accentInk?: string;
+  /** Monta os slides; null se o texto veio incompleto */
+  render: (content: unknown, corner: ReactNode) => ReactNode;
+};
+
+const DECKS: Record<string, DeckConfig> = {
+  "digital-scale": {
+    title: "Digital Scale",
+    render: (content, corner) => (isDeckText(content) ? <DigitalScaleDeck text={content} corner={corner} /> : null),
+  },
+  "beyond-banking": {
+    title: "Beyond Banking",
+    accent: "#c9a15c",
+    accentInk: "#121214",
+    render: (content, corner) => (isBeyondText(content) ? <BeyondBankingDeck text={content} corner={corner} /> : null),
+  },
+};
 
 /** Como a dica do CaseView, mas própria (a senha é outra): só evita piscar o formulário; quem decide o acesso é o servidor */
 const HINT_KEY = "lv:deck_open";
@@ -36,13 +58,15 @@ const exitFullscreen = () => {
 type Status = "loading" | "locked" | "open" | "error";
 
 /** Case em formato de apresentação: ocupa a tela toda; o logo no canto volta para o site.
- *  O texto dos slides só chega depois da senha (uma senha só desta apresentação; a dos outros cases não abre). */
-export default function Presentation() {
+ *  O texto dos slides só chega depois da senha (a senha das apresentações; a dos outros cases não abre). */
+export default function Presentation({ slug }: { slug: string }) {
+  const deck = DECKS[slug];
+  const endpoint = `/api/case?slug=${slug}`;
   const navigate = useNavigate();
   const [lang] = useState(loadCaseLang);
   const t = (en: string, pt: string) => tr(lang, en, pt);
   const [status, setStatus] = useState<Status>(() => (readHint() ? "loading" : "locked"));
-  const [text, setText] = useState<DeckText | null>(null);
+  const [text, setText] = useState<unknown>(null);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
@@ -56,16 +80,16 @@ export default function Presentation() {
   }, []);
 
   const open = (content: unknown) => {
-    if (!isDeckText(content)) return setStatus("error");
+    if (!deck.render(content, null)) return setStatus("error");
     writeHint(true);
     setText(content);
     setStatus("open");
   };
 
-  // Se a senha já foi digitada em outro case, o cookie libera direto
+  // Se a senha já foi digitada na outra apresentação, o cookie libera direto
   useEffect(() => {
     const ctrl = new AbortController();
-    fetch(ENDPOINT, { signal: ctrl.signal })
+    fetch(endpoint, { signal: ctrl.signal })
       .then(async (res) => {
         if (res.status === 401) {
           writeHint(false);
@@ -78,14 +102,14 @@ export default function Presentation() {
         if (!ctrl.signal.aborted) setStatus("error");
       });
     return () => ctrl.abort();
-  }, []);
+  }, [endpoint]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
     setSending(true);
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
@@ -103,7 +127,7 @@ export default function Presentation() {
 
   const back = (e: MouseEvent<HTMLAnchorElement>) => {
     exitFullscreen();
-    closeCase(e, SLUG, navigate);
+    closeCase(e, slug, navigate);
   };
 
   const corner = (
@@ -116,11 +140,9 @@ export default function Presentation() {
   );
 
   return (
-    <main className="presentation">
-      {status === "open" && text ? (
-        <Suspense fallback={null}>
-          <DigitalScaleDeck text={text} corner={corner} />
-        </Suspense>
+    <main className="presentation" style={{ "--deck-accent": deck.accent, "--deck-accent-ink": deck.accentInk } as CSSProperties}>
+      {status === "open" ? (
+        <Suspense fallback={null}>{deck.render(text, corner)}</Suspense>
       ) : (
         <>
           <div className="presentationCorner">{corner}</div>
@@ -138,7 +160,7 @@ export default function Presentation() {
                   <path d="M8 11V8a4 4 0 0 1 8 0v3" />
                 </svg>
               </span>
-              <h1 id="presentationGateTitle">Digital Scale</h1>
+              <h1 id="presentationGateTitle">{deck.title}</h1>
               {status === "error" ? (
                 <p className="presentationGateLead">{t("Something went wrong. Please try again later.", "Algo deu errado. Tente de novo mais tarde.")}</p>
               ) : (

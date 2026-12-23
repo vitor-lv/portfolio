@@ -3,7 +3,7 @@ import { checkPassword, grant, hasAccess, readJson, send } from "./_auth.js";
 import type { CaseSection } from "../src/data/caseContent.js";
 
 // A senha e o conteúdo dos cases só existem no servidor: nada disso vai para o bundle nem para o git.
-const SLUGS = ["account-opening-experience", "pj-onboarding", "investment-funds-marketplace", "digital-scale"];
+const SLUGS = ["account-opening-experience", "pj-onboarding", "investment-funds-marketplace", "digital-scale", "beyond-banking"];
 const PLACEHOLDER: CaseSection[] = [{ text: ["Full case study coming soon."] }];
 
 const PLACEHOLDER_PT: CaseSection[] = [{ text: ["Case completo em breve."] }];
@@ -27,9 +27,10 @@ function loadContent(slug: string, lang: string): CaseSection[] | object | null 
   }
 }
 
-/** Cases com senha própria: cada um tem o seu cookie, que não abre os outros */
+/** Apresentações: senha e cookie próprios, que não abrem os outros cases. As duas usam a mesma senha */
 const OWN_PASSWORD: Record<string, { env: string; area: string }> = {
   "digital-scale": { env: "DIGITAL_SCALE_PASSWORD", area: "deck" },
+  "beyond-banking": { env: "DIGITAL_SCALE_PASSWORD", area: "deck" },
 };
 
 /** GET ?slug= devolve o conteúdo; POST ?slug= { password } libera os cases daquela senha. */

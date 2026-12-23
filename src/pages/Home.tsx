@@ -187,7 +187,7 @@ export default function Home() {
       <section id="work" ref={workSectionRef} className={`section sectionWork ${workVisible ? "sectionWork--visible" : ""}`}>
         <div className="sectionTitle">
           <h2>Selected Work</h2>
-          <p>4 projects that represent my craft and product thinking.</p>
+          <p>5 projects that represent my craft and product thinking.</p>
         </div>
 
         <div className="workCarousel">

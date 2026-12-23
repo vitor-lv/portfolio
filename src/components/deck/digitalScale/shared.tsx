@@ -51,10 +51,12 @@ type SquircleProps = {
   /** Atraso do desenho */
   d?: number;
   big?: boolean;
+  /** Altura em que a cor termina de sumir (fração do contorno) */
+  fadeAt?: number;
 };
 
 /** Contorno que se desenha do meio de cima para os dois lados, com o degradê da cor até sumir embaixo */
-export function Squircle({ id, color, x, y, d = 0, big }: SquircleProps) {
+export function Squircle({ id, color, x, y, d = 0, big, fadeAt = 1 }: SquircleProps) {
   const [w, h] = big ? [907, 920] : [729, 740];
   return (
     <svg
@@ -68,7 +70,7 @@ export function Squircle({ id, color, x, y, d = 0, big }: SquircleProps) {
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={color} />
-          <stop offset="1" stopColor={color} stopOpacity="0" />
+          <stop offset={fadeAt} stopColor={color} stopOpacity="0" />
         </linearGradient>
       </defs>
       <path className="dk dkDraw" d={big ? COVER_PATH : FRAME_PATH} pathLength={1} stroke={`url(#${id})`} style={{ ...delay(d, 2400), "--c": TOP_CENTER } as CSSProperties} />

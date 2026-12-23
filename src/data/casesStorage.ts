@@ -28,6 +28,7 @@ export const CASE_SLUGS: Record<string, string> = {
   "Business Account Onboarding": "pj-onboarding",
   "Investment Fund Marketplace": "investment-funds-marketplace",
   "Digital Scale": "digital-scale",
+  "Beyond Banking": "beyond-banking",
 };
 
 /** Cases renomeados no código: atualiza o título em dados já salvos pelo CMS */

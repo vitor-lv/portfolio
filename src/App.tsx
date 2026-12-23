@@ -9,6 +9,7 @@ import Contact from "./pages/Contact";
 import CasesCms from "./pages/CasesCms";
 import CaseView from "./pages/CaseView";
 import Presentation from "./pages/Presentation";
+import { PRESENTATIONS } from "./data/caseTransition";
 import WorkspaceGuard from "./pages/Workspace/WorkspaceGuard";
 import WorkspaceLogin from "./pages/Workspace/WorkspaceLogin";
 import WorkspaceLayout from "./pages/Workspace/WorkspaceLayout";
@@ -31,8 +32,10 @@ export default function App() {
     <BrowserRouter>
       <ColorSchemeProvider>
         <Routes>
-          {/* Apresentação em tela cheia, sem o header do site */}
-          <Route path="/case/digital-scale" element={<Presentation />} />
+          {/* Apresentações em tela cheia, sem o header do site */}
+          {PRESENTATIONS.map((slug) => (
+            <Route key={slug} path={`/case/${slug}`} element={<Presentation key={slug} slug={slug} />} />
+          ))}
 
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
