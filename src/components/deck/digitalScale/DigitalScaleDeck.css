@@ -429,8 +429,15 @@
 
 .dsLearnPhone img {
   display: block;
-  width: 100%;
-  height: 100%;
+}
+
+/* O celular fica centrado no ponto do slide */
+.dsLearnTilt {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(15deg);
+}
+
+.dsLearnFloat {
   animation: dsFloat 7s ease-in-out infinite alternate;
 }
 
@@ -791,7 +798,7 @@
 @media (prefers-reduced-motion: reduce) {
   .dsGlow span,
   .dsDashed text,
-  .dsLearnPhone img,
+  .dsLearnFloat,
   .dsLiveDot::after,
   .dsProtoHint i::after {
     animation: none;

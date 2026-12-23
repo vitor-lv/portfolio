@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { DeckInteractive, type SlideProps } from "../Deck";
 import CountUp from "../CountUp";
 import AccountOpening, { type Moment } from "../../demos/opening/AccountOpening";
+import { PhoneFrame } from "../../demos/PhoneFrame";
 import { at, countDelay, delay, IMG, rich, SectionTitle, Squircle, useText } from "./shared";
 
 /* Solução e fechamento: decisões de design, telas, protótipo, pesquisa, entrega, aprendizados e obrigado */
@@ -258,15 +259,16 @@ export function Delivery() {
   );
 }
 
-/* ---- Aprendizados: texto à esquerda e celulares flutuando à direita ---- */
+/* ---- Aprendizados: texto à esquerda e celulares flutuando à direita ----
+ * Telas: prints do protótipo atual (Jornada PJ), sem o aparelho. x e y são o centro do celular */
 const LEARN_PHONES = [
-  { n: 1, x: 1095, y: 0, w: 364, h: 509 },
-  { n: 7, x: 1458, y: 0, w: 364, h: 319 },
-  { n: 2, x: 1669, y: 124, w: 251, h: 537 },
-  { n: 3, x: 1302, y: 326, w: 364, h: 536 },
-  { n: 5, x: 938, y: 516, w: 364, h: 536 },
-  { n: 4, x: 1512, y: 668, w: 364, h: 412 },
-  { n: 6, x: 1145, y: 869, w: 364, h: 211 },
+  { screen: "home", x: 1277, y: 241 },
+  { screen: "success", x: 1640, y: 51 },
+  { screen: "welcome", x: 1851, y: 392 },
+  { screen: "missions", x: 1484, y: 594 },
+  { screen: "intro", x: 1120, y: 784 },
+  { screen: "machine", x: 1694, y: 936 },
+  { screen: "security", x: 1327, y: 1137 },
 ];
 
 export function Learning() {
@@ -274,8 +276,14 @@ export function Learning() {
   return (
     <div className="dsSlide">
       {LEARN_PHONES.map((p, i) => (
-        <div key={p.n} className="dsLearnPhone dk dkRise" style={at(p.x, p.y, { w: p.w, h: p.h, d: 300 + i * 110, dur: 1300 })}>
-          <img src={`${IMG}/learn-${p.n}.webp`} alt="" style={{ animationDelay: `${-i * 1.7}s` } as CSSProperties} />
+        <div key={p.screen} className="dsLearnPhone dk dkRise" style={at(p.x, p.y, { d: 300 + i * 110, dur: 1300 })} aria-hidden>
+          <div className="dsLearnFloat" style={{ animationDelay: `${-i * 1.7}s` }}>
+            <div className="dsLearnTilt">
+              <PhoneFrame scale={0.67}>
+                <img src={`${IMG}/screen-${p.screen}.webp`} alt="" width={320} height={710} />
+              </PhoneFrame>
+            </div>
+          </div>
         </div>
       ))}
 

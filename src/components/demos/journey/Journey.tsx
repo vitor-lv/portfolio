@@ -46,7 +46,8 @@ export default function Journey({ bare, onNotClient, onScreen }: Props) {
   const onReward = useCallback(() => setRewarded(true), []);
   const later = useLater();
   const top = layers[layers.length - 1];
-  const current = layers.filter((l) => l.state !== "leave").at(-1)?.id ?? top.id;
+  const staying = layers.filter((l) => l.state !== "leave");
+  const current = (staying[staying.length - 1] ?? top).id;
 
   useEffect(() => onScreen?.(current), [current, onScreen]);
 
