@@ -48,14 +48,9 @@
 }
 
 /* Hide default cursor when custom cursor is active */
-body.customCursorActive,
-body.customCursorActive * {
-  cursor: none !important;
-}
-
-/* But keep pointer for interactive elements (optional - they still work, just no visible cursor) */
-body.customCursorActive a,
-body.customCursorActive button {
+/* :root repetido: vence também os "cursor: default !important" dos protótipos */
+:root:root body.customCursorActive,
+:root:root body.customCursorActive * {
   cursor: none !important;
 }
 
@@ -65,4 +60,25 @@ body.customCursorActive button {
 
 :root[data-theme="light"] .customCursor--grow .customCursorShape {
   border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Protótipos ---------- */
+/* Sobre a tela do celular, o cinza que o site usa em cima de fotos: aparece no claro e no escuro.
+   Quase sem desfoque, para não borrar os textos pequenos */
+body:has(:is(.jyScreen, .jyGlass):hover) .customCursorShape {
+  background: rgba(128, 128, 128, 0.28);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: blur(0.5px);
+  backdrop-filter: blur(0.5px);
+}
+
+/* Cresce no que é tocável e afunda no clique */
+body:has(:is(.jyScreen, .jyGlass) button:not(:disabled, .isInert):hover) .customCursorShape {
+  transform: scale(1.4);
+}
+
+body:has(:is(.jyScreen, .jyGlass):active) .customCursorShape {
+  transform: scale(0.8);
+  transition-duration: 120ms;
 }

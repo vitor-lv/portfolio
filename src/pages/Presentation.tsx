@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState, type CSSProperties, type FormEvent
 import { Link, useNavigate } from "react-router-dom";
 import { closeCase, PRESENTATIONS } from "../data/caseTransition";
 import { loadCaseLang, tr } from "../data/caseLang";
+import CustomCursor from "../components/CustomCursor";
 import { isBeyondText } from "../components/deck/beyondBanking/content";
 import { isDeckText } from "../components/deck/digitalScale/content";
 import "./Presentation.css";
@@ -142,6 +143,8 @@ export default function Presentation({ slug }: { slug: string }) {
 
   return (
     <main className="presentation" style={{ "--deck-accent": deck.accent, "--deck-accent-ink": deck.accentInk } as CSSProperties}>
+      {/* A apresentação fica fora do Layout, então traz a própria bolinha */}
+      <CustomCursor />
       {status === "open" ? (
         <Suspense fallback={null}>{deck.render(text, corner)}</Suspense>
       ) : (

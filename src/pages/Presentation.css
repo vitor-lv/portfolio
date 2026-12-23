@@ -12,6 +12,15 @@ html.presenting body {
   background: #000;
 }
 
+/* Bolinha em cinza com borda dupla: aparece nos slides pretos e nos claros, em qualquer tema */
+.presentation .customCursorShape {
+  background: rgba(128, 128, 128, 0.28);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: blur(0.5px);
+  backdrop-filter: blur(0.5px);
+}
+
 /* Logo do slide, que vira o botão de voltar: no hover ele dá lugar a uma seta */
 .presentationBack {
   position: relative;

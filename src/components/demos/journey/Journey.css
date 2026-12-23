@@ -104,27 +104,6 @@
   font: inherit;
 }
 
-/* ---------- Cursor (bolinha do portfólio) ---------- */
-/* Sobre a tela do celular, o cinza que o site usa em cima de fotos: aparece no claro e no escuro.
-   Quase sem desfoque, para não borrar os textos pequenos */
-body:has(.jyScreen:hover) .customCursorShape {
-  background: rgba(128, 128, 128, 0.28);
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
-  -webkit-backdrop-filter: blur(0.5px);
-  backdrop-filter: blur(0.5px);
-}
-
-/* Cresce no que é tocável e afunda no clique */
-body:has(.jyScreen button:not(:disabled, .isInert):hover) .customCursorShape {
-  transform: scale(1.4);
-}
-
-body:has(.jyScreen:active) .customCursorShape {
-  transform: scale(0.8);
-  transition-duration: 120ms;
-}
-
 /* ---------- Troca de telas ---------- */
 .jyLayer {
   position: absolute;
